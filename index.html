@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación Digital | Brilla Eventos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8c6d46;
+      --bg: #faf8f5;
+      --text: #2c2c2c;
+      --muted: #6e6a64;
+      --card-bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    /* Navegación */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(140, 109, 70, 0.15);
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem;
+      padding: 0.85rem 1rem; font-size: 0.75rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    nav a { text-decoration: none; color: var(--text); transition: color 0.3s; }
+    nav a:hover { color: var(--primary); }
+
+    /* Hero / Portada */
+    .hero {
+      position: relative; height: 92vh; min-height: 550px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff;
+      background-size: cover; background-position: center;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.28), rgba(0,0,0,0.55));
+    }
+    .hero-content { position: relative; z-index: 2; padding: 1.5rem; max-width: 750px; }
+    .hero-subtitle { letter-spacing: 4px; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 0.8rem; }
+    .hero h1 { font-size: clamp(3rem, 7vw, 5.2rem); line-height: 1.05; margin-bottom: 1rem; font-weight: 400; }
+    .hero-date { font-size: 1.1rem; letter-spacing: 3px; border-top: 1px solid rgba(255,255,255,0.6); border-bottom: 1px solid rgba(255,255,255,0.6); display: inline-block; padding: 0.4rem 1.5rem; }
+
+    /* Contenedores Generales */
+    section { padding: 4.5rem 1.25rem; max-width: 1050px; margin: 0 auto; }
+    .section-title {
+      text-align: center; font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--primary); margin-bottom: 0.5rem;
+    }
+    .divider {
+      width: 60px; height: 1px; background: var(--primary);
+      margin: 0.8rem auto 2.5rem; opacity: 0.6;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-block; padding: 0.8rem 1.8rem;
+      background: var(--primary); color: #fff;
+      text-decoration: none; border-radius: 30px;
+      font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase;
+      border: 1px solid var(--primary); cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn:hover { background: transparent; color: var(--primary); }
+    .btn-outline {
+      background: transparent; color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary); color: #fff; }
+
+    /* Historia */
+    .story-text {
+      max-width: 680px; margin: 0 auto 2.5rem;
+      text-align: center; color: var(--muted); font-size: 1.02rem;
+    }
+    .story-gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .story-gallery img {
+      width: 100%; height: 290px; object-fit: cover;
+      border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    /* Calendario Semanal */
+    .calendar-box {
+      background: var(--card-bg); border-radius: 16px;
+      padding: 2.5rem 1.5rem; text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      max-width: 620px; margin: 0 auto;
+    }
+    .calendar-month { font-size: 2rem; color: var(--primary); margin-bottom: 1.2rem; }
+    .week-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 0.4rem; margin-bottom: 1.8rem;
+    }
+    .day-col { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .day-name { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    .day-num {
+      width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; font-weight: 500;
+    }
+    .day-num.active {
+      background: var(--primary); color: #fff; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(140, 109, 70, 0.35);
+    }
+
+    /* Ubicaciones (Ceremonia y Celebración) */
+    .locations-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .location-card {
+      background: var(--card-bg); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;
+      padding-bottom: 2rem;
+    }
+    .location-card img { width: 100%; height: 220px; object-fit: cover; }
+    .location-card h3 { font-size: 1.9rem; color: var(--primary); margin: 1.2rem 0 0.4rem; }
+    .location-card p { color: var(--muted); padding: 0 1.5rem; margin-bottom: 0.5rem; }
+
+    /* Banner Regalos */
+    .gift-banner {
+      background: var(--card-bg); border-radius: 16px;
+      padding: 3rem 2rem; text-align: center;
+      border: 1px solid rgba(140, 109, 70, 0.2);
+    }
+    .gift-banner p { max-width: 650px; margin: 0 auto 1.5rem; color: var(--muted); }
+
+    /* Código de Vestimenta */
+    .dresscode-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem; margin-top: 2rem;
+    }
+    .dress-card {
+      background: var(--card-bg); padding: 2rem; border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.04); text-align: center;
+    }
+    .dress-card h3 { font-size: 1.7rem; color: var(--primary); margin-bottom: 1rem; }
+    .dress-card ul { list-style: none; color: var(--muted); }
+    .dress-card li { padding: 0.35rem 0; border-bottom: 1px dashed #eee; }
+    .dress-card li:last-child { border-bottom: none; }
+
+    /* Programa / Timeline */
+    .timeline {
+      position: relative; max-width: 600px; margin: 0 auto; padding-left: 2rem;
+      border-left: 2px solid var(--primary);
+    }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -2.45rem; top: 0.35rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--primary); border: 3px solid var(--bg);
+    }
+    .timeline-time { font-weight: 600; color: var(--primary); font-size: 0.9rem; }
+    .timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; }
+
+    /* Galería & RSVP CTA */
+    .cta-box {
+      text-align: center; background: var(--card-bg);
+      padding: 3.5rem 1.5rem; border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+
+    /* Modal Tips */
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: #fff; padding: 2.2rem; border-radius: 16px;
+      max-width: 480px; width: 100%; text-align: center; position: relative;
+    }
+
+    footer {
+      text-align: center; padding: 2.5rem 1rem; font-size: 0.85rem;
+      color: var(--muted); border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    #loader {
+      position: fixed; inset: 0; background: var(--bg); z-index: 999;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">Cargando invitación...</div>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#historia">Historia</a>
+    <a href="#ubicacion">Lugar</a>
+    <a href="#vestimenta">Vestimenta</a>
+    <a href="#programa">Programa</a>
+    <a href="#rsvp-galeria">Confirmar</a>
+  </nav>
+
+  <!-- Portada -->
+  <header id="inicio" class="hero">
+    <div class="hero-content">
+      <div id="tipo-evento" class="hero-subtitle">Nuestra Boda</div>
+      <h1 id="titulo-principal">Lilia y Waldir</h1>
+      <div id="fecha-hero" class="hero-date">17 • Octubre • 2026</div>
+    </div>
+  </header>
+
+  <!-- Historia -->
+  <section id="historia">
+    <h2 id="historia-titulo" class="section-title">Nuestra Historia de Amor</h2>
+    <div class="divider"></div>
+    <p id="historia-texto" class="story-text"></p>
+    <div id="story-gallery" class="story-gallery"></div>
+  </section>
+
+  <!-- Calendario -->
+  <section id="fecha">
+    <div class="calendar-box">
+      <h3 id="mes-texto" class="calendar-month serif">Octubre</h3>
+      <div id="week-grid" class="week-grid"></div>
+      <a id="btn-calendar" href="#" target="_blank" rel="noopener" class="btn btn-outline">Agregar al calendario</a>
+    </div>
+  </section>
+
+  <!-- Ceremonia y Celebración -->
+  <section id="ubicacion">
+    <h2 class="section-title">Dónde y Cuándo</h2>
+    <div class="divider"></div>
+    <div class="locations-grid">
+      <div class="location-card">
+        <img id="ceremonia-foto" src="" alt="Ceremonia">
+        <h3>Ceremonia</h3>
+        <p><strong>Hora:</strong> <span id="ceremonia-hora"></span></p>
+        <p id="ceremonia-lugar"></p>
+        <br>
+        <a id="ceremonia-maps" href="#" target="_blank" rel="noopener" class="btn">Cómo llegar</a>
+      </div>
+      <div class="location-card">
+        <img id="recepcion-foto" src="" alt="Celebración">
+        <h3>Celebración</h3>
+        <p><strong>Hora:</strong> <span id="recepcion-hora"></span></p>
+        <p id="recepcion-lugar"></p>
+        <br>
+        <a id="recepcion-maps" href="#" target="_blank" rel="noopener" class="btn">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mesa de Regalos -->
+  <section id="regalos">
+    <div class="gift-banner">
+      <h2 class="section-title">Mesa de Regalos</h2>
+      <div class="divider"></div>
+      <p id="regalos-texto"></p>
+      <a id="regalos-url" href="#" target="_blank" rel="noopener" class="btn">Ver opciones de regalo</a>
+    </div>
+  </section>
+
+  <!-- Código de Vestimenta & Tips -->
+  <section id="vestimenta">
+    <h2 class="section-title">Código de Vestimenta</h2>
+    <div class="divider"></div>
+    <p style="text-align:center; color:var(--muted);">
+      Pedimos que la vestimenta sea <strong id="dresscode-tipo">Semi-formal</strong>. Aquí algunas recomendaciones:
+    </p>
+    <div class="dresscode-grid">
+      <div class="dress-card">
+        <h3>Caballeros</h3>
+        <ul id="dresscode-hombres"></ul>
+      </div>
+      <div class="dress-card">
+        <h3>Damas</h3>
+        <ul id="dresscode-mujeres"></ul>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;">
+      <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Tips y Notas</h3>
+      <p style="color:var(--muted); margin-bottom:1rem;">Información adicional a tomar en cuenta.</p>
+      <button class="btn btn-outline" onclick="document.getElementById('modal-tips').classList.add('open')">Más info.</button>
+    </div>
+  </section>
+
+  <!-- Programa -->
+  <section id="programa">
+    <h2 class="section-title">Programa</h2>
+    <div class="divider"></div>
+    <div id="timeline-container" class="timeline"></div>
+  </section>
+
+  <!-- Galería y RSVP -->
+  <section id="rsvp-galeria">
+    <div class="cta-box">
+      <h2 class="section-title">Descubre nuestros momentos</h2>
+      <div class="divider"></div>
+      <p style="max-width:620px; margin:0 auto; color:var(--muted);">
+        Sumérgete en nuestro viaje de amor. Te invitamos a confirmar tu asistencia y revivir cada instante en nuestra galería digital.
+      </p>
+      <div class="cta-buttons">
+        <a id="btn-rsvp" href="#" target="_blank" rel="noopener" class="btn">Confirmar Asistencia (RSVP)</a>
+        <a id="btn-galeria" href="#" target="_blank" rel="noopener" class="btn btn-outline">Ver Galería</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Tips -->
+  <div id="modal-tips" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-content">
+      <h3 class="serif" style="font-size:2rem; color:var(--primary); margin-bottom:1rem;">Tips y Notas</h3>
+      <p id="tips-texto" style="color:var(--muted); margin-bottom:1.5rem;"></p>
+      <button class="btn" onclick="document.getElementById('modal-tips').classList.remove('open')">Cerrar</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 por <strong>Brilla Eventos</strong> • Invitaciones Digitales
+  </footer>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyfh8ORaFTv3JW-hsSsBmvnQRbIn9PJkW4VD5kLE0z5pQL_YLZZhuQlHxEf3Rpywgm6/exec';
+
+    const DEFAULT_EVENTO = {
+      tipo_evento: 'Nuestra Boda',
+      titulo_principal: 'Lilia y Waldir',
+      color_primario: '#8c6d46',
+      color_fondo: '#faf8f5',
+      foto_portada: 'https://static.wixstatic.com/media/11062b_a3f9bb749f31483cbb6ac34d18dfc768~mv2.jpg/v1/fill/w_1865,h_1476,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_a3f9bb749f31483cbb6ac34d18dfc768~mv2.jpg',
+      historia_titulo: 'Nuestra Historia de Amor',
+      historia_texto: 'Después de tiempo hemos decidido caminar de la mano juntos y por eso anhelamos que sean testigos del momento en el que uniremos nuestras vidas en un hermoso compromiso. Será un día lleno de amor y alegría, y nos encantaría compartirlo con ustedes. ¡Esperamos verlos allí para celebrar juntos este momento tan especial!',
+      fotos_historia: 'https://static.wixstatic.com/media/31752d_0e78704fc0cc4ad8b312829143839ef6~mv2.jpg/v1/crop/x_0,y_0,w_959,h_418,q_85,enc_avif,quality_auto/31752d_0e78704fc0cc4ad8b312829143839ef6~mv2.jpg,https://static.wixstatic.com/media/31752d_f31d5c19822a40c4a7536a826c1852b6~mv2.png/v1/fill/w_934,h_391,al_c,lg_1,q_90,enc_avif,quality_auto/31752d_f31d5c19822a40c4a7536a826c1852b6~mv2.png,https://static.wixstatic.com/media/31752d_956f84c97d654a31acc2c8a36a3ad12e~mv2.jpg/v1/fill/w_1865,h_1043,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/31752d_956f84c97d654a31acc2c8a36a3ad12e~mv2.jpg',
+      fecha_iso: '2026-10-17T14:30:00',
+      mes_texto: 'Octubre',
+      dias_semana: 'Mie:14,Jue:15,Vie:16,Sab:17*,Dom:18,Lun:19,Mar:20',
+      ceremonia_hora: '14:30 hrs',
+      ceremonia_lugar: 'Área de ceremonias en Jardín Allegra 55',
+      ceremonia_maps: 'https://maps.google.com/?q=Jardin+Allegra+55',
+      ceremonia_foto: 'https://static.wixstatic.com/media/11062b_bfc78b67b08541afbdcde9069a90d2de~mv2.jpg/v1/fill/w_1865,h_473,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_bfc78b67b08541afbdcde9069a90d2de~mv2.jpg',
+      recepcion_hora: '16:00 hrs',
+      recepcion_lugar: 'Jardín Allegra 55',
+      recepcion_maps: 'https://maps.google.com/?q=Jardin+Allegra+55',
+      recepcion_foto: 'https://static.wixstatic.com/media/11062b_c27495240643434784bcdb660ec2b8cb~mv2.jpg/v1/fill/w_1865,h_476,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_c27495240643434784bcdb660ec2b8cb~mv2.jpg',
+      regalos_texto: '¡Su presencia es el mejor regalo que podríamos recibir! Pero si desean hacernos un presente, pueden optar por depositar un sobre con efectivo en nuestra caja de bodas que estará en la mesa principal. ¡Gracias por ser parte de este momento especial!',
+      regalos_url: '#',
+      dresscode_tipo: 'Semi-formal',
+      dresscode_hombres: 'Pantalón formal.,Camisa.,Saco opcional.,Zapatos formales (no tenis).,Las corbatas no son necesarias.',
+      dresscode_mujeres: 'Vestidos formales.,Enterizos formales.,Tacones o sandalias formales.,Accesorios a su elección.',
+      tips_notas: 'Te recomendamos llegar 15 minutos antes de la ceremonia. El jardín cuenta con estacionamiento privado.',
+      programa: '14:30 horas|Ceremonia;16:00 horas|Cóctel de bienvenida;17:00 horas|Banquete;18:00 horas|Fiesta;00:00 horas|¡Gracias por acompañarnos!',
+      galeria_url: '#',
+      rsvp_url: '#'
+    };
+
+    function normalizarImagen(url) {
+      if (!url) return '';
+      const limpio = url.toString().trim();
+      const matchDrive = limpio.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (matchDrive && matchDrive[1]) {
+        return `https://lh3.googleusercontent.com/d/${matchDrive[1]}`;
+      }
+      return limpio;
+    }
+
+    function renderEvento(ev) {
+      if (ev.color_primario) document.documentElement.style.setProperty('--primary', ev.color_primario.toString().trim());
+      if (ev.color_fondo) document.documentElement.style.setProperty('--bg', ev.color_fondo.toString().trim());
+
+      document.title = `${ev.titulo_principal} | Invitación Digital`;
+      document.getElementById('tipo-evento').textContent = ev.tipo_evento || '';
+      document.getElementById('titulo-principal').textContent = ev.titulo_principal || '';
+      document.getElementById('inicio').style.backgroundImage = `url('${normalizarImagen(ev.foto_portada)}')`;
+
+      if (ev.fecha_iso) {
+        const d = new Date(ev.fecha_iso);
+        if (!isNaN(d.getTime())) {
+          const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+          document.getElementById('fecha-hero').textContent = `${d.getDate()} • ${meses[d.getMonth()]} • ${d.getFullYear()}`;
+          const start = ev.fecha_iso.toString().replace(/[-:]/g, '').slice(0, 15);
+          const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent((ev.tipo_evento || 'Evento') + ': ' + (ev.titulo_principal || ''))}&dates=${start}/${start}&location=${encodeURIComponent(ev.ceremonia_lugar || '')}`;
+          document.getElementById('btn-calendar').href = gcal;
+        }
+      }
+
+      document.getElementById('historia-titulo').textContent = ev.historia_titulo || '';
+      document.getElementById('historia-texto').textContent = ev.historia_texto || '';
+      const galeriaHistoria = document.getElementById('story-gallery');
+      galeriaHistoria.innerHTML = '';
+      (ev.fotos_historia || '').toString().split(',').filter(Boolean).forEach(url => {
+        const img = document.createElement('img');
+        img.src = normalizarImagen(url);
+        galeriaHistoria.appendChild(img);
+      });
+
+      document.getElementById('mes-texto').textContent = ev.mes_texto || '';
+      const weekGrid = document.getElementById('week-grid');
+      weekGrid.innerHTML = '';
+      (ev.dias_semana || '').toString().split(',').forEach(item => {
+        const [dia, numRaw] = item.split(':');
+        if (!dia || !numRaw) return;
+        const isActive = numRaw.includes('*');
+        const num = numRaw.replace('*', '');
+        weekGrid.innerHTML += `
+          <div class="day-col">
+            <span class="day-name">${dia.trim()}</span>
+            <span class="day-num ${isActive ? 'active' : ''}">${num.trim()}</span>
+          </div>`;
+      });
+
+      document.getElementById('ceremonia-foto').src = normalizarImagen(ev.ceremonia_foto);
+      document.getElementById('ceremonia-hora').textContent = ev.ceremonia_hora || '';
+      document.getElementById('ceremonia-lugar').textContent = ev.ceremonia_lugar || '';
+      document.getElementById('ceremonia-maps').href = ev.ceremonia_maps || '#';
+
+      document.getElementById('recepcion-foto').src = normalizarImagen(ev.recepcion_foto);
+      document.getElementById('recepcion-hora').textContent = ev.recepcion_hora || '';
+      document.getElementById('recepcion-lugar').textContent = ev.recepcion_lugar || '';
+      document.getElementById('recepcion-maps').href = ev.recepcion_maps || '#';
+
+      document.getElementById('regalos-texto').textContent = ev.regalos_texto || '';
+      const btnRegalos = document.getElementById('regalos-url');
+      if (ev.regalos_url && ev.regalos_url.toString().trim() !== '#') {
+        btnRegalos.style.display = 'inline-block';
+        btnRegalos.href = ev.regalos_url.toString().trim();
+      } else {
+        btnRegalos.style.display = 'none';
+      }
+
+      document.getElementById('dresscode-tipo').textContent = ev.dresscode_tipo || '';
+      document.getElementById('dresscode-hombres').innerHTML = (ev.dresscode_hombres || '').toString().split(',').filter(Boolean).map(i => `<li>${i.trim()}</li>`).join('');
+      document.getElementById('dresscode-mujeres').innerHTML = (ev.dresscode_mujeres || '').toString().split(',').filter(Boolean).map(i => `<li>${i.trim()}</li>`).join('');
+      document.getElementById('tips-texto').textContent = ev.tips_notas || '';
+
+      const timeline = document.getElementById('timeline-container');
+      timeline.innerHTML = '';
+      (ev.programa || '').toString().split(';').filter(Boolean).forEach(bloque => {
+        const [hora, actividad] = bloque.split('|');
+        timeline.innerHTML += `
+          <div class="timeline-item">
+            <div class="timeline-time">${(hora || '').trim()}</div>
+            <div class="timeline-title">${(actividad || '').trim()}</div>
+          </div>`;
+      });
+
+      const btnRsvp = document.getElementById('btn-rsvp');
+      const btnGal = document.getElementById('btn-galeria');
+      if (ev.rsvp_url && ev.rsvp_url.toString().trim() !== '#') {
+        btnRsvp.style.display = 'inline-block';
+        btnRsvp.href = ev.rsvp_url.toString().trim();
+      } else {
+        btnRsvp.style.display = 'none';
+      }
+      if (ev.galeria_url && ev.galeria_url.toString().trim() !== '#') {
+        btnGal.style.display = 'inline-block';
+        btnGal.href = ev.galeria_url.toString().trim();
+      } else {
+        btnGal.style.display = 'none';
+      }
+
+      document.getElementById('loader').style.display = 'none';
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('evento');
+
+      if (!slug) {
+        renderEvento(DEFAULT_EVENTO);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}?evento=${encodeURIComponent(slug)}`);
+        const json = await res.json();
+        if (json.status === 'ok' && json.data) {
+          renderEvento(json.data);
+        } else {
+          console.warn('Slug no encontrado en Sheet, usando demo:', slug);
+          renderEvento(DEFAULT_EVENTO);
+        }
+      } catch (err) {
+        console.error('Error cargando evento:', err);
+        renderEvento(DEFAULT_EVENTO);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
