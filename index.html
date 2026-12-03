@@ -31,7 +31,7 @@
       font-weight: 600;
     }
 
-    /* Sobre elegante con sello de cera en forma de corazón */
+    /* 1. Sobre realista con sello de cera en forma de corazón */
     #envelope-overlay {
       position: fixed; inset: 0; z-index: 500;
       background: radial-gradient(circle at center, #f6f1e7 0%, #e7dece 100%);
@@ -54,51 +54,51 @@
 
     .env-back {
       position: relative; width: 100%; height: 100%;
-      background: #f4ece0;
+      background: linear-gradient(165deg, #f8f1e6 0%, #eadbc8 100%);
       border-radius: 6px;
-      box-shadow: 0 24px 50px rgba(68, 52, 34, 0.2);
+      box-shadow: 0 24px 50px rgba(68, 52, 34, 0.24), inset 0 1px 0 rgba(255,255,255,0.85);
       border: 1px solid #dccbb2;
       overflow: hidden;
     }
-    /* Líneas decorativas doradas estilo imagen */
     .env-bottom-fold {
       position: absolute; bottom: 0; left: 0; right: 0; height: 145px;
-      background: #f7f1e6;
+      background: linear-gradient(to top, #ede0ce 0%, #f8f3ea 100%);
       clip-path: polygon(0 100%, 50% 18%, 100% 100%);
       border-top: 2px solid #d4af7a;
       z-index: 2;
     }
     .env-left-fold {
       position: absolute; inset: 0;
-      background: #f2e8d9;
+      background: linear-gradient(135deg, #f4eadb 0%, #e6d5bf 100%);
       clip-path: polygon(0 0, 52% 52%, 0 100%);
       z-index: 1;
     }
     .env-right-fold {
       position: absolute; inset: 0;
-      background: #efe4d2;
+      background: linear-gradient(225deg, #f2e7d6 0%, #e3d0b8 100%);
       clip-path: polygon(100% 0, 48% 52%, 100% 100%);
       z-index: 1;
     }
     .env-top-flap {
       position: absolute; top: 0; left: 0; right: 0; height: 148px;
-      background: linear-gradient(180deg, #faf5ec 0%, #efe4d2 100%);
+      background: linear-gradient(180deg, #fbf6ee 0%, #ede0ce 85%, #e0ccb2 100%);
       clip-path: polygon(0 0, 50% 92%, 100% 0);
       transform-origin: top center;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 3;
-      filter: drop-shadow(0 4px 6px rgba(170, 135, 85, 0.22));
+      filter: drop-shadow(0 4px 6px rgba(170, 135, 85, 0.24));
     }
     .wax-envelope-wrap.opening .env-top-flap {
       transform: rotateX(175deg);
     }
 
-    /* Sello de cera corazón nacarado/bronce */
     .heart-wax-seal {
       position: absolute; top: 54%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 5; width: 92px; height: 86px;
+      z-index: 5; width: 98px; height: 92px;
       display: flex; align-items: center; justify-content: center;
-      filter: drop-shadow(0 10px 16px rgba(92, 62, 34, 0.35));
+      filter:
+        drop-shadow(0 10px 16px rgba(72, 42, 18, 0.38))
+        drop-shadow(0 2px 5px rgba(0, 0, 0, 0.22));
       transition: transform 0.35s ease, opacity 0.4s ease;
     }
     .wax-envelope-wrap:hover .heart-wax-seal {
@@ -108,11 +108,11 @@
       transform: translate(-50%, -50%) scale(0.8);
       opacity: 0;
     }
-    .heart-wax-seal svg { width: 100%; height: 100%; }
+    .heart-wax-seal svg { width: 100%; height: 100%; display: block; }
     .seal-label {
       position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%);
-      font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700;
-      color: #5c371c; text-shadow: 0 1px 1px rgba(255,255,255,0.65);
+      font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; font-weight: 700;
+      color: #522e14; text-shadow: 0 1px 0 rgba(255,245,235,0.8), 0 -1px 1px rgba(55,25,8,0.35);
       pointer-events: none;
     }
     .env-title-preview {
@@ -133,7 +133,7 @@
     nav a { text-decoration: none; color: var(--text); transition: color 0.3s; }
     nav a:hover { color: var(--primary); }
 
-    /* Hero */
+    /* 3. Hero perfectamente centrado */
     .hero {
       position: relative; height: 92vh; min-height: 550px;
       display: flex; align-items: center; justify-content: center;
@@ -143,8 +143,13 @@
     .hero::after {
       content: ""; position: absolute; inset: 0;
       background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.58));
+      z-index: 1;
+      pointer-events: none;
     }
-    .hero-content { position: relative; z-index: 2; padding: 1.5rem; max-width: 780px; }
+    .hero-content {
+      position: relative; z-index: 2; padding: 1.5rem; max-width: 780px; width: 100%;
+      margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
     .hero-subtitle { letter-spacing: 4px; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 0.8rem; display: inline-block; }
     .hero h1 { font-size: clamp(3rem, 7vw, 5.2rem); line-height: 1.05; margin-bottom: 1rem; font-weight: 400; display: inline-block; }
     .hero-date { font-size: 1.1rem; letter-spacing: 3px; border-top: 1px solid rgba(255,255,255,0.6); border-bottom: 1px solid rgba(255,255,255,0.6); display: inline-block; padding: 0.4rem 1.5rem; }
@@ -152,12 +157,12 @@
     /* Contador hacia 0 */
     .countdown {
       display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
-      margin-top: 1.8rem;
+      margin: 1.8rem auto 0;
     }
     .cd-box {
       background: rgba(0, 0, 0, 0.38); backdrop-filter: blur(4px);
       border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 10px; padding: 0.65rem 1rem; min-width: 74px;
+      border-radius: 10px; padding: 0.65rem 1rem; min-width: 74px; text-align: center;
     }
     .cd-num { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; }
     .cd-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
@@ -268,18 +273,22 @@
     .dress-card li:last-child { border-bottom: none; }
     .dress-img { max-height: 150px; max-width: 100%; object-fit: contain; margin: 0.5rem auto 0; display: block; }
 
-    /* Programa con íconos elegantes */
+    /* 7. Programa con íconos elegantes de fondo transparente */
     .timeline {
-      position: relative; max-width: 620px; margin: 0 auto; padding-left: 2.4rem;
+      position: relative; max-width: 620px; margin: 0 auto; padding-left: 2.6rem;
       border-left: 2px solid var(--primary);
     }
     .timeline-item { position: relative; margin-bottom: 2rem; }
     .timeline-icon {
-      position: absolute; left: -3.2rem; top: 0;
-      width: 34px; height: 34px; border-radius: 50%;
-      background: var(--card-bg); border: 1.5px solid var(--primary);
+      position: absolute; left: -3.35rem; top: 0;
+      width: 36px; height: 36px;
+      background: transparent; border: none; box-shadow: none;
       color: var(--primary); display: flex; align-items: center; justify-content: center;
-      font-size: 0.95rem; box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      font-size: 1.15rem;
+    }
+    .timeline-icon svg {
+      width: 24px; height: 24px; stroke: currentColor; fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
     }
     .timeline-time { font-weight: 600; color: var(--primary); font-size: 0.88rem; }
     .timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; display: inline-block; }
@@ -291,6 +300,60 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.04);
     }
     .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; align-items: center; }
+
+    /* 4. Lápiz discreto en esquina inferior izquierda de imágenes + vista previa arrastrable */
+    .img-pencil-corner {
+      display: none;
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 12;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(17, 24, 39, 0.78);
+      color: #fff;
+      font-size: 0.78rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.28);
+    }
+    body.admin-mode .img-pencil-corner { display: inline-flex; }
+
+    .drag-crop-box {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #d1d5db;
+      background: #1f1916;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      margin: 0.5rem 0 0.4rem;
+    }
+    .drag-crop-box:active { cursor: grabbing; }
+    .drag-crop-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* 6. Constructor dinámico regalos / datos bancarios */
+    .gift-builder-row {
+      display: grid;
+      grid-template-columns: 165px 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+    @media (max-width: 520px) {
+      .gift-builder-row { grid-template-columns: 1fr; }
+    }
 
     /* Modales */
     .modal {
@@ -348,7 +411,7 @@
 
   <div id="loader">Cargando invitación...</div>
 
-  <!-- Sobre cerrado con sello de cera en forma de corazón -->
+  <!-- 1. Sobre cerrado con sello de cera en forma de corazón realista -->
   <div id="envelope-overlay">
     <p class="envelope-caption">Toca el corazón para abrir la invitación</p>
     <div id="wax-envelope" class="wax-envelope-wrap" onclick="abrirSobre()">
@@ -360,20 +423,22 @@
         <div class="heart-wax-seal" aria-label="Abrir invitación">
           <svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <radialGradient id="waxHeartGrad" cx="38%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#f7dfd0"/>
-                <stop offset="45%" stop-color="#e3b699"/>
-                <stop offset="85%" stop-color="#c6906e"/>
-                <stop offset="100%" stop-color="#a67252"/>
+              <radialGradient id="waxHeartGrad" cx="38%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#faeadc"/>
+                <stop offset="38%" stop-color="#e5b899"/>
+                <stop offset="76%" stop-color="#c48c68"/>
+                <stop offset="100%" stop-color="#9e6948"/>
               </radialGradient>
-              <radialGradient id="waxHighlight" cx="35%" cy="28%" r="35%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+              <radialGradient id="waxHighlight" cx="35%" cy="26%" r="36%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
                 <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <path d="M60 104 C56 101 10 70 10 35 C10 16 25 6 41 6 C50 6 57 11 60 17 C63 11 70 6 79 6 C95 6 110 16 110 35 C110 70 64 101 60 104 Z"
-                  fill="url(#waxHeartGrad)" stroke="#b68262" stroke-width="2.5"/>
-            <ellipse cx="42" cy="30" rx="14" ry="9" transform="rotate(-22 42 30)" fill="url(#waxHighlight)"/>
+            <path d="M60 105 C45 95 10 70 9 38 C7 18 23 6 41 7 C50 7.5 57 12.5 60 19 C63 12.5 70 7.5 79 7 C97 6 113 18 111 38 C110 70 75 95 60 105 Z"
+                  fill="url(#waxHeartGrad)" stroke="#a87250" stroke-width="2.2"/>
+            <path d="M60 95 C47 86 18 64 17 38 C16 23 28 14 42 15 C50 15.5 56 20 60 26 C64 20 70 15.5 78 15 C92 14 104 23 103 38 C102 64 73 86 60 95 Z"
+                  fill="none" stroke="rgba(255,245,235,0.55)" stroke-width="1.3"/>
+            <ellipse cx="42" cy="29" rx="15" ry="9" transform="rotate(-22 42 29)" fill="url(#waxHighlight)"/>
           </svg>
           <span id="wax-initials" class="seal-label">L&amp;W</span>
         </div>
@@ -391,13 +456,13 @@
     <a href="#rsvp-galeria">Confirmar</a>
   </nav>
 
-  <!-- Portada -->
-  <header id="inicio" class="hero">
+  <!-- 3. Portada centrada con contador regresivo -->
+  <header id="inicio" class="hero" style="position:relative;">
+    <button class="img-pencil-corner" title="Editar foto de portada y encuadre" onclick="abrirEditorImagen('foto_portada', 'Foto de portada')">✏️</button>
     <div class="hero-content">
       <div>
         <span id="tipo-evento" class="hero-subtitle">Nuestra Boda</span>
         <button class="edit-pencil" title="Editar tipo de evento" onclick="abrirEditorTexto('tipo_evento', 'Tipo de evento')">✏️</button>
-        <button class="edit-pencil" title="Subir o cambiar foto de portada" onclick="abrirEditorImagen('foto_portada', 'Foto de portada')">🖼️</button>
       </div>
       <div>
         <h1 id="titulo-principal">Lilia y Waldir</h1>
@@ -434,28 +499,29 @@
     <div id="story-gallery" class="story-gallery"></div>
   </section>
 
-  <!-- Calendario -->
+  <!-- 2. Calendario limpio (sin botones de editar fecha) -->
   <section id="fecha">
     <div class="calendar-box">
       <div>
         <h3 id="mes-texto" class="calendar-month serif">Octubre</h3>
-        <button class="edit-pencil" title="Cambiar fecha en el calendario" onclick="abrirSelectorFecha()">📅</button>
       </div>
       <div id="week-grid" class="week-grid"></div>
       <a id="btn-calendar" href="#" target="_blank" rel="noopener" class="btn btn-outline">Agregar al calendario</a>
     </div>
   </section>
 
-  <!-- Ceremonia y Celebración -->
+  <!-- 5. Ceremonia y Celebración (un solo botón claro para admin; 3 enlaces al invitado) -->
   <section id="ubicacion">
     <div style="text-align:center;"><h2 class="section-title">Dónde y Cuándo</h2></div>
     <div class="divider"></div>
     <div class="locations-grid">
       <div class="location-card">
-        <img id="ceremonia-foto" src="" alt="Ceremonia">
+        <div style="position:relative;">
+          <img id="ceremonia-foto" src="" alt="Ceremonia">
+          <button class="img-pencil-corner" title="Cambiar foto ceremonia y encuadre" onclick="abrirEditorImagen('ceremonia_foto', 'Foto de Ceremonia')">✏️</button>
+        </div>
         <h3>
           Ceremonia
-          <button class="edit-pencil" title="Cambiar foto ceremonia" onclick="abrirEditorImagen('ceremonia_foto', 'Foto de Ceremonia')">🖼️</button>
         </h3>
         <p>
           <strong>Hora:</strong> <span id="ceremonia-hora"></span>
@@ -465,19 +531,23 @@
           <span id="ceremonia-lugar"></span>
           <button class="edit-pencil" onclick="abrirEditorTexto('ceremonia_lugar', 'Lugar de ceremonia')">✏️</button>
         </p>
+        <div style="margin-top:0.6rem;">
+          <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorMapa('ceremonia_maps', 'Ubicación o enlace de Google Maps (Ceremonia)')">📍 Agregar / editar ubicación</button>
+        </div>
         <div class="map-apps">
           <a id="ceremonia-gmaps" href="#" target="_blank" rel="noopener" class="btn btn-sm">Google Maps</a>
           <a id="ceremonia-waze" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Waze</a>
           <a id="ceremonia-apple" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Apple Maps</a>
-          <button class="edit-pencil" title="Configurar ubicación de mapas" onclick="abrirEditorMapa('ceremonia_maps', 'Ubicación o enlace de Google Maps (Ceremonia)')">📍</button>
         </div>
       </div>
 
       <div class="location-card">
-        <img id="recepcion-foto" src="" alt="Celebración">
+        <div style="position:relative;">
+          <img id="recepcion-foto" src="" alt="Celebración">
+          <button class="img-pencil-corner" title="Cambiar foto celebración y encuadre" onclick="abrirEditorImagen('recepcion_foto', 'Foto de Celebración')">✏️</button>
+        </div>
         <h3>
           Celebración
-          <button class="edit-pencil" title="Cambiar foto celebración" onclick="abrirEditorImagen('recepcion_foto', 'Foto de Celebración')">🖼️</button>
         </h3>
         <p>
           <strong>Hora:</strong> <span id="recepcion-hora"></span>
@@ -487,17 +557,19 @@
           <span id="recepcion-lugar"></span>
           <button class="edit-pencil" onclick="abrirEditorTexto('recepcion_lugar', 'Lugar de celebración')">✏️</button>
         </p>
+        <div style="margin-top:0.6rem;">
+          <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorMapa('recepcion_maps', 'Ubicación o enlace de Google Maps (Celebración)')">📍 Agregar / editar ubicación</button>
+        </div>
         <div class="map-apps">
           <a id="recepcion-gmaps" href="#" target="_blank" rel="noopener" class="btn btn-sm">Google Maps</a>
           <a id="recepcion-waze" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Waze</a>
           <a id="recepcion-apple" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Apple Maps</a>
-          <button class="edit-pencil" title="Configurar ubicación de mapas" onclick="abrirEditorMapa('recepcion_maps', 'Ubicación o enlace de Google Maps (Celebración)')">📍</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Mesa de Regalos -->
+  <!-- 6. Mesa de Regalos (constructor dinámico con desplegable y "+ Agregar otro" solo para admin) -->
   <section id="regalos">
     <div class="gift-banner">
       <div style="text-align:center;"><h2 class="section-title">Mesa de Regalos</h2></div>
@@ -507,36 +579,40 @@
         <button class="edit-pencil" onclick="abrirEditorTexto('regalos_texto', 'Mensaje de mesa de regalos', true)">✏️</button>
       </p>
       <div class="admin-only-note">
-        💡 <strong>Nota para el anfitrión:</strong> Aquí puedes colocar uno o varios enlaces a tu mesa de regalos (separados por coma) o escribir tus datos bancarios para transferencia.
+        💡 <strong>Nota para el anfitrión:</strong> Selecciona el tipo de opción, escribe el enlace o datos bancarios y usa <strong>+ Agregar otro</strong>.
       </div>
       <div id="regalos-links-container" style="margin-bottom:1rem; display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;"></div>
       <div id="regalos-banco-texto" style="color:var(--muted); font-size:0.92rem; margin-bottom:1rem; white-space:pre-line;"></div>
-      <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorEnlace('regalos_url', 'Mesa de regalos o datos bancarios', 'Puedes pegar uno o varios enlaces (ej. Liverpool, Amazon) separados por coma, o escribir aquí tu CLABE / cuenta bancaria.')">🔗 Editar enlaces / datos bancarios</button>
+      <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirConstructorRegalos()">🎁 Configurar regalos y datos bancarios</button>
     </div>
   </section>
 
-  <!-- Código de Vestimenta & Tips -->
+  <!-- 7 & 8. Código de Vestimenta (texto completo editable + Enter natural) & Tips y Notas (Enter natural) -->
   <section id="vestimenta">
     <div style="text-align:center;"><h2 class="section-title">Código de Vestimenta</h2></div>
     <div class="divider"></div>
-    <p style="text-align:center; color:var(--muted);">
-      Pedimos que la vestimenta sea <strong id="dresscode-tipo">Semi-formal</strong>
-      <button class="edit-pencil" onclick="abrirEditorTexto('dresscode_tipo', 'Tipo de vestimenta')">✏️</button>. Aquí algunas recomendaciones:
+    <p id="dresscode-intro-wrap" style="text-align:center; color:var(--muted);">
+      <span id="dresscode-intro-texto">Pedimos que la vestimenta sea Semi-formal. Aquí algunas recomendaciones:</span>
+      <button class="edit-pencil" onclick="abrirEditorTexto('dresscode_intro', 'Texto de Código de Vestimenta', true)">✏️</button>
     </p>
     <div class="dresscode-grid">
       <div class="dress-card">
         <h3>Caballeros</h3>
         <ul id="dresscode-hombres"></ul>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorTexto('dresscode_hombres', 'Recomendaciones para Caballeros (separadas por coma)', true)">✏️ Texto</button>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorImagen('dresscode_hombres_img', 'Imagen Caballeros (se prefiere fondo transparente)')">🖼️ Imagen</button>
-        <img id="dresscode-hombres-img" class="dress-img" src="" alt="Caballeros">
+        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorListaNatural('dresscode_hombres', 'Recomendaciones para Caballeros (una por línea con Enter)')">✏️ Texto</button>
+        <div style="position:relative; margin-top:0.5rem;">
+          <img id="dresscode-hombres-img" class="dress-img" src="" alt="Caballeros">
+          <button class="img-pencil-corner" title="Cambiar imagen caballeros y encuadre" onclick="abrirEditorImagen('dresscode_hombres_img', 'Imagen Caballeros')">✏️</button>
+        </div>
       </div>
       <div class="dress-card">
         <h3>Damas</h3>
         <ul id="dresscode-mujeres"></ul>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorTexto('dresscode_mujeres', 'Recomendaciones para Damas (separadas por coma)', true)">✏️ Texto</button>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorImagen('dresscode_mujeres_img', 'Imagen Damas (se prefiere fondo transparente)')">🖼️ Imagen</button>
-        <img id="dresscode-mujeres-img" class="dress-img" src="" alt="Damas">
+        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorListaNatural('dresscode_mujeres', 'Recomendaciones para Damas (una por línea con Enter)')">✏️ Texto</button>
+        <div style="position:relative; margin-top:0.5rem;">
+          <img id="dresscode-mujeres-img" class="dress-img" src="" alt="Damas">
+          <button class="img-pencil-corner" title="Cambiar imagen damas y encuadre" onclick="abrirEditorImagen('dresscode_mujeres_img', 'Imagen Damas')">✏️</button>
+        </div>
       </div>
     </div>
 
@@ -544,11 +620,11 @@
       <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Tips y Notas</h3>
       <p style="color:var(--muted); margin-bottom:1rem;">Información adicional a tomar en cuenta.</p>
       <button class="btn btn-outline" onclick="document.getElementById('modal-tips').classList.add('open')">Más info.</button>
-      <button class="edit-pencil" onclick="abrirEditorTexto('tips_notas', 'Tips y notas', true)">✏️</button>
+      <button class="edit-pencil" onclick="abrirEditorListaNatural('tips_notas', 'Tips y notas (escribe con Enter cada línea)')">✏️</button>
     </div>
   </section>
 
-  <!-- Programa con íconos elegantes -->
+  <!-- 9. Programa con íconos elegantes de fondo transparente -->
   <section id="programa">
     <div style="text-align:center;">
       <h2 class="section-title">Programa</h2>
@@ -558,19 +634,28 @@
     <div id="timeline-container" class="timeline"></div>
   </section>
 
-  <!-- Galería, RSVP y Contacto WhatsApp -->
+  <!-- 10. Descubre nuestros momentos (solo galería) y sección independiente debajo para RSVP con un solo botón -->
   <section id="rsvp-galeria">
     <div class="cta-box">
       <div style="text-align:center;"><h2 class="section-title">Descubre nuestros momentos</h2></div>
       <div class="divider"></div>
       <p style="max-width:620px; margin:0 auto; color:var(--muted);">
-        Sumérgete en nuestro viaje de amor. Te invitamos a confirmar tu asistencia, revivir cada instante en nuestra galería o escribirnos directamente.
+        Revive cada instante especial en nuestra galería.
       </p>
       <div class="cta-buttons">
-        <a id="btn-rsvp" href="#" target="_blank" rel="noopener" class="btn">Confirmar Asistencia (RSVP)</a>
-        <a id="btn-galeria" href="#" target="_blank" rel="noopener" class="btn btn-outline">Ver Galería</a>
-        <a id="btn-whatsapp" href="#" target="_blank" rel="noopener" class="btn btn-outline">Enviar mensaje por WhatsApp</a>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorTexto('whatsapp_anfitrion', 'Número de celular para WhatsApp (ej. 5215512345678)')">📱 Celular WhatsApp</button>
+        <a id="btn-galeria" href="#" target="_blank" rel="noopener" class="btn">Ver Galería</a>
+      </div>
+    </div>
+
+    <div id="rsvp-independiente" class="cta-box" style="margin-top:2rem;">
+      <div style="text-align:center;"><h2 class="section-title">Confirmar Asistencia (RSVP)</h2></div>
+      <div class="divider"></div>
+      <p style="max-width:620px; margin:0 auto; color:var(--muted);">
+        Confirma tu asistencia para acompañarnos en este día tan especial.
+      </p>
+      <div class="cta-buttons">
+        <a id="btn-rsvp-unico" href="#" target="_blank" rel="noopener" class="btn">Confirmar Asistencia</a>
+        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirConfigRsvpUnico()">📱 Celular WhatsApp</button>
       </div>
     </div>
   </section>
@@ -579,7 +664,7 @@
   <div id="modal-tips" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-content">
       <h3 class="serif" style="font-size:2rem; color:var(--primary);">Tips y Notas</h3>
-      <p id="tips-texto" style="color:var(--muted); margin:1rem 0 1.5rem; text-align:center;"></p>
+      <div id="tips-texto" style="color:var(--muted); margin:1rem 0 1.5rem; text-align:left;"></div>
       <div style="text-align:center;"><button class="btn" onclick="document.getElementById('modal-tips').classList.remove('open')">Cerrar</button></div>
     </div>
   </div>
@@ -597,7 +682,7 @@
     </div>
   </div>
 
-  <!-- Modal Editor General (Texto + Fuente + Color + Enlace) -->
+  <!-- Modal Editor General (Texto + Fuente + Color) -->
   <div id="modal-edit" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-content">
       <h3 id="edit-label" class="serif" style="font-size:1.8rem; color:var(--primary);">Editar</h3>
@@ -628,17 +713,50 @@
     </div>
   </div>
 
-  <!-- Modal Subir Imagen desde Celular/PC a Google Drive -->
+  <!-- Modal Constructor Dinámico Regalos y Datos Bancarios -->
+  <div id="modal-gifts-builder" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-content">
+      <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Mesa de Regalos y Datos Bancarios</h3>
+      <div class="helper-hint">Elige el tipo en la lista, escribe el enlace o los datos bancarios y agrega los que necesites.</div>
+      <div id="gift-builder-rows"></div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="agregarFilaRegalo()">+ Agregar otro</button>
+      <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:1.2rem;">
+        <button class="btn" onclick="aplicarConstructorRegalos()">Aplicar</button>
+        <button class="btn btn-outline" onclick="document.getElementById('modal-gifts-builder').classList.remove('open')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Config RSVP Único -->
+  <div id="modal-rsvp-config" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-content">
+      <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Configurar botón RSVP</h3>
+      <div class="helper-hint">Si ingresas un número de celular, el botón usará WhatsApp con ese número; si lo dejas vacío, usará el enlace asignado.</div>
+      <label style="font-size:0.82rem; color:var(--muted);">Celular WhatsApp (incluye lada, ej. 5215512345678):</label>
+      <input type="text" id="rsvp-phone-field" placeholder="Ej. 5215512345678" />
+      <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:0.5rem;">
+        <button class="btn" onclick="aplicarConfigRsvpUnico()">Aplicar</button>
+        <button class="btn btn-outline" onclick="document.getElementById('modal-rsvp-config').classList.remove('open')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Subir Imagen desde Celular/PC a Google Drive + Vista Previa Arrastrable -->
   <div id="modal-image" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-content">
       <h3 id="img-modal-title" class="serif" style="font-size:1.8rem; color:var(--primary);">Cambiar Imagen</h3>
       <div id="img-modal-note" class="helper-hint">
-        Sube una foto o imagen desde tu computadora o celular. Se guardará automáticamente en tu carpeta de Google Drive.
+        Selecciona una foto desde tu dispositivo o arrastra la vista previa para ajustar el encuadre.
       </div>
-      <input type="file" id="img-file-input" accept="image/*" />
-      <p id="img-upload-status" style="font-size:0.82rem; color:var(--primary); margin:0.4rem 0 0.8rem;"></p>
-      <div style="display:flex; gap:0.75rem; justify-content:center;">
+      <input type="file" id="img-file-input" accept="image/*" onchange="prepararImagenSeleccionada(event)" />
+      <div id="drag-crop-box" class="drag-crop-box" title="Arrastra para ajustar el encuadre">
+        <img id="drag-crop-preview" src="" alt="Vista previa de encuadre" />
+      </div>
+      <p style="font-size:0.75rem; color:var(--muted); text-align:center;">Arrastra dentro del recuadro para acomodar el encuadre.</p>
+      <p id="img-upload-status" style="font-size:0.82rem; color:var(--primary); margin:0.5rem 0 0.8rem;"></p>
+      <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
         <button id="btn-subir-img" class="btn" onclick="subirImagenDrive()">Subir a Drive</button>
+        <button class="btn btn-outline" onclick="guardarSoloEncuadreImagen()">Guardar encuadre</button>
         <button class="btn btn-outline" onclick="document.getElementById('modal-image').classList.remove('open')">Cerrar</button>
       </div>
     </div>
@@ -656,648 +774,946 @@
       <label style="font-size:0.82rem; color:var(--muted);">Hora de inicio:</label>
       <input type="time" id="picker-time-input" />
       <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:0.5rem;">
-        <button class="btn" onclick="aplicarFechaSeleccionada()">Aplicar fecha</button>
+        <button class="btn" onclick="aplicarFechaCalendario()">Aplicar fecha</button>
         <button class="btn btn-outline" onclick="document.getElementById('modal-date').classList.remove('open')">Cancelar</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Editor de Programa -->
-  <div id="modal-programa" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-content">
-      <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Editar Programa</h3>
-      <div class="helper-hint">
-        Escribe cada etapa en una línea con el formato: <strong>Hora | Etapa</strong> (ejemplo: <code>14:30 horas | Ceremonia</code>).
-      </div>
-      <textarea id="programa-lines-textarea" rows="7"></textarea>
-      <div style="display:flex; gap:0.75rem; justify-content:center;">
-        <button class="btn" onclick="aplicarPrograma()">Guardar etapas</button>
-        <button class="btn btn-outline" onclick="document.getElementById('modal-programa').classList.remove('open')">Cancelar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Barra flotante Modo Anfitrión -->
   <div id="admin-bar">
-    <span>✨ Modo Anfitrión</span>
-    <label style="display:inline-flex; align-items:center; gap:4px;">
-      Acento: <input type="color" id="picker-primary" onchange="cambiarColor('--primary', this.value)" />
-    </label>
-    <label style="display:inline-flex; align-items:center; gap:4px;">
-      Fondo: <input type="color" id="picker-bg" onchange="cambiarColor('--bg', this.value)" />
-    </label>
-    <button class="btn btn-sm" onclick="guardarEnAppsScript()">💾 Guardar</button>
+    <span>Modo Anfitrión activo</span>
+    <button class="btn btn-sm" onclick="guardarCambiosEnSheet()">Guardar cambios</button>
     <button class="btn btn-sm btn-outline" style="color:#fff; border-color:#fff;" onclick="salirModoAdmin()">Salir</button>
   </div>
 
   <footer>
-    © 2026 por <strong>Brilla Eventos</strong> • Invitaciones Digitales •
-    <a href="#" onclick="event.preventDefault(); abrirLoginAdmin();" style="color:var(--muted); text-decoration:underline;">Modo Anfitrión</a> •
-    <a href="#" onclick="event.preventDefault(); mostrarSobre();" style="color:var(--muted); text-decoration:underline;">Ver sobre</a>
+    Invitación Digital creada con cariño • Brilla Eventos
   </footer>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyfh8ORaFTv3JW-hsSsBmvnQRbIn9PJkW4VD5kLE0z5pQL_YLZZhuQlHxEf3Rpywgm6/exec';
+    const APPS_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_WEB_APP_APPS_SCRIPT';
 
-    let EVENTO_ACTUAL = {};
-    let CAMBIOS_PENDIENTES = {};
-    let ESTILOS_TEXTO = {};
-    let ADMIN_PASSWORD = '';
-    let EDIT_CTX = null;
-    let countdownInterval = null;
+    const urlParams = new URLSearchParams(window.location.search);
+    const EVENTO_SLUG = (urlParams.get('evento') || 'lilia-y-waldir').trim().toLowerCase();
 
-    // Mapeo de campo de dato -> selector DOM para fuente y color
-    const CAMPO_DOM_MAP = {
-      tipo_evento: '#tipo-evento',
-      titulo_principal: '#titulo-principal',
-      historia_titulo: '#historia-titulo',
-      historia_texto: '#historia-texto',
-      mes_texto: '#mes-texto',
-      ceremonia_hora: '#ceremonia-hora',
-      ceremonia_lugar: '#ceremonia-lugar',
-      recepcion_hora: '#recepcion-hora',
-      recepcion_lugar: '#recepcion-lugar',
-      regalos_texto: '#regalos-texto',
-      dresscode_tipo: '#dresscode-tipo',
-      tips_notas: '#tips-texto'
+    let datosEvento = {
+      tipo_evento: 'Nuestra Boda',
+      titulo_principal: 'Lilia y Waldir',
+      fecha_hero: '17 • Octubre • 2026',
+      fecha_iso: '2026-10-17',
+      hora_evento: '16:00',
+      mes_texto: 'Octubre',
+      foto_portada: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
+      historia_titulo: 'Nuestra Historia de Amor',
+      historia_texto: 'Desde el primer día supimos que queríamos caminar juntos. Acompáñanos a celebrar este nuevo capítulo.',
+      historia_fotos: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80,https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80',
+      ceremonia_foto: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80',
+      ceremonia_hora: '16:00 hrs',
+      ceremonia_lugar: 'Parroquia / Jardín Principal',
+      ceremonia_maps: 'Ciudad de México',
+      recepcion_foto: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80',
+      recepcion_hora: '18:00 hrs',
+      recepcion_lugar: 'Salón / Jardín de Eventos',
+      recepcion_maps: 'Ciudad de México',
+      regalos_texto: 'Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros:',
+      regalos_url: '',
+      dresscode_intro: 'Pedimos que la vestimenta sea Semi-formal. Aquí algunas recomendaciones:',
+      dresscode_tipo: 'Semi-formal',
+      dresscode_hombres: 'Traje o pantalón de vestir con camisa,Saco opcional,Zapato formal',
+      dresscode_hombres_img: 'https://cdn-icons-png.flaticon.com/512/892/892458.png',
+      dresscode_mujeres: 'Vestido midi o largo,Tacón cómodo o plataforma,Chalina o abrigo ligero',
+      dresscode_mujeres_img: 'https://cdn-icons-png.flaticon.com/512/892/892434.png',
+      tips_notas: 'Llegar 20 minutos antes.,Evento en jardín.',
+      programa: '16:00 hrs - Ceremonia,18:00 hrs - Recepción y brindis,19:30 hrs - Cena,21:00 hrs - Fiesta',
+      rsvp_url: '#rsvp-independiente',
+      galeria_url: '#rsvp-galeria',
+      whatsapp_anfitrion: '',
+      estilos: {},
+      encuadres: {}
     };
 
+    let adminPasswordActual = '';
+    let campoEditando = null;
+    let esListaNatural = false;
+    let imagenEditandoKey = null;
+    let archivoImagenPreparado = null;
+    let encuadreActual = { x: 50, y: 50 };
+    let countdownInterval = null;
+
     function abrirSobre() {
-      const env = document.getElementById('wax-envelope');
+      const wrap = document.getElementById('wax-envelope');
       const overlay = document.getElementById('envelope-overlay');
-      env.classList.add('opening');
-      setTimeout(() => overlay.classList.add('hidden'), 650);
+      if (!wrap || !overlay) return;
+      wrap.classList.add('opening');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 650);
     }
 
-    function mostrarSobre() {
-      document.body.classList.remove('admin-mode');
-      document.getElementById('wax-envelope').classList.remove('opening');
-      document.getElementById('envelope-overlay').classList.remove('hidden');
+    function obtenerEncuadre(clave) {
+      const enc = (datosEvento.encuadres && datosEvento.encuadres[clave]) || { x: 50, y: 50 };
+      return {
+        x: typeof enc.x === 'number' ? enc.x : 50,
+        y: typeof enc.y === 'number' ? enc.y : 50
+      };
     }
 
-    function abrirLoginAdmin() {
-      document.getElementById('admin-pass-input').value = '';
-      document.getElementById('modal-login').classList.add('open');
+    function aplicarEncuadreAElemento(el, clave) {
+      if (!el) return;
+      const enc = obtenerEncuadre(clave);
+      el.style.objectPosition = enc.x + '% ' + enc.y + '%';
+      el.style.backgroundPosition = enc.x + '% ' + enc.y + '%';
     }
 
-    function verificarLogin() {
-      const pass = document.getElementById('admin-pass-input').value;
-      if (!pass) return;
-      ADMIN_PASSWORD = pass;
-      document.getElementById('modal-login').classList.remove('open');
-      document.body.classList.add('admin-mode');
-      document.getElementById('envelope-overlay').classList.add('hidden');
-      document.getElementById('picker-primary').value = EVENTO_ACTUAL.color_primario || '#8c6d46';
-      document.getElementById('picker-bg').value = EVENTO_ACTUAL.color_fondo || '#faf8f5';
-      renderEvento(EVENTO_ACTUAL);
-    }
+    function renderizarTodo() {
+      const nombres = datosEvento.titulo_principal || 'Nuestra Boda';
+      document.getElementById('env-title-preview').textContent = nombres;
+      const partesNombre = nombres.split(/\s+(?:y|&|\+)\s+/i);
+      const iniciales = partesNombre.length >= 2
+        ? (partesNombre[0][0] || '') + '&' + (partesNombre[1][0] || '')
+        : (nombres.slice(0, 2) || 'B&E');
+      document.getElementById('wax-initials').textContent = iniciales.toUpperCase();
 
-    function salirModoAdmin() {
-      ADMIN_PASSWORD = '';
-      document.body.classList.remove('admin-mode');
-      renderEvento(EVENTO_ACTUAL);
-    }
+      const heroEl = document.getElementById('inicio');
+      heroEl.style.backgroundImage = `url('${datosEvento.foto_portada || ''}')`;
+      aplicarEncuadreAElemento(heroEl, 'foto_portada');
 
-    function abrirEditorTexto(campo, etiqueta, multilinea = false, helperMsg = '', conEstilo = true) {
-      EDIT_CTX = { tipo: 'texto', campo, multilinea };
-      document.getElementById('edit-label').textContent = etiqueta;
+      document.getElementById('tipo-evento').textContent = datosEvento.tipo_evento || 'Nuestra Boda';
+      document.getElementById('titulo-principal').textContent = nombres;
+      document.getElementById('fecha-hero').textContent = datosEvento.fecha_hero || '';
+      document.getElementById('mes-texto').textContent = datosEvento.mes_texto || '';
 
-      const helper = document.getElementById('edit-helper');
-      if (helperMsg) {
-        helper.textContent = helperMsg;
-        helper.style.display = 'block';
+      document.getElementById('historia-titulo').textContent = datosEvento.historia_titulo || 'Nuestra Historia de Amor';
+      document.getElementById('historia-texto').textContent = datosEvento.historia_texto || '';
+
+      const galeriaEl = document.getElementById('story-gallery');
+      galeriaEl.innerHTML = '';
+      const fotosHistoria = (datosEvento.historia_fotos || '').split(',').map(s => s.trim()).filter(Boolean);
+      fotosHistoria.forEach((url, idx) => {
+        const wrap = document.createElement('div');
+        wrap.style.position = 'relative';
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = 'Historia';
+        aplicarEncuadreAElemento(img, 'historia_foto_' + idx);
+        const btn = document.createElement('button');
+        btn.className = 'img-pencil-corner';
+        btn.title = 'Ajustar encuadre de foto';
+        btn.textContent = '✏️';
+        btn.onclick = () => abrirEditorImagen('historia_foto_' + idx, 'Encuadre foto de historia', url);
+        wrap.appendChild(img);
+        wrap.appendChild(btn);
+        galeriaEl.appendChild(wrap);
+      });
+
+      const cerImg = document.getElementById('ceremonia-foto');
+      cerImg.src = datosEvento.ceremonia_foto || '';
+      aplicarEncuadreAElemento(cerImg, 'ceremonia_foto');
+      document.getElementById('ceremonia-hora').textContent = datosEvento.ceremonia_hora || '';
+      document.getElementById('ceremonia-lugar').textContent = datosEvento.ceremonia_lugar || '';
+      configurarEnlacesMapa('ceremonia', datosEvento.ceremonia_maps || datosEvento.ceremonia_lugar);
+
+      const recImg = document.getElementById('recepcion-foto');
+      recImg.src = datosEvento.recepcion_foto || '';
+      aplicarEncuadreAElemento(recImg, 'recepcion_foto');
+      document.getElementById('recepcion-hora').textContent = datosEvento.recepcion_hora || '';
+      document.getElementById('recepcion-lugar').textContent = datosEvento.recepcion_lugar || '';
+      configurarEnlacesMapa('recepcion', datosEvento.recepcion_maps || datosEvento.recepcion_lugar);
+
+      document.getElementById('regalos-texto').textContent = datosEvento.regalos_texto || '';
+      renderizarRegalosYBancos();
+
+      // 7. Texto editable libremente debajo de Código de Vestimenta
+      let introDress = (datosEvento.dresscode_intro || '').trim();
+      if (!introDress) {
+        introDress = `Pedimos que la vestimenta sea ${datosEvento.dresscode_tipo || 'Semi-formal'}. Aquí algunas recomendaciones:`;
+      }
+      document.getElementById('dresscode-intro-texto').textContent = introDress;
+
+      // 8. Listas con escritura natural por Enter (manteniendo compatibilidad con comas antiguas)
+      renderizarListaNatural('dresscode-hombres', datosEvento.dresscode_hombres);
+      const menImg = document.getElementById('dresscode-hombres-img');
+      menImg.src = datosEvento.dresscode_hombres_img || '';
+      aplicarEncuadreAElemento(menImg, 'dresscode_hombres_img');
+
+      renderizarListaNatural('dresscode-mujeres', datosEvento.dresscode_mujeres);
+      const womenImg = document.getElementById('dresscode-mujeres-img');
+      womenImg.src = datosEvento.dresscode_mujeres_img || '';
+      aplicarEncuadreAElemento(womenImg, 'dresscode_mujeres_img');
+
+      renderizarTipsModal(datosEvento.tips_notas);
+
+      renderizarPrograma(datosEvento.programa);
+      renderizarCalendarioSemanal();
+      iniciarContador();
+
+      // 10. Solo galería en Descubre nuestros momentos y sección independiente debajo para RSVP con un solo botón
+      document.getElementById('btn-galeria').href = datosEvento.galeria_url || '#rsvp-galeria';
+
+      const rsvpBtn = document.getElementById('btn-rsvp-unico');
+      const cleanPhone = (datosEvento.whatsapp_anfitrion || '').toString().replace(/\D/g, '');
+      if (cleanPhone) {
+        const msg = encodeURIComponent(`¡Hola! Confirmo mi asistencia a ${nombres}.`);
+        rsvpBtn.href = `https://wa.me/${cleanPhone}?text=${msg}`;
+        rsvpBtn.textContent = 'Confirmar por WhatsApp';
       } else {
-        helper.style.display = 'none';
+        rsvpBtn.href = datosEvento.rsvp_url || '#rsvp-independiente';
+        rsvpBtn.textContent = 'Confirmar Asistencia';
       }
 
-      const input = document.getElementById('edit-input');
-      const textarea = document.getElementById('edit-textarea');
-      const valActual = (EVENTO_ACTUAL[campo] || '').toString();
+      aplicarEstilosGuardados();
+    }
+
+    function parsearLineasNaturales(valor) {
+      const texto = (valor || '').toString().trim();
+      if (!texto) return [];
+      if (texto.indexOf('\n') !== -1) {
+        return texto.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      }
+      return texto.split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderizarListaNatural(ulId, rawVal) {
+      const ul = document.getElementById(ulId);
+      ul.innerHTML = '';
+      parsearLineasNaturales(rawVal).forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+    }
+
+    function renderizarTipsModal(rawVal) {
+      const box = document.getElementById('tips-texto');
+      box.innerHTML = '';
+      const lineas = parsearLineasNaturales(rawVal);
+      if (!lineas.length) {
+        box.textContent = 'Sin notas adicionales por el momento.';
+        return;
+      }
+      lineas.forEach(line => {
+        const p = document.createElement('p');
+        p.style.marginBottom = '0.55rem';
+        p.textContent = '• ' + line;
+        box.appendChild(p);
+      });
+    }
+
+    function renderizarRegalosYBancos() {
+      const linksContainer = document.getElementById('regalos-links-container');
+      const bancoContainer = document.getElementById('regalos-banco-texto');
+      linksContainer.innerHTML = '';
+      bancoContainer.textContent = '';
+
+      const raw = (datosEvento.regalos_url || '').toString().trim();
+      if (!raw) return;
+
+      let parsedItems = [];
+      try {
+        const maybeArr = JSON.parse(raw);
+        if (Array.isArray(maybeArr)) parsedItems = maybeArr;
+      } catch (e) {
+        parsedItems = null;
+      }
+
+      if (parsedItems) {
+        const bancos = [];
+        parsedItems.forEach(item => {
+          const val = (item && item.value ? item.value : '').trim();
+          if (!val) return;
+          const tipo = (item && item.type ? item.type : 'Mesa de regalos').trim();
+          if (tipo === 'Datos bancarios') {
+            bancos.push(val);
+          } else {
+            const a = document.createElement('a');
+            a.href = /^https?:\/\//i.test(val) ? val : 'https://' + val;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.className = 'btn btn-sm';
+            a.textContent = tipo;
+            linksContainer.appendChild(a);
+          }
+        });
+        bancoContainer.textContent = bancos.join('\n\n');
+        return;
+      }
+
+      const partes = raw.split(',').map(p => p.trim()).filter(Boolean);
+      const bancosLegacy = [];
+      partes.forEach((parte, idx) => {
+        if (/^https?:\/\//i.test(parte)) {
+          const a = document.createElement('a');
+          a.href = parte;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.className = 'btn btn-sm';
+          a.textContent = partes.length > 1 ? `Opción de regalo ${idx + 1}` : 'Ver mesa de regalos';
+          linksContainer.appendChild(a);
+        } else {
+          bancosLegacy.push(parte);
+        }
+      });
+      bancoContainer.textContent = bancosLegacy.join('\n');
+    }
+
+    function configurarEnlacesMapa(prefijo, consultaRaw) {
+      const consulta = (consultaRaw || '').trim();
+      const gmapsEl = document.getElementById(`${prefijo}-gmaps`);
+      const wazeEl = document.getElementById(`${prefijo}-waze`);
+      const appleEl = document.getElementById(`${prefijo}-apple`);
+
+      if (!consulta) {
+        gmapsEl.href = '#';
+        wazeEl.href = '#';
+        appleEl.href = '#';
+        return;
+      }
+
+      if (/^https?:\/\//i.test(consulta)) {
+        gmapsEl.href = consulta;
+        const q = encodeURIComponent(consulta);
+        wazeEl.href = `https://waze.com/ul?q=${q}&navigate=yes`;
+        appleEl.href = `https://maps.apple.com/?q=${q}`;
+      } else {
+        const q = encodeURIComponent(consulta);
+        gmapsEl.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+        wazeEl.href = `https://waze.com/ul?q=${q}&navigate=yes`;
+        appleEl.href = `https://maps.apple.com/?q=${q}`;
+      }
+    }
+
+    function obtenerIconoTransparenteSvg(textoEtapa) {
+      const t = (textoEtapa || '').toLowerCase();
+      if (t.includes('ceremonia') || t.includes('misa') || t.includes('anillo')) {
+        return '<svg viewBox="0 0 24 24"><circle cx="9.5" cy="13.5" r="5"/><circle cx="14.5" cy="13.5" r="5"/><path d="M12 4.5l1.5 2.5L12 9l-1.5-2z"/></svg>';
+      }
+      if (t.includes('brindis') || t.includes('cóctel') || t.includes('cocktail') || t.includes('recepción')) {
+        return '<svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3z"/><path d="M12 13v7"/><path d="M8 20h8"/></svg>';
+      }
+      if (t.includes('cena') || t.includes('banquete') || t.includes('comida')) {
+        return '<svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M17 3c2.5 2 2.5 7 0 9"/></svg>';
+      }
+      if (t.includes('fiesta') || t.includes('baile') || t.includes('música') || t.includes('vals')) {
+        return '<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+      }
+      return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+    }
+
+    function renderizarPrograma(programaRaw) {
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = '';
+      const pasos = parsearLineasNaturales(programaRaw);
+
+      pasos.forEach((paso) => {
+        const partes = paso.split(/\s+[-–—]\s+/);
+        const hora = partes.length > 1 ? partes[0] : '';
+        const titulo = partes.length > 1 ? partes.slice(1).join(' - ') : paso;
+
+        const item = document.createElement('div');
+        item.className = 'timeline-item';
+        item.innerHTML = `
+          <div class="timeline-icon">${obtenerIconoTransparenteSvg(titulo)}</div>
+          <div class="timeline-time">${hora}</div>
+          <div class="timeline-title">${titulo}</div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function obtenerFechaEventoDate() {
+      const iso = (datosEvento.fecha_iso || '').trim();
+      const hora = (datosEvento.hora_evento || '16:00').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const [hh, mm] = hora.split(':').map(Number);
+        return new Date(y, m - 1, d, hh || 0, mm || 0, 0);
+      }
+      return new Date(2026, 9, 17, 16, 0, 0);
+    }
+
+    function renderizarCalendarioSemanal() {
+      const fechaEvento = obtenerFechaEventoDate();
+      const grid = document.getElementById('week-grid');
+      grid.innerHTML = '';
+
+      const nombresDias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+      const diaSemanaIdx = (fechaEvento.getDay() + 6) % 7;
+      const lunes = new Date(fechaEvento);
+      lunes.setDate(fechaEvento.getDate() - diaSemanaIdx);
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(lunes);
+        d.setDate(lunes.getDate() + i);
+        const esDiaEvento = d.getDate() === fechaEvento.getDate() &&
+                            d.getMonth() === fechaEvento.getMonth() &&
+                            d.getFullYear() === fechaEvento.getFullYear();
+
+        const col = document.createElement('div');
+        col.className = 'day-col';
+        col.innerHTML = `
+          <span class="day-name">${nombresDias[i]}</span>
+          <span class="day-num ${esDiaEvento ? 'active' : ''}">${d.getDate()}</span>
+        `;
+        grid.appendChild(col);
+      }
+
+      const pad = n => String(n).padStart(2, '0');
+      const startStr = `${fechaEvento.getFullYear()}${pad(fechaEvento.getMonth() + 1)}${pad(fechaEvento.getDate())}T${pad(fechaEvento.getHours())}${pad(fechaEvento.getMinutes())}00`;
+      const endDate = new Date(fechaEvento.getTime() + 4 * 60 * 60 * 1000);
+      const endStr = `${endDate.getFullYear()}${pad(endDate.getMonth() + 1)}${pad(endDate.getDate())}T${pad(endDate.getHours())}${pad(endDate.getMinutes())}00`;
+      const tituloCal = encodeURIComponent(datosEvento.titulo_principal || 'Evento');
+      const lugarCal = encodeURIComponent(datosEvento.recepcion_lugar || datosEvento.ceremonia_lugar || '');
+
+      document.getElementById('btn-calendar').href =
+        `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${tituloCal}&dates=${startStr}/${endStr}&location=${lugarCal}`;
+    }
+
+    function iniciarContador() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const objetivo = obtenerFechaEventoDate().getTime();
+
+      function actualizar() {
+        const ahora = Date.now();
+        const diff = Math.max(0, objetivo - ahora);
+
+        const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutos = Math.floor((diff / (1000 * 60)) % 60);
+        const segundos = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(dias).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(horas).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(minutos).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(segundos).padStart(2, '0');
+      }
+
+      actualizar();
+      countdownInterval = setInterval(actualizar, 1000);
+    }
+
+    function abrirSelectorFecha() {
+      document.getElementById('picker-date-input').value = datosEvento.fecha_iso || '2026-10-17';
+      document.getElementById('picker-time-input').value = datosEvento.hora_evento || '16:00';
+      document.getElementById('modal-date').classList.add('open');
+    }
+
+    function aplicarFechaCalendario() {
+      const nuevaFechaIso = document.getElementById('picker-date-input').value;
+      const nuevaHora = document.getElementById('picker-time-input').value || '16:00';
+      if (!nuevaFechaIso) return;
+
+      const [y, m, d] = nuevaFechaIso.split('-').map(Number);
+      const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                     'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      const nombreMes = meses[(m || 1) - 1] || '';
+
+      datosEvento.fecha_iso = nuevaFechaIso;
+      datosEvento.hora_evento = nuevaHora;
+      datosEvento.mes_texto = nombreMes;
+      datosEvento.fecha_hero = `${d} • ${nombreMes} • ${y}`;
+
+      renderizarTodo();
+      document.getElementById('modal-date').classList.remove('open');
+    }
+
+    function abrirEditorTexto(clave, etiqueta, multilinea = false) {
+      campoEditando = clave;
+      esListaNatural = false;
+      document.getElementById('edit-label').textContent = etiqueta;
+      document.getElementById('edit-helper').style.display = 'none';
+
+      const ta = document.getElementById('edit-textarea');
+      const inp = document.getElementById('edit-input');
+      const valorActual = (datosEvento[clave] || '').toString();
 
       if (multilinea) {
-        input.style.display = 'none';
-        textarea.style.display = 'block';
-        textarea.value = valActual;
+        ta.style.display = 'block';
+        inp.style.display = 'none';
+        ta.value = valorActual;
       } else {
-        textarea.style.display = 'none';
-        input.style.display = 'block';
-        input.value = valActual;
+        inp.style.display = 'block';
+        ta.style.display = 'none';
+        inp.value = valorActual;
       }
 
-      const styleBox = document.getElementById('edit-style-controls');
-      if (conEstilo) {
-        styleBox.style.display = 'block';
-        const st = ESTILOS_TEXTO[campo] || {};
-        document.getElementById('edit-font').value = st.fontFamily || '';
-        document.getElementById('edit-color').value = st.color || '#2c2c2c';
-      } else {
-        styleBox.style.display = 'none';
-      }
+      const estiloActual = (datosEvento.estilos && datosEvento.estilos[clave]) || {};
+      document.getElementById('edit-style-controls').style.display = 'block';
+      document.getElementById('edit-font').value = estiloActual.fontFamily || '';
+      document.getElementById('edit-color').value = estiloActual.color || '#2c2c2c';
 
       document.getElementById('modal-edit').classList.add('open');
     }
 
-    function abrirEditorMapa(campo, etiqueta) {
-      abrirEditorTexto(
-        campo,
-        etiqueta,
-        false,
-        'Coloca aquí la ubicación o el enlace de Google Maps; al guardarlo, los accesos de Google Maps, Waze y Apple Maps se actualizarán automáticamente para tus invitados.',
-        false
-      );
+    function abrirEditorListaNatural(clave, etiqueta) {
+      campoEditando = clave;
+      esListaNatural = true;
+      document.getElementById('edit-label').textContent = etiqueta;
+      const helper = document.getElementById('edit-helper');
+      helper.textContent = 'Escribe cada elemento y presiona Enter para pasar al siguiente. No necesitas usar comas.';
+      helper.style.display = 'block';
+
+      const ta = document.getElementById('edit-textarea');
+      const inp = document.getElementById('edit-input');
+      ta.style.display = 'block';
+      inp.style.display = 'none';
+      ta.value = parsearLineasNaturales(datosEvento[clave]).join('\n');
+
+      const estiloActual = (datosEvento.estilos && datosEvento.estilos[clave]) || {};
+      document.getElementById('edit-style-controls').style.display = 'block';
+      document.getElementById('edit-font').value = estiloActual.fontFamily || '';
+      document.getElementById('edit-color').value = estiloActual.color || '#2c2c2c';
+
+      document.getElementById('modal-edit').classList.add('open');
     }
 
-    function abrirEditorEnlace(campo, etiqueta, helperMsg) {
-      abrirEditorTexto(campo, etiqueta, true, helperMsg, false);
+    function abrirEditorMapa(clave, etiqueta) {
+      campoEditando = clave;
+      esListaNatural = false;
+      document.getElementById('edit-label').textContent = etiqueta;
+      const helper = document.getElementById('edit-helper');
+      helper.textContent = 'Escribe la dirección o pega el enlace de Google Maps. Los invitados verán automáticamente Google Maps, Waze y Apple Maps.';
+      helper.style.display = 'block';
+
+      document.getElementById('edit-textarea').style.display = 'none';
+      const inp = document.getElementById('edit-input');
+      inp.style.display = 'block';
+      inp.value = datosEvento[clave] || '';
+      document.getElementById('edit-style-controls').style.display = 'none';
+
+      document.getElementById('modal-edit').classList.add('open');
     }
 
     function aplicarCambioGeneral() {
-      if (!EDIT_CTX) return;
-      const { campo, multilinea } = EDIT_CTX;
-      const nuevoValor = multilinea
-        ? document.getElementById('edit-textarea').value
-        : document.getElementById('edit-input').value;
+      if (!campoEditando) return;
+      const ta = document.getElementById('edit-textarea');
+      const inp = document.getElementById('edit-input');
+      let nuevoValor = ta.style.display !== 'none' ? ta.value : inp.value;
 
-      EVENTO_ACTUAL[campo] = nuevoValor;
-      CAMBIOS_PENDIENTES[campo] = nuevoValor;
-
-      if (document.getElementById('edit-style-controls').style.display !== 'none') {
-        const fontFamily = document.getElementById('edit-font').value;
-        const color = document.getElementById('edit-color').value;
-        ESTILOS_TEXTO[campo] = { fontFamily, color };
-        EVENTO_ACTUAL.estilos_texto = JSON.stringify(ESTILOS_TEXTO);
-        CAMBIOS_PENDIENTES.estilos_texto = EVENTO_ACTUAL.estilos_texto;
+      if (esListaNatural) {
+        nuevoValor = nuevoValor
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(Boolean)
+          .join('\n');
       }
 
+      datosEvento[campoEditando] = nuevoValor;
+
+      if (document.getElementById('edit-style-controls').style.display !== 'none') {
+        if (!datosEvento.estilos) datosEvento.estilos = {};
+        datosEvento.estilos[campoEditando] = {
+          fontFamily: document.getElementById('edit-font').value,
+          color: document.getElementById('edit-color').value
+        };
+      }
+
+      renderizarTodo();
       document.getElementById('modal-edit').classList.remove('open');
-      renderEvento(EVENTO_ACTUAL);
     }
 
-    // Subida de imagen desde celular o PC a Google Drive vía Apps Script
-    function abrirEditorImagen(campo, etiqueta, esGaleriaHistoria = false) {
-      EDIT_CTX = { tipo: 'imagen', campo, esGaleriaHistoria };
-      document.getElementById('img-modal-title').textContent = etiqueta;
+    const OPCIONES_REGALO = [
+      'Liverpool',
+      'Amazon',
+      'El Palacio de Hierro',
+      'Sears',
+      'Otra mesa de regalos',
+      'Datos bancarios'
+    ];
+
+    function abrirConstructorRegalos() {
+      const container = document.getElementById('gift-builder-rows');
+      container.innerHTML = '';
+
+      const raw = (datosEvento.regalos_url || '').toString().trim();
+      let filas = [];
+
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) filas = parsed;
+        } catch (e) {
+          filas = raw.split(',').map(s => s.trim()).filter(Boolean).map(v => ({
+            type: /^https?:\/\//i.test(v) ? 'Otra mesa de regalos' : 'Datos bancarios',
+            value: v
+          }));
+        }
+      }
+
+      if (!filas.length) filas = [{ type: 'Liverpool', value: '' }];
+      filas.forEach(f => agregarFilaRegalo(f.type, f.value));
+      document.getElementById('modal-gifts-builder').classList.add('open');
+    }
+
+    function agregarFilaRegalo(tipoSel = 'Liverpool', valorInicial = '') {
+      const container = document.getElementById('gift-builder-rows');
+      const row = document.createElement('div');
+      row.className = 'gift-builder-row';
+
+      const sel = document.createElement('select');
+      OPCIONES_REGALO.forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt;
+        o.textContent = opt;
+        if (opt === tipoSel) o.selected = true;
+        sel.appendChild(o);
+      });
+
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.value = valorInicial;
+      inp.placeholder = sel.value === 'Datos bancarios'
+        ? 'Banco, cuenta, CLABE y titular'
+        : 'Enlace (https://...)';
+
+      sel.onchange = () => {
+        inp.placeholder = sel.value === 'Datos bancarios'
+          ? 'Banco, cuenta, CLABE y titular'
+          : 'Enlace (https://...)';
+      };
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn btn-sm btn-outline';
+      del.textContent = '✕';
+      del.onclick = () => row.remove();
+
+      row.appendChild(sel);
+      row.appendChild(inp);
+      row.appendChild(del);
+      container.appendChild(row);
+    }
+
+    function aplicarConstructorRegalos() {
+      const rows = document.querySelectorAll('#gift-builder-rows .gift-builder-row');
+      const salida = [];
+      rows.forEach(r => {
+        const type = r.querySelector('select').value;
+        const value = r.querySelector('input').value.trim();
+        if (value) salida.push({ type, value });
+      });
+      datosEvento.regalos_url = JSON.stringify(salida);
+      renderizarTodo();
+      document.getElementById('modal-gifts-builder').classList.remove('open');
+    }
+
+    function abrirConfigRsvpUnico() {
+      document.getElementById('rsvp-phone-field').value = datosEvento.whatsapp_anfitrion || '';
+      document.getElementById('modal-rsvp-config').classList.add('open');
+    }
+
+    function aplicarConfigRsvpUnico() {
+      datosEvento.whatsapp_anfitrion = document.getElementById('rsvp-phone-field').value.trim();
+      renderizarTodo();
+      document.getElementById('modal-rsvp-config').classList.remove('open');
+    }
+
+    function aplicarEstilosGuardados() {
+      const mapa = {
+        tipo_evento: 'tipo-evento',
+        titulo_principal: 'titulo-principal',
+        fecha_hero: 'fecha-hero',
+        mes_texto: 'mes-texto',
+        historia_titulo: 'historia-titulo',
+        historia_texto: 'historia-texto',
+        ceremonia_hora: 'ceremonia-hora',
+        ceremonia_lugar: 'ceremonia-lugar',
+        recepcion_hora: 'recepcion-hora',
+        recepcion_lugar: 'recepcion-lugar',
+        regalos_texto: 'regalos-texto',
+        dresscode_intro: 'dresscode-intro-texto'
+      };
+
+      const estilos = datosEvento.estilos || {};
+      Object.keys(mapa).forEach(clave => {
+        const el = document.getElementById(mapa[clave]);
+        if (!el) return;
+        const st = estilos[clave] || {};
+        el.style.fontFamily = st.fontFamily || '';
+        el.style.color = st.color || '';
+      });
+    }
+
+    function obtenerUrlActualDeImagen(clave, urlForzada) {
+      if (urlForzada) return urlForzada;
+      if (clave.startsWith('historia_foto_')) {
+        const idx = Number(clave.replace('historia_foto_', ''));
+        const arr = (datosEvento.historia_fotos || '').split(',').map(s => s.trim()).filter(Boolean);
+        return arr[idx] || '';
+      }
+      return datosEvento[clave] || '';
+    }
+
+    function abrirEditorImagen(clave, titulo, urlForzada = '') {
+      imagenEditandoKey = clave;
+      archivoImagenPreparado = null;
+      document.getElementById('img-modal-title').textContent = titulo;
       document.getElementById('img-file-input').value = '';
       document.getElementById('img-upload-status').textContent = '';
 
-      const nota = document.getElementById('img-modal-note');
-      if (campo === 'dresscode_hombres_img' || campo === 'dresscode_mujeres_img') {
-        nota.innerHTML = 'Selecciona una imagen desde tu dispositivo. <strong>Se prefiere que la imagen tenga fondo transparente (PNG)</strong> para que luzca mejor. Se guardará en tu carpeta de Google Drive.';
-      } else {
-        nota.textContent = 'Selecciona una imagen desde tu computadora o celular. Se guardará automáticamente en tu carpeta de Google Drive.';
-      }
+      encuadreActual = obtenerEncuadre(clave);
+      const preview = document.getElementById('drag-crop-preview');
+      preview.src = obtenerUrlActualDeImagen(clave, urlForzada);
+      preview.style.objectPosition = encuadreActual.x + '% ' + encuadreActual.y + '%';
 
       document.getElementById('modal-image').classList.add('open');
     }
 
-    function abrirEditorGaleriaHistoria() {
-      abrirEditorImagen('fotos_historia', 'Agregar foto a Nuestra Historia', true);
-    }
+    (function inicializarArrastreEncuadre() {
+      const box = document.getElementById('drag-crop-box');
+      const img = document.getElementById('drag-crop-preview');
+      let arrastrando = false;
+      let lastX = 0;
+      let lastY = 0;
 
-    async function subirImagenDrive() {
-      if (!ADMIN_PASSWORD) {
-        abrirLoginAdmin();
-        return;
-      }
-      const fileInput = document.getElementById('img-file-input');
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) {
-        alert('Selecciona primero una imagen.');
-        return;
-      }
+      box.addEventListener('pointerdown', (e) => {
+        arrastrando = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        box.setPointerCapture(e.pointerId);
+      });
 
-      const statusEl = document.getElementById('img-upload-status');
-      const btn = document.getElementById('btn-subir-img');
-      btn.disabled = true;
-      statusEl.textContent = 'Subiendo imagen a Google Drive...';
+      box.addEventListener('pointermove', (e) => {
+        if (!arrastrando) return;
+        const dx = ((e.clientX - lastX) / box.clientWidth) * 100;
+        const dy = ((e.clientY - lastY) / box.clientHeight) * 100;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        encuadreActual.x = Math.max(0, Math.min(100, encuadreActual.x - dx));
+        encuadreActual.y = Math.max(0, Math.min(100, encuadreActual.y - dy));
+        img.style.objectPosition = encuadreActual.x.toFixed(1) + '% ' + encuadreActual.y.toFixed(1) + '%';
+      });
+
+      box.addEventListener('pointerup', () => { arrastrando = false; });
+      box.addEventListener('pointercancel', () => { arrastrando = false; });
+    })();
+
+    function prepararImagenSeleccionada(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const base64Data = reader.result.toString().split(',')[1];
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'subirImagen',
-              evento: EVENTO_ACTUAL.slug || 'lilia-y-waldir',
-              password: ADMIN_PASSWORD,
-              fileName: file.name,
-              mimeType: file.type || 'image/jpeg',
-              base64Data
-            })
-          });
-          const data = await res.json();
-          if (data.status === 'ok' && data.url) {
-            const { campo, esGaleriaHistoria } = EDIT_CTX;
-            if (esGaleriaHistoria) {
-              const actual = (EVENTO_ACTUAL[campo] || '').toString().trim();
-              const combinado = actual ? `${actual},${data.url}` : data.url;
-              EVENTO_ACTUAL[campo] = combinado;
-              CAMBIOS_PENDIENTES[campo] = combinado;
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 1600;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
             } else {
-              EVENTO_ACTUAL[campo] = data.url;
-              CAMBIOS_PENDIENTES[campo] = data.url;
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
             }
-            statusEl.textContent = '¡Imagen subida! Recuerda pulsar Guardar en la barra inferior.';
-            renderEvento(EVENTO_ACTUAL);
-            setTimeout(() => {
-              document.getElementById('modal-image').classList.remove('open');
-            }, 900);
-          } else {
-            statusEl.textContent = 'Error: ' + (data.message || 'No se pudo subir');
           }
-        } catch (err) {
-          statusEl.textContent = 'Error de red: ' + err.message;
-        } finally {
-          btn.disabled = false;
-        }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const isPng = file.type === 'image/png';
+          const outMime = isPng ? 'image/png' : 'image/jpeg';
+          const dataUrl = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.85);
+
+          archivoImagenPreparado = {
+            fileName: file.name,
+            mimeType: outMime,
+            base64Data: dataUrl.split(',')[1]
+          };
+
+          encuadreActual = { x: 50, y: 50 };
+          const preview = document.getElementById('drag-crop-preview');
+          preview.src = dataUrl;
+          preview.style.objectPosition = '50% 50%';
+        };
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    // Selector de fecha moderno: ajusta mes, tirilla semanal y contador hacia 0 automáticamente
-    function abrirSelectorFecha() {
-      const isoActual = (EVENTO_ACTUAL.fecha_iso || '2026-10-17T14:30:00').toString();
-      const d = new Date(isoActual);
-      if (!isNaN(d.getTime())) {
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        const hh = String(d.getHours()).padStart(2, '0');
-        const min = String(d.getMinutes()).padStart(2, '0');
-        document.getElementById('picker-date-input').value = `${yyyy}-${mm}-${dd}`;
-        document.getElementById('picker-time-input').value = `${hh}:${min}`;
-      }
-      document.getElementById('modal-date').classList.add('open');
+    function guardarSoloEncuadreImagen() {
+      if (!imagenEditandoKey) return;
+      if (!datosEvento.encuadres) datosEvento.encuadres = {};
+      datosEvento.encuadres[imagenEditandoKey] = { x: encuadreActual.x, y: encuadreActual.y };
+      renderizarTodo();
+      document.getElementById('modal-image').classList.remove('open');
     }
 
-    function aplicarFechaSeleccionada() {
-      const dateStr = document.getElementById('picker-date-input').value;
-      const timeStr = document.getElementById('picker-time-input').value || '14:30';
-      if (!dateStr) return;
+    async function subirImagenDrive() {
+      const statusEl = document.getElementById('img-upload-status');
+      const btn = document.getElementById('btn-subir-img');
 
-      const [y, m, day] = dateStr.split('-').map(Number);
-      const [hh, mm] = timeStr.split(':').map(Number);
-      const fechaObj = new Date(y, m - 1, day, hh || 0, mm || 0, 0);
-
-      const nuevaIso = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}T${String(hh || 0).padStart(2, '0')}:${String(mm || 0).padStart(2, '0')}:00`;
-
-      const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-      const nombresCortos = ['Dom','Lun','Mar','Mie','Jue','Vie','Sab'];
-
-      // Generar tirilla de 7 días centrada o iniciando en el día seleccionado
-      const diasSemana = [];
-      for (let offset = -3; offset <= 3; offset++) {
-        const temp = new Date(y, m - 1, day + offset);
-        const labelDia = nombresCortos[temp.getDay()];
-        const numDia = temp.getDate();
-        diasSemana.push(`${labelDia}:${numDia}${offset === 0 ? '*' : ''}`);
-      }
-
-      EVENTO_ACTUAL.fecha_iso = nuevaIso;
-      EVENTO_ACTUAL.mes_texto = meses[fechaObj.getMonth()];
-      EVENTO_ACTUAL.dias_semana = diasSemana.join(',');
-
-      CAMBIOS_PENDIENTES.fecha_iso = EVENTO_ACTUAL.fecha_iso;
-      CAMBIOS_PENDIENTES.mes_texto = EVENTO_ACTUAL.mes_texto;
-      CAMBIOS_PENDIENTES.dias_semana = EVENTO_ACTUAL.dias_semana;
-
-      document.getElementById('modal-date').classList.remove('open');
-      renderEvento(EVENTO_ACTUAL);
-    }
-
-    function abrirEditorPrograma() {
-      const raw = (EVENTO_ACTUAL.programa || '').toString().split(';').filter(Boolean);
-      const lineas = raw.map(b => {
-        const [h, act] = b.split('|');
-        return `${(h || '').trim()} | ${(act || '').trim()}`;
-      });
-      document.getElementById('programa-lines-textarea').value = lineas.join('\n');
-      document.getElementById('modal-programa').classList.add('open');
-    }
-
-    function aplicarPrograma() {
-      const lineas = document.getElementById('programa-lines-textarea').value
-        .split('\n')
-        .map(l => l.trim())
-        .filter(Boolean)
-        .map(l => {
-          const partes = l.split('|');
-          const hora = (partes[0] || '').trim();
-          const act = (partes.slice(1).join('|') || '').trim();
-          return `${hora}|${act}`;
-        });
-
-      const serializado = lineas.join(';');
-      EVENTO_ACTUAL.programa = serializado;
-      CAMBIOS_PENDIENTES.programa = serializado;
-      document.getElementById('modal-programa').classList.remove('open');
-      renderEvento(EVENTO_ACTUAL);
-    }
-
-    function cambiarColor(varName, hex) {
-      document.documentElement.style.setProperty(varName, hex);
-      const campo = varName === '--primary' ? 'color_primario' : 'color_fondo';
-      EVENTO_ACTUAL[campo] = hex;
-      CAMBIOS_PENDIENTES[campo] = hex;
-    }
-
-    async function guardarEnAppsScript() {
-      if (!ADMIN_PASSWORD) {
-        abrirLoginAdmin();
+      if (!archivoImagenPreparado) {
+        statusEl.textContent = 'Selecciona primero una imagen.';
         return;
       }
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PEGA_AQUI') === 0) {
+        statusEl.textContent = 'Configura APPS_SCRIPT_URL en el código.';
+        return;
+      }
+
+      btn.disabled = true;
+      statusEl.textContent = 'Subiendo imagen a Google Drive...';
+
       try {
-        const res = await fetch(API_URL, {
+        const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            evento: EVENTO_ACTUAL.slug || 'lilia-y-waldir',
-            password: ADMIN_PASSWORD,
-            updates: CAMBIOS_PENDIENTES
+            action: 'subirImagen',
+            evento: EVENTO_SLUG,
+            password: adminPasswordActual,
+            fileName: archivoImagenPreparado.fileName,
+            mimeType: archivoImagenPreparado.mimeType,
+            base64Data: archivoImagenPreparado.base64Data
           })
         });
         const data = await res.json();
-        if (data.status === 'ok') {
-          CAMBIOS_PENDIENTES = {};
-          alert('✅ Cambios guardados en tu configuración.');
+        if (!data || data.status !== 'ok' || !data.url) {
+          throw new Error((data && data.message) || 'No se pudo subir la imagen.');
+        }
+
+        if (!datosEvento.encuadres) datosEvento.encuadres = {};
+        datosEvento.encuadres[imagenEditandoKey] = { x: encuadreActual.x, y: encuadreActual.y };
+
+        if (imagenEditandoKey.startsWith('historia_foto_')) {
+          const idx = Number(imagenEditandoKey.replace('historia_foto_', ''));
+          const arr = (datosEvento.historia_fotos || '').split(',').map(s => s.trim()).filter(Boolean);
+          arr[idx] = data.url;
+          datosEvento.historia_fotos = arr.join(',');
         } else {
-          alert('⚠️ ' + (data.message || 'No se pudo guardar'));
+          datosEvento[imagenEditandoKey] = data.url;
+        }
+
+        renderizarTodo();
+        statusEl.textContent = '¡Imagen subida a Google Drive!';
+      } catch (err) {
+        statusEl.textContent = 'Error: ' + (err && err.message ? err.message : String(err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function abrirEditorGaleriaHistoria() {
+      const actuales = (datosEvento.historia_fotos || '').split(',').map(s => s.trim()).filter(Boolean).join('\n');
+      campoEditando = 'historia_fotos';
+      esListaNatural = false;
+      document.getElementById('edit-label').textContent = 'URLs de fotos de historia (una por línea)';
+      const helper = document.getElementById('edit-helper');
+      helper.textContent = 'Pega una URL de imagen por línea y presiona Aplicar.';
+      helper.style.display = 'block';
+      const ta = document.getElementById('edit-textarea');
+      ta.style.display = 'block';
+      document.getElementById('edit-input').style.display = 'none';
+      document.getElementById('edit-style-controls').style.display = 'none';
+      ta.value = actuales;
+      document.getElementById('modal-edit').classList.add('open');
+    }
+
+    function abrirEditorPrograma() {
+      campoEditando = 'programa';
+      esListaNatural = true;
+      document.getElementById('edit-label').textContent = 'Etapas y horarios del Programa';
+      const helper = document.getElementById('edit-helper');
+      helper.textContent = 'Escribe una etapa por línea con Enter (ej. 16:00 hrs - Ceremonia).';
+      helper.style.display = 'block';
+      const ta = document.getElementById('edit-textarea');
+      ta.style.display = 'block';
+      document.getElementById('edit-input').style.display = 'none';
+      document.getElementById('edit-style-controls').style.display = 'none';
+      ta.value = parsearLineasNaturales(datosEvento.programa).join('\n');
+      document.getElementById('modal-edit').classList.add('open');
+    }
+
+    async function verificarLogin() {
+      const pass = document.getElementById('admin-pass-input').value.trim();
+      if (!pass) return;
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PEGA_AQUI') === 0) {
+        adminPasswordActual = pass;
+        document.body.classList.add('admin-mode');
+        document.getElementById('modal-login').classList.remove('open');
+        return;
+      }
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'guardarEvento',
+            evento: EVENTO_SLUG,
+            password: pass,
+            updates: {}
+          })
+        });
+        const data = await res.json();
+        if (data && data.status === 'ok') {
+          adminPasswordActual = pass;
+          document.body.classList.add('admin-mode');
+          document.getElementById('modal-login').classList.remove('open');
+        } else {
+          alert((data && data.message) || 'Contraseña incorrecta');
+        }
+      } catch (err) {
+        alert('No se pudo validar la contraseña: ' + err.message);
+      }
+    }
+
+    function salirModoAdmin() {
+      adminPasswordActual = '';
+      document.body.classList.remove('admin-mode');
+    }
+
+    async function guardarCambiosEnSheet() {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PEGA_AQUI') === 0) {
+        alert('Configura APPS_SCRIPT_URL para guardar en Google Sheets.');
+        return;
+      }
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'guardarEvento',
+            evento: EVENTO_SLUG,
+            password: adminPasswordActual,
+            updates: datosEvento
+          })
+        });
+        const data = await res.json();
+        if (data && data.status === 'ok') {
+          alert('Cambios guardados correctamente');
+        } else {
+          alert((data && data.message) || 'No se pudieron guardar los cambios');
         }
       } catch (err) {
         alert('Error al guardar: ' + err.message);
       }
     }
 
-    function normalizarImagen(url) {
-      if (!url) return '';
-      const limpio = url.toString().trim();
-      const matchDrive = limpio.match(/(?:\/file\/d\/|[?&]id=)([a-zA-Z0-9_-]{25,})/);
-      if (matchDrive && matchDrive[1]) {
-        return `https://drive.google.com/thumbnail?id=${matchDrive[1]}&sz=w1600`;
-      }
-      return limpio;
-    }
-
-    function setImgSafe(imgEl, rawUrl) {
-      const url = normalizarImagen(rawUrl);
-      if (!url) {
-        imgEl.style.display = 'none';
-        return;
-      }
-      imgEl.style.display = 'block';
-      imgEl.onerror = () => { imgEl.style.display = 'none'; };
-      imgEl.src = url;
-    }
-
-    function construirLinksMapas(rawMaps, lugarFallback) {
-      const val = (rawMaps || lugarFallback || '').toString().trim();
-      const encoded = encodeURIComponent(val);
-      const gmaps = val.startsWith('http')
-        ? val
-        : `https://www.google.com/maps/search/?api=1&query=${encoded}`;
-      const waze = `https://waze.com/ul?q=${encoded}&navigate=yes`;
-      const apple = `https://maps.apple.com/?q=${encoded}`;
-      return { gmaps, waze, apple };
-    }
-
-    function obtenerIconoEtapa(textoEtapa) {
-      const t = (textoEtapa || '').toLowerCase();
-      if (t.includes('ceremonia') || t.includes('misa') || t.includes('civil') || t.includes('boda')) return '💍';
-      if (t.includes('cóctel') || t.includes('coctel') || t.includes('brindis') || t.includes('bebida')) return '🥂';
-      if (t.includes('banquete') || t.includes('cena') || t.includes('comida')) return '🍽️';
-      if (t.includes('fiesta') || t.includes('baile') || t.includes('vals')) return '🎶';
-      if (t.includes('pastel') || t.includes('mesa de dulces')) return '🎂';
-      return '✦';
-    }
-
-    function iniciarContador(fechaIso) {
-      if (countdownInterval) clearInterval(countdownInterval);
-      const target = new Date(fechaIso).getTime();
-      if (isNaN(target)) return;
-
-      function tick() {
-        const diff = Math.max(0, target - Date.now());
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
-
-        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-      }
-      tick();
-      countdownInterval = setInterval(tick, 1000);
-    }
-
-    function aplicarEstilosPersonalizados() {
-      try {
-        ESTILOS_TEXTO = EVENTO_ACTUAL.estilos_texto ? JSON.parse(EVENTO_ACTUAL.estilos_texto) : {};
-      } catch {
-        ESTILOS_TEXTO = {};
-      }
-      Object.entries(CAMPO_DOM_MAP).forEach(([campo, selector]) => {
-        const el = document.querySelector(selector);
-        if (!el) return;
-        const st = ESTILOS_TEXTO[campo] || {};
-        el.style.fontFamily = st.fontFamily || '';
-        el.style.color = st.color || '';
-      });
-    }
-
-    function renderEvento(ev) {
-      if (ev.color_primario) document.documentElement.style.setProperty('--primary', ev.color_primario.toString().trim());
-      if (ev.color_fondo) document.documentElement.style.setProperty('--bg', ev.color_fondo.toString().trim());
-
-      const titulo = ev.titulo_principal || 'Invitación';
-      document.title = `${titulo} | Invitación Digital`;
-      document.getElementById('tipo-evento').textContent = ev.tipo_evento || '';
-      document.getElementById('titulo-principal').textContent = titulo;
-      document.getElementById('env-title-preview').textContent = titulo;
-
-      const palabras = titulo.split(/\s+/).filter(w => w.length > 1);
-      const iniciales = palabras.length >= 2
-        ? `${palabras[0][0]}&${palabras[palabras.length - 1][0]}`.toUpperCase()
-        : (titulo.slice(0, 2) || 'BE').toUpperCase();
-      document.getElementById('wax-initials').textContent = iniciales;
-
-      const portadaUrl = normalizarImagen(ev.foto_portada);
-      if (portadaUrl) {
-        document.getElementById('inicio').style.backgroundImage = `url('${portadaUrl}')`;
-      } else {
-        document.getElementById('inicio').style.background = `linear-gradient(135deg, var(--primary), #3b2f23)`;
-      }
-
-      if (ev.fecha_iso) {
-        const d = new Date(ev.fecha_iso);
-        if (!isNaN(d.getTime())) {
-          const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-          document.getElementById('fecha-hero').textContent = `${d.getDate()} • ${meses[d.getMonth()]} • ${d.getFullYear()}`;
-          const start = ev.fecha_iso.toString().replace(/[-:]/g, '').slice(0, 15);
-          const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent((ev.tipo_evento || 'Evento') + ': ' + titulo)}&dates=${start}/${start}&location=${encodeURIComponent(ev.ceremonia_lugar || '')}`;
-          document.getElementById('btn-calendar').href = gcal;
-          iniciarContador(ev.fecha_iso);
+    async function cargarEvento() {
+      if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.indexOf('PEGA_AQUI') !== 0) {
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?evento=${encodeURIComponent(EVENTO_SLUG)}`);
+          const json = await res.json();
+          if (json && json.status === 'ok' && json.data) {
+            datosEvento = Object.assign({}, datosEvento, json.data);
+          }
+        } catch (err) {
+          // Conserva valores por defecto si no hay red o el evento aún no existe en hoja
         }
       }
 
-      document.getElementById('historia-titulo').textContent = ev.historia_titulo || '';
-      document.getElementById('historia-texto').textContent = ev.historia_texto || '';
-      const galeriaHistoria = document.getElementById('story-gallery');
-      galeriaHistoria.innerHTML = '';
-      (ev.fotos_historia || '').toString()
-        .split(/[\n;]+|,(?=https?:)/)
-        .map(u => u.replace(/\s+/g, '').trim())
-        .filter(u => u.startsWith('http'))
-        .forEach(url => {
-          const img = document.createElement('img');
-          img.alt = 'Momento especial';
-          img.onerror = () => { img.remove(); };
-          img.src = normalizarImagen(url);
-          galeriaHistoria.appendChild(img);
-        });
-
-      document.getElementById('mes-texto').textContent = ev.mes_texto || '';
-      const weekGrid = document.getElementById('week-grid');
-      weekGrid.innerHTML = '';
-      (ev.dias_semana || '').toString().split(',').forEach(item => {
-        const [dia, numRaw] = item.split(':');
-        if (!dia || !numRaw) return;
-        const isActive = numRaw.includes('*');
-        const num = numRaw.replace('*', '');
-        weekGrid.innerHTML += `
-          <div class="day-col">
-            <span class="day-name">${dia.trim()}</span>
-            <span class="day-num ${isActive ? 'active' : ''}">${num.trim()}</span>
-          </div>`;
-      });
-
-      setImgSafe(document.getElementById('ceremonia-foto'), ev.ceremonia_foto);
-      document.getElementById('ceremonia-hora').textContent = ev.ceremonia_hora || '';
-      document.getElementById('ceremonia-lugar').textContent = ev.ceremonia_lugar || '';
-      const mapsCer = construirLinksMapas(ev.ceremonia_maps, ev.ceremonia_lugar);
-      document.getElementById('ceremonia-gmaps').href = mapsCer.gmaps;
-      document.getElementById('ceremonia-waze').href = mapsCer.waze;
-      document.getElementById('ceremonia-apple').href = mapsCer.apple;
-
-      setImgSafe(document.getElementById('recepcion-foto'), ev.recepcion_foto);
-      document.getElementById('recepcion-hora').textContent = ev.recepcion_hora || '';
-      document.getElementById('recepcion-lugar').textContent = ev.recepcion_lugar || '';
-      const mapsRec = construirLinksMapas(ev.recepcion_maps, ev.recepcion_lugar);
-      document.getElementById('recepcion-gmaps').href = mapsRec.gmaps;
-      document.getElementById('recepcion-waze').href = mapsRec.waze;
-      document.getElementById('recepcion-apple').href = mapsRec.apple;
-
-      // Regalos: soporta uno o varios enlaces separados por coma o datos bancarios en texto
-      document.getElementById('regalos-texto').textContent = ev.regalos_texto || '';
-      const rawRegalos = (ev.regalos_url || '').toString().trim();
-      const linksCont = document.getElementById('regalos-links-container');
-      const bancoCont = document.getElementById('regalos-banco-texto');
-      linksCont.innerHTML = '';
-      bancoCont.textContent = '';
-
-      if (rawRegalos && rawRegalos !== '#') {
-        const items = rawRegalos.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
-        const urls = items.filter(x => /^https?:\/\//i.test(x));
-        const noUrls = items.filter(x => !/^https?:\/\//i.test(x));
-
-        urls.forEach((u, idx) => {
-          const a = document.createElement('a');
-          a.href = u;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.className = 'btn btn-sm';
-          a.textContent = urls.length > 1 ? `Mesa de regalos ${idx + 1}` : 'Ver mesa de regalos';
-          linksCont.appendChild(a);
-        });
-
-        if (noUrls.length > 0) {
-          bancoCont.textContent = noUrls.join('\n');
-        }
-      }
-
-      // Vestimenta (títulos Caballeros y Damas fijos)
-      document.getElementById('dresscode-tipo').textContent = ev.dresscode_tipo || '';
-      document.getElementById('dresscode-hombres').innerHTML = (ev.dresscode_hombres || '').toString().split(',').filter(Boolean).map(i => `<li>${i.trim()}</li>`).join('');
-      document.getElementById('dresscode-mujeres').innerHTML = (ev.dresscode_mujeres || '').toString().split(',').filter(Boolean).map(i => `<li>${i.trim()}</li>`).join('');
-      setImgSafe(document.getElementById('dresscode-hombres-img'), ev.dresscode_hombres_img);
-      setImgSafe(document.getElementById('dresscode-mujeres-img'), ev.dresscode_mujeres_img);
-      document.getElementById('tips-texto').textContent = ev.tips_notas || '';
-
-      // Programa con íconos elegantes
-      const timeline = document.getElementById('timeline-container');
-      timeline.innerHTML = '';
-      (ev.programa || '').toString().split(';').filter(Boolean).forEach(bloque => {
-        const [hora, actividad] = bloque.split('|');
-        const icono = obtenerIconoEtapa(actividad);
-        timeline.innerHTML += `
-          <div class="timeline-item">
-            <div class="timeline-icon">${icono}</div>
-            <div class="timeline-time">${(hora || '').trim()}</div>
-            <div class="timeline-title">${(actividad || '').trim()}</div>
-          </div>`;
-      });
-
-      // Galería y RSVP bloqueados para edición de URL; WhatsApp generado desde número de celular
-      const btnRsvp = document.getElementById('btn-rsvp');
-      const btnGal = document.getElementById('btn-galeria');
-      const btnWa = document.getElementById('btn-whatsapp');
-
-      if (ev.rsvp_url && ev.rsvp_url.toString().trim() !== '#') {
-        btnRsvp.style.display = 'inline-block';
-        btnRsvp.href = ev.rsvp_url.toString().trim();
-      } else {
-        btnRsvp.style.display = 'none';
-      }
-
-      if (ev.galeria_url && ev.galeria_url.toString().trim() !== '#') {
-        btnGal.style.display = 'inline-block';
-        btnGal.href = ev.galeria_url.toString().trim();
-      } else {
-        btnGal.style.display = 'none';
-      }
-
-      const telLimpio = (ev.whatsapp_anfitrion || '').toString().replace(/\D+/g, '');
-      if (telLimpio) {
-        btnWa.style.display = 'inline-block';
-        const msg = encodeURIComponent(`¡Hola! Les escribo respecto a la invitación de ${titulo}.`);
-        btnWa.href = `https://wa.me/${telLimpio}?text=${msg}`;
-      } else {
-        btnWa.style.display = 'none';
-      }
-
-      aplicarEstilosPersonalizados();
+      renderizarTodo();
       document.getElementById('loader').style.display = 'none';
     }
 
-    async function init() {
-      const params = new URLSearchParams(window.location.search);
-      const slug = params.get('evento') || 'lilia-y-waldir';
-      const modo = params.get('modo');
-
-      if (modo === 'admin') {
-        document.getElementById('envelope-overlay').classList.add('hidden');
-        setTimeout(abrirLoginAdmin, 250);
-      }
-
-      try {
-        const res = await fetch(`${API_URL}?evento=${encodeURIComponent(slug)}`);
-        const json = await res.json();
-        if (json.status === 'ok' && json.data) {
-          EVENTO_ACTUAL = json.data;
-          renderEvento(EVENTO_ACTUAL);
-        } else {
-          document.getElementById('loader').innerHTML = 'Evento no encontrado en la configuración.';
-        }
-      } catch (err) {
-        console.error('Error cargando evento:', err);
-        document.getElementById('loader').innerHTML = 'Error al cargar la invitación.';
-      }
-    }
-
-    init();
+    cargarEvento();
   </script>
 </body>
 </html>
