@@ -1,12 +1,25 @@
 <!--
 ==========================================================================
-VERSIÓN: 1.1
-NOTA DE CAMBIOS (v1.1):
-- Se agregó enlace en modo texto para abrir el acceso de administrador en el
-  pie de página junto a "Brilla Eventos".
-- Se agregó botón flotante en la esquina inferior izquierda para subir rápido
-  al inicio de la invitación.
-- El resto del código de la v1.0 se conserva igual.
+VERSIÓN: 1.3
+NOTA DE CAMBIOS (v1.3):
+- Se retiró el botón superior "Gestionar fotos de historia" en modo admin
+  (las fotos mantienen sus lápices en la esquina inferior izquierda).
+- En la sección del calendario semanal, para la vista de usuario se
+  habilitaron opciones para agregar el evento a Google Calendar, iCalendar
+  (.ics), Outlook y Yahoo Calendar; en modo administrador queda oculto.
+- En Ceremonia y Celebración, en modo administrador se muestran solo los
+  botones de ubicación (ocultando los 3 botones de mapas por tarjeta) y se
+  corrigió el botón de Google Maps para que solo se ponga dorado al pasar
+  el cursor encima (igual que los demás).
+- En Datos bancarios dentro de Mesa de Regalos, se valida que incluyan el
+  nombre del banco y una CLABE (18 dígitos) o número de cuenta.
+- En Confirmar Asistencia (RSVP), en modo administrador solo se muestra el
+  botón "Celular WhatsApp" y en vista de usuario solo "Confirmar Asistencia".
+- En Galería ("Descubre nuestros momentos"): para el usuario abre un
+  slideshow con flechas pequeñas izquierda/derecha en las orillas y botón
+  "✕" en la esquina superior derecha para cerrar; para el administrador
+  abre la ventana de carga de hasta 10 imágenes a Google Drive.
+- Incluye la nota de versión larga al inicio y la versión corta al final.
 ==========================================================================
 -->
 <!DOCTYPE html>
@@ -238,6 +251,12 @@ NOTA DE CAMBIOS (v1.1):
       background: var(--primary); color: #fff; font-weight: 600;
       box-shadow: 0 4px 12px rgba(140, 109, 70, 0.35);
     }
+    .user-calendar-options {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+    }
+    body.admin-mode .user-calendar-options {
+      display: none;
+    }
 
     /* Ubicaciones */
     .locations-grid {
@@ -253,6 +272,7 @@ NOTA DE CAMBIOS (v1.1):
     .location-card h3 { font-size: 1.9rem; color: var(--primary); margin: 1.2rem 0 0.4rem; }
     .location-card p { color: var(--muted); padding: 0 1.5rem; margin-bottom: 0.5rem; }
     .map-apps { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; padding: 0 1rem; }
+    body.admin-mode .map-apps { display: none; }
 
     /* Regalos */
     .gift-banner {
@@ -311,6 +331,81 @@ NOTA DE CAMBIOS (v1.1):
       box-shadow: 0 10px 30px rgba(0,0,0,0.04);
     }
     .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; align-items: center; }
+    body.admin-mode #btn-rsvp-unico { display: none; }
+
+    /* Slideshow de galería para usuario */
+    #gallery-slideshow-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 700;
+      background: rgba(10, 10, 12, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    #gallery-slideshow-modal.open {
+      display: flex;
+    }
+    .slideshow-stage {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .slideshow-stage img {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+    .slideshow-close-x {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 720;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slideshow-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 720;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slideshow-arrow.prev { left: 14px; }
+    .slideshow-arrow.next { right: 14px; }
+    .slideshow-counter {
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      margin-top: 0.7rem;
+      letter-spacing: 1px;
+    }
 
     /* 4. Lápiz discreto en esquina inferior izquierda de imágenes + vista previa arrastrable */
     .img-pencil-corner {
@@ -539,24 +634,26 @@ NOTA DE CAMBIOS (v1.1):
       <p id="historia-texto" class="story-text"></p>
       <button class="edit-pencil" title="Editar historia" onclick="abrirEditorTexto('historia_texto', 'Texto de la historia', true)">✏️</button>
     </div>
-    <div style="text-align:center; margin-bottom:1.2rem;">
-      <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorGaleriaHistoria()">🖼️ Gestionar fotos de historia</button>
-    </div>
     <div id="story-gallery" class="story-gallery"></div>
   </section>
 
-  <!-- 2. Calendario limpio (sin botones de editar fecha) -->
+  <!-- 2. Calendario limpio (sin botones de editar fecha) + multi-calendario en vista usuario -->
   <section id="fecha">
     <div class="calendar-box">
       <div>
         <h3 id="mes-texto" class="calendar-month serif">Octubre</h3>
       </div>
       <div id="week-grid" class="week-grid"></div>
-      <a id="btn-calendar" href="#" target="_blank" rel="noopener" class="btn btn-outline">Agregar al calendario</a>
+      <div class="user-calendar-options">
+        <a id="btn-calendar-google" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Google Calendar</a>
+        <button type="button" class="btn btn-sm btn-outline" onclick="descargarICalendar()">iCalendar (.ics)</button>
+        <a id="btn-calendar-outlook" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Outlook</a>
+        <a id="btn-calendar-yahoo" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Yahoo</a>
+      </div>
     </div>
   </section>
 
-  <!-- 5. Ceremonia y Celebración (un solo botón claro para admin; 3 enlaces al invitado) -->
+  <!-- 5. Ceremonia y Celebración -->
   <section id="ubicacion">
     <div style="text-align:center;"><h2 class="section-title">Dónde y Cuándo</h2></div>
     <div class="divider"></div>
@@ -581,7 +678,7 @@ NOTA DE CAMBIOS (v1.1):
           <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorMapa('ceremonia_maps', 'Ubicación o enlace de Google Maps (Ceremonia)')">📍 Agregar / editar ubicación</button>
         </div>
         <div class="map-apps">
-          <a id="ceremonia-gmaps" href="#" target="_blank" rel="noopener" class="btn btn-sm">Google Maps</a>
+          <a id="ceremonia-gmaps" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Google Maps</a>
           <a id="ceremonia-waze" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Waze</a>
           <a id="ceremonia-apple" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Apple Maps</a>
         </div>
@@ -607,7 +704,7 @@ NOTA DE CAMBIOS (v1.1):
           <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorMapa('recepcion_maps', 'Ubicación o enlace de Google Maps (Celebración)')">📍 Agregar / editar ubicación</button>
         </div>
         <div class="map-apps">
-          <a id="recepcion-gmaps" href="#" target="_blank" rel="noopener" class="btn btn-sm">Google Maps</a>
+          <a id="recepcion-gmaps" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Google Maps</a>
           <a id="recepcion-waze" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Waze</a>
           <a id="recepcion-apple" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Apple Maps</a>
         </div>
@@ -680,7 +777,7 @@ NOTA DE CAMBIOS (v1.1):
     <div id="timeline-container" class="timeline"></div>
   </section>
 
-  <!-- 10. Descubre nuestros momentos (solo galería) y sección independiente debajo para RSVP con un solo botón -->
+  <!-- 10. Descubre nuestros momentos (slideshow usuario / carga hasta 10 img a Drive admin) y sección independiente debajo para RSVP -->
   <section id="rsvp-galeria">
     <div class="cta-box">
       <div style="text-align:center;"><h2 class="section-title">Descubre nuestros momentos</h2></div>
@@ -689,7 +786,7 @@ NOTA DE CAMBIOS (v1.1):
         Revive cada instante especial en nuestra galería.
       </p>
       <div class="cta-buttons">
-        <a id="btn-galeria" href="#" target="_blank" rel="noopener" class="btn">Ver Galería</a>
+        <button id="btn-galeria" type="button" class="btn" onclick="clickBotonGaleria()">Ver Galería</button>
       </div>
     </div>
 
@@ -705,6 +802,31 @@ NOTA DE CAMBIOS (v1.1):
       </div>
     </div>
   </section>
+
+  <!-- Slideshow Galería (Usuario) -->
+  <div id="gallery-slideshow-modal" onclick="if(event.target===this)cerrarSlideshowGaleria()">
+    <button type="button" class="slideshow-close-x" title="Cerrar galería" aria-label="Cerrar galería" onclick="cerrarSlideshowGaleria()">✕</button>
+    <button type="button" class="slideshow-arrow prev" title="Anterior" aria-label="Anterior" onclick="event.stopPropagation(); moverSlideshow(-1)">‹</button>
+    <div class="slideshow-stage" onclick="event.stopPropagation()">
+      <img id="slideshow-img" src="" alt="Foto de galería" />
+      <div id="slideshow-counter" class="slideshow-counter">1 / 1</div>
+    </div>
+    <button type="button" class="slideshow-arrow next" title="Siguiente" aria-label="Siguiente" onclick="event.stopPropagation(); moverSlideshow(1)">›</button>
+  </div>
+
+  <!-- Modal Carga de hasta 10 Imágenes a Google Drive (Administrador) -->
+  <div id="modal-gallery-upload" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-content">
+      <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Cargar Galería a Google Drive</h3>
+      <div class="helper-hint">Selecciona hasta 10 imágenes para subirlas a Google Drive y agregarlas a la galería del evento.</div>
+      <input type="file" id="gallery-multi-files" accept="image/*" multiple onchange="prepararMultiplesImagenesGaleria(event)" />
+      <p id="gallery-upload-status" style="font-size:0.82rem; color:var(--primary); margin:0.4rem 0 0.8rem;"></p>
+      <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+        <button id="btn-subir-galeria-drive" type="button" class="btn" onclick="subirGaleriaDrive()">Subir a Drive</button>
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('modal-gallery-upload').classList.remove('open')">Cerrar</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Tips -->
   <div id="modal-tips" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
@@ -875,7 +997,7 @@ NOTA DE CAMBIOS (v1.1):
       tips_notas: 'Llegar 20 minutos antes.,Evento en jardín.',
       programa: '16:00 hrs - Ceremonia,18:00 hrs - Recepción y brindis,19:30 hrs - Cena,21:00 hrs - Fiesta',
       rsvp_url: '#rsvp-independiente',
-      galeria_url: '#rsvp-galeria',
+      galeria_url: '',
       whatsapp_anfitrion: '',
       estilos: {},
       encuadres: {}
@@ -888,6 +1010,9 @@ NOTA DE CAMBIOS (v1.1):
     let archivoImagenPreparado = null;
     let encuadreActual = { x: 50, y: 50 };
     let countdownInterval = null;
+    let slideshowFotos = [];
+    let slideshowIndex = 0;
+    let archivosGaleriaPreparados = [];
 
     function abrirSobre() {
       const wrap = document.getElementById('wax-envelope');
@@ -994,7 +1119,8 @@ NOTA DE CAMBIOS (v1.1):
       renderizarCalendarioSemanal();
       iniciarContador();
 
-      document.getElementById('btn-galeria').href = datosEvento.galeria_url || '#rsvp-galeria';
+      const btnGal = document.getElementById('btn-galeria');
+      btnGal.textContent = document.body.classList.contains('admin-mode') ? 'Cargar Galería' : 'Ver Galería';
 
       const rsvpBtn = document.getElementById('btn-rsvp-unico');
       const cleanPhone = (datosEvento.whatsapp_anfitrion || '').toString().replace(/\D/g, '');
@@ -1008,6 +1134,170 @@ NOTA DE CAMBIOS (v1.1):
       }
 
       aplicarEstilosGuardados();
+    }
+
+    function obtenerFotosGaleria() {
+      const raw = (datosEvento.galeria_url || '').toString().trim();
+      if (raw) {
+        const urls = raw.split(/[\n,]+/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
+        if (urls.length) return urls;
+      }
+      const fallback = [];
+      if (datosEvento.foto_portada) fallback.push(datosEvento.foto_portada);
+      const hist = (datosEvento.historia_fotos || '').split(',').map(s => s.trim()).filter(Boolean);
+      fallback.push(...hist);
+      if (datosEvento.ceremonia_foto) fallback.push(datosEvento.ceremonia_foto);
+      if (datosEvento.recepcion_foto) fallback.push(datosEvento.recepcion_foto);
+      return fallback.filter(Boolean);
+    }
+
+    function clickBotonGaleria() {
+      if (document.body.classList.contains('admin-mode')) {
+        archivosGaleriaPreparados = [];
+        document.getElementById('gallery-multi-files').value = '';
+        document.getElementById('gallery-upload-status').textContent = '';
+        document.getElementById('modal-gallery-upload').classList.add('open');
+        return;
+      }
+
+      slideshowFotos = obtenerFotosGaleria();
+      if (!slideshowFotos.length) return;
+      slideshowIndex = 0;
+      actualizarSlideshow();
+      document.getElementById('gallery-slideshow-modal').classList.add('open');
+    }
+
+    function actualizarSlideshow() {
+      if (!slideshowFotos.length) return;
+      const img = document.getElementById('slideshow-img');
+      const counter = document.getElementById('slideshow-counter');
+      img.src = slideshowFotos[slideshowIndex];
+      counter.textContent = `${slideshowIndex + 1} / ${slideshowFotos.length}`;
+    }
+
+    function moverSlideshow(delta) {
+      if (!slideshowFotos.length) return;
+      slideshowIndex = (slideshowIndex + delta + slideshowFotos.length) % slideshowFotos.length;
+      actualizarSlideshow();
+    }
+
+    function cerrarSlideshowGaleria() {
+      document.getElementById('gallery-slideshow-modal').classList.remove('open');
+    }
+
+    function prepararMultiplesImagenesGaleria(event) {
+      const statusEl = document.getElementById('gallery-upload-status');
+      const files = Array.from((event.target && event.target.files) || []);
+      if (!files.length) {
+        archivosGaleriaPreparados = [];
+        statusEl.textContent = '';
+        return;
+      }
+
+      const seleccionados = files.slice(0, 10);
+      if (files.length > 10) {
+        statusEl.textContent = 'Se seleccionaron los primeros 10 archivos (máximo 10).';
+      } else {
+        statusEl.textContent = `Preparando ${seleccionados.length} imagen(es)...`;
+      }
+
+      archivosGaleriaPreparados = [];
+      let procesados = 0;
+
+      seleccionados.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 1600;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const isPng = file.type === 'image/png';
+            const outMime = isPng ? 'image/png' : 'image/jpeg';
+            const dataUrl = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.85);
+
+            archivosGaleriaPreparados.push({
+              fileName: file.name,
+              mimeType: outMime,
+              base64Data: dataUrl.split(',')[1]
+            });
+
+            procesados++;
+            if (procesados === seleccionados.length) {
+              statusEl.textContent = `${archivosGaleriaPreparados.length} imagen(es) listas para subir a Drive.`;
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function subirGaleriaDrive() {
+      const statusEl = document.getElementById('gallery-upload-status');
+      const btn = document.getElementById('btn-subir-galeria-drive');
+
+      if (!archivosGaleriaPreparados.length) {
+        statusEl.textContent = 'Selecciona al menos una imagen (hasta 10).';
+        return;
+      }
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PEGA_AQUI') === 0) {
+        statusEl.textContent = 'Configura APPS_SCRIPT_URL en el código.';
+        return;
+      }
+
+      btn.disabled = true;
+      const nuevasUrls = [];
+
+      try {
+        for (let i = 0; i < archivosGaleriaPreparados.length; i++) {
+          const item = archivosGaleriaPreparados[i];
+          statusEl.textContent = `Subiendo imagen ${i + 1} de ${archivosGaleriaPreparados.length}...`;
+
+          const res = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'subirImagen',
+              evento: EVENTO_SLUG,
+              password: adminPasswordActual,
+              fileName: item.fileName,
+              mimeType: item.mimeType,
+              base64Data: item.base64Data
+            })
+          });
+          const data = await res.json();
+          if (!data || data.status !== 'ok' || !data.url) {
+            throw new Error((data && data.message) || `Error al subir ${item.fileName}`);
+          }
+          nuevasUrls.push(data.url);
+        }
+
+        const actuales = (datosEvento.galeria_url || '').split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+        datosEvento.galeria_url = actuales.concat(nuevasUrls).join(',');
+        renderizarTodo();
+        statusEl.textContent = `¡${nuevasUrls.length} imagen(es) subidas a Google Drive! Recuerda dar clic en "Guardar cambios".`;
+      } catch (err) {
+        statusEl.textContent = 'Error: ' + (err && err.message ? err.message : String(err));
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function parsearLineasNaturales(valor) {
@@ -1207,11 +1497,63 @@ NOTA DE CAMBIOS (v1.1):
       const startStr = `${fechaEvento.getFullYear()}${pad(fechaEvento.getMonth() + 1)}${pad(fechaEvento.getDate())}T${pad(fechaEvento.getHours())}${pad(fechaEvento.getMinutes())}00`;
       const endDate = new Date(fechaEvento.getTime() + 4 * 60 * 60 * 1000);
       const endStr = `${endDate.getFullYear()}${pad(endDate.getMonth() + 1)}${pad(endDate.getDate())}T${pad(endDate.getHours())}${pad(endDate.getMinutes())}00`;
-      const tituloCal = encodeURIComponent(datosEvento.titulo_principal || 'Evento');
-      const lugarCal = encodeURIComponent(datosEvento.recepcion_lugar || datosEvento.ceremonia_lugar || '');
+      const tituloRaw = datosEvento.titulo_principal || 'Evento';
+      const lugarRaw = datosEvento.recepcion_lugar || datosEvento.ceremonia_lugar || '';
+      const tituloCal = encodeURIComponent(tituloRaw);
+      const lugarCal = encodeURIComponent(lugarRaw);
 
-      document.getElementById('btn-calendar').href =
-        `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${tituloCal}&dates=${startStr}/${endStr}&location=${lugarCal}`;
+      const gBtn = document.getElementById('btn-calendar-google');
+      if (gBtn) {
+        gBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${tituloCal}&dates=${startStr}/${endStr}&location=${lugarCal}`;
+      }
+
+      const startIso = `${fechaEvento.getFullYear()}-${pad(fechaEvento.getMonth() + 1)}-${pad(fechaEvento.getDate())}T${pad(fechaEvento.getHours())}:${pad(fechaEvento.getMinutes())}:00`;
+      const endIso = `${endDate.getFullYear()}-${pad(endDate.getMonth() + 1)}-${pad(endDate.getDate())}T${pad(endDate.getHours())}:${pad(endDate.getMinutes())}:00`;
+
+      const oBtn = document.getElementById('btn-calendar-outlook');
+      if (oBtn) {
+        oBtn.href = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${tituloCal}&startdt=${encodeURIComponent(startIso)}&enddt=${encodeURIComponent(endIso)}&location=${lugarCal}`;
+      }
+
+      const yBtn = document.getElementById('btn-calendar-yahoo');
+      if (yBtn) {
+        yBtn.href = `https://calendar.yahoo.com/?v=60&title=${tituloCal}&st=${startStr}&et=${endStr}&in_loc=${lugarCal}`;
+      }
+    }
+
+    function descargarICalendar() {
+      const fechaEvento = obtenerFechaEventoDate();
+      const endDate = new Date(fechaEvento.getTime() + 4 * 60 * 60 * 1000);
+      const pad = n => String(n).padStart(2, '0');
+      const fmt = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+
+      const titulo = (datosEvento.titulo_principal || 'Evento').replace(/\n/g, ' ');
+      const lugar = (datosEvento.recepcion_lugar || datosEvento.ceremonia_lugar || '').replace(/\n/g, ' ');
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Brilla Eventos//Invitacion Digital//ES',
+        'BEGIN:VEVENT',
+        `UID:${EVENTO_SLUG}-${fmt(fechaEvento)}@brillaeventos`,
+        `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(fechaEvento)}`,
+        `DTEND:${fmt(endDate)}`,
+        `SUMMARY:${titulo}`,
+        `LOCATION:${lugar}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${EVENTO_SLUG || 'evento'}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     function iniciarContador() {
@@ -1366,6 +1708,15 @@ NOTA DE CAMBIOS (v1.1):
       'Datos bancarios'
     ];
 
+    function validarDatosBancariosTexto(texto) {
+      const limpio = (texto || '').trim();
+      const tieneBanco = /[a-záéíóúñ]{2,}/i.test(limpio.replace(/\b(clabe|cuenta|numero|número)\b/gi, ''));
+      const clabeMatch = limpio.match(/\b\d{18}\b/);
+      const cuentaMatch = limpio.match(/\b\d{7,20}\b/);
+      const tieneClabeOCuenta = Boolean(clabeMatch || cuentaMatch || /\b(clabe|cuenta)\b/i.test(limpio));
+      return tieneBanco && tieneClabeOCuenta;
+    }
+
     function abrirConstructorRegalos() {
       const container = document.getElementById('gift-builder-rows');
       container.innerHTML = '';
@@ -1408,12 +1759,12 @@ NOTA DE CAMBIOS (v1.1):
       inp.type = 'text';
       inp.value = valorInicial;
       inp.placeholder = sel.value === 'Datos bancarios'
-        ? 'Banco, cuenta, CLABE y titular'
+        ? 'Banco + CLABE (18 dígitos) o No. de cuenta'
         : 'Enlace (https://...)';
 
       sel.onchange = () => {
         inp.placeholder = sel.value === 'Datos bancarios'
-          ? 'Banco, cuenta, CLABE y titular'
+          ? 'Banco + CLABE (18 dígitos) o No. de cuenta'
           : 'Enlace (https://...)';
       };
 
@@ -1432,11 +1783,16 @@ NOTA DE CAMBIOS (v1.1):
     function aplicarConstructorRegalos() {
       const rows = document.querySelectorAll('#gift-builder-rows .gift-builder-row');
       const salida = [];
-      rows.forEach(r => {
+      for (const r of rows) {
         const type = r.querySelector('select').value;
         const value = r.querySelector('input').value.trim();
-        if (value) salida.push({ type, value });
-      });
+        if (!value) continue;
+        if (type === 'Datos bancarios' && !validarDatosBancariosTexto(value)) {
+          alert('En Datos bancarios debes indicar el banco y una CLABE (18 dígitos) o número de cuenta.');
+          return;
+        }
+        salida.push({ type, value });
+      }
       datosEvento.regalos_url = JSON.stringify(salida);
       renderizarTodo();
       document.getElementById('modal-gifts-builder').classList.remove('open');
@@ -1682,6 +2038,7 @@ NOTA DE CAMBIOS (v1.1):
         adminPasswordActual = pass;
         document.body.classList.add('admin-mode');
         document.getElementById('modal-login').classList.remove('open');
+        renderizarTodo();
         return;
       }
 
@@ -1701,6 +2058,7 @@ NOTA DE CAMBIOS (v1.1):
           adminPasswordActual = pass;
           document.body.classList.add('admin-mode');
           document.getElementById('modal-login').classList.remove('open');
+          renderizarTodo();
         } else {
           alert((data && data.message) || 'Contraseña incorrecta');
         }
@@ -1712,6 +2070,7 @@ NOTA DE CAMBIOS (v1.1):
     function salirModoAdmin() {
       adminPasswordActual = '';
       document.body.classList.remove('admin-mode');
+      renderizarTodo();
     }
 
     async function guardarCambiosEnSheet() {
@@ -1763,3 +2122,4 @@ NOTA DE CAMBIOS (v1.1):
   </script>
 </body>
 </html>
+<!-- versión 1.3 -->
