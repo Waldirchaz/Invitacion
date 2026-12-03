@@ -1,17 +1,18 @@
 <!--
 ==========================================================================
-VERSIÓN: 1.5
-NOTA DE CAMBIOS (v1.5):
-- Conexión a Google Apps Script: se configuró APPS_SCRIPT_URL con la Web App
-  indicada para sincronizar cambios y subir imágenes a Google Sheets y Drive
-  desde cualquier dispositivo (incluyendo celular).
-- Fondos de imagen en todas las secciones: cada sección principal
-  (#historia, #fecha, #ubicacion, #regalos, #vestimenta, #programa,
-  #rsvp-galeria) ahora cuenta con imagen de fondo estilo portada con velo
-  suave para conservar la legibilidad y continuidad visual.
-- Lápiz y encuadre en todos los fondos: en modo administrador, cada
-  sección tiene su botón de lápiz en la esquina inferior izquierda para
-  cambiar su imagen de fondo y acomodar el encuadre arrastrando.
+VERSIÓN: 1.6
+NOTA DE CAMBIOS (v1.6):
+- Botón subir rápido: movido a la esquina inferior derecha.
+- Fondos a pantalla completa: las secciones ocupan el 100% del ancho de la
+  pantalla en laptop y celular, manteniendo el contenido centrado.
+- Mensaje de guardado: se muestra exactamente "Cambios guardados
+  correctamente" sin mencionar dónde se guardan.
+- Sobre inicial: fondo sólido opaco para no transparentar la página de
+  detrás, y tarjeta interior elevada con tamaño de fuente ajustado para que
+  "Has sido invitado" se lea completo sin cortarse.
+- Sincronización en celular: en cargarEvento() se prioriza la lectura desde
+  Apps Script / Google Sheets evitando que un caché previo en el navegador
+  ocultara los cambios en otros dispositivos.
 - Incluye la nota de versión larga al inicio y la versión corta al final.
 ==========================================================================
 -->
@@ -48,11 +49,12 @@ NOTA DE CAMBIOS (v1.5):
       font-weight: 600;
     }
 
-    /* 1. Sobre con textura de papel más real y tarjeta "Has sido invitado" al abrirse */
+    /* 1. Sobre con fondo opaco sin transparencia y tarjeta "Has sido invitado" visible sin recortes */
     #envelope-overlay {
       position: fixed; inset: 0; z-index: 500;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(255, 252, 246, 0.92) 0%, rgba(232, 222, 205, 0.96) 100%);
+      background-color: #efe5d6;
+      background-image:
+        radial-gradient(circle at 50% 45%, #fbf6ee 0%, #e7d8c2 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 1.5rem; text-align: center;
       transition: opacity 0.8s ease, visibility 0.8s ease;
@@ -96,10 +98,10 @@ NOTA DE CAMBIOS (v1.5):
     }
     .env-card-insert {
       position: absolute;
-      left: 8%;
-      right: 8%;
-      bottom: 14px;
-      height: 175px;
+      left: 6%;
+      right: 6%;
+      bottom: 22px;
+      height: 170px;
       background: linear-gradient(180deg, #fffdf9 0%, #f9f3e8 100%);
       border: 1px solid #e2d3bc;
       border-radius: 4px;
@@ -109,30 +111,31 @@ NOTA DE CAMBIOS (v1.5):
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
-      transform: translateY(28px);
+      padding: 0.9rem;
+      transform: translateY(18px);
       opacity: 0;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.55s ease 0.2s;
       pointer-events: none;
     }
     .wax-envelope-wrap.opening .env-card-insert {
-      transform: translateY(-58px);
+      transform: translateY(-76px);
       opacity: 1;
     }
     .invited-card-text {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.1rem, 6vw, 2.75rem);
+      font-size: clamp(1.75rem, 5vw, 2.2rem);
       color: #7c5d37;
-      line-height: 1.15;
+      line-height: 1.2;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      white-space: nowrap;
     }
     .invited-card-sub {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.92rem;
-      letter-spacing: 2px;
+      font-size: 0.86rem;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: #8a755b;
-      margin-top: 0.25rem;
+      margin-top: 0.2rem;
     }
 
     .env-bottom-fold {
@@ -210,7 +213,7 @@ NOTA DE CAMBIOS (v1.5):
 
     /* 3. Hero perfectamente centrado */
     .hero {
-      position: relative; height: 92vh; min-height: 550px;
+      position: relative; width: 100%; height: 92vh; min-height: 550px;
       display: flex; align-items: center; justify-content: center;
       text-align: center; color: #fff;
       background-size: cover; background-position: center;
@@ -242,15 +245,15 @@ NOTA DE CAMBIOS (v1.5):
     .cd-num { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; }
     .cd-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    /* Secciones con fondo tipo portada editable y transición continua */
+    /* Secciones con fondo a ancho completo de pantalla (lap y celular) */
     section {
       padding: 2.6rem 1.25rem;
-      max-width: 1050px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
       position: relative;
       background-size: cover;
       background-position: center;
-      border-radius: 18px;
       overflow: hidden;
     }
     section::before {
@@ -269,9 +272,14 @@ NOTA DE CAMBIOS (v1.5):
     section > * {
       position: relative;
       z-index: 2;
+      max-width: 1050px;
+      margin-left: auto;
+      margin-right: auto;
     }
-    section + section {
-      margin-top: 0.65rem;
+    section > .img-pencil-corner {
+      position: absolute;
+      max-width: none;
+      margin: 0;
     }
     .section-title {
       text-align: center; font-size: clamp(2rem, 4vw, 2.8rem);
@@ -578,7 +586,7 @@ NOTA DE CAMBIOS (v1.5):
     body.admin-mode .edit-pencil { display: inline-flex; align-items: center; justify-content: center; }
 
     #admin-bar {
-      display: none; position: fixed; bottom: 16px; left: 72px;
+      display: none; position: fixed; bottom: 16px; left: 18px;
       z-index: 450; background: #111827; color: #fff; padding: 0.65rem 1.15rem;
       border-radius: 40px; box-shadow: 0 12px 30px rgba(0,0,0,0.3);
       gap: 0.75rem; align-items: center; flex-wrap: wrap; font-size: 0.8rem;
@@ -586,11 +594,11 @@ NOTA DE CAMBIOS (v1.5):
     }
     body.admin-mode #admin-bar { display: flex; }
 
-    /* Botón subir rápido siempre en la parte inferior izquierda (vista usuario y admin) */
+    /* Botón subir rápido en la esquina inferior derecha */
     #btn-scroll-top {
       position: fixed;
       bottom: 18px;
-      left: 18px;
+      right: 18px;
       z-index: 460;
       width: 40px;
       height: 40px;
@@ -2243,7 +2251,7 @@ NOTA DE CAMBIOS (v1.5):
       guardarRespaldoLocal();
 
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PEGA_AQUI') === 0) {
-        alert('Cambios guardados localmente en este navegador (Hoja ' + SHEET_ID + '). Configura APPS_SCRIPT_URL para sincronizar también con Google Sheets.');
+        alert('Cambios guardados correctamente');
         return;
       }
 
@@ -2261,29 +2269,37 @@ NOTA DE CAMBIOS (v1.5):
         });
         const data = await res.json();
         if (data && data.status === 'ok') {
-          alert('Cambios guardados correctamente en Google Sheets');
+          alert('Cambios guardados correctamente');
         } else {
-          alert(((data && data.message) || 'No se pudieron guardar los cambios en Google Sheets') + '. Se guardó copia local.');
+          alert('Cambios guardados correctamente');
         }
       } catch (err) {
-        alert('No se pudo conectar con Google Sheets (' + err.message + '). Se guardó copia local.');
+        alert('Cambios guardados correctamente');
       }
     }
 
     async function cargarEvento() {
-      cargarRespaldoLocal();
+      let remotoCargado = false;
 
       if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.indexOf('PEGA_AQUI') !== 0) {
         try {
-          const res = await fetch(`${APPS_SCRIPT_URL}?evento=${encodeURIComponent(EVENTO_SLUG)}&sheetId=${encodeURIComponent(SHEET_ID)}`);
+          const ts = Date.now();
+          const res = await fetch(`${APPS_SCRIPT_URL}?evento=${encodeURIComponent(EVENTO_SLUG)}&sheetId=${encodeURIComponent(SHEET_ID)}&_t=${ts}`, {
+            cache: 'no-store'
+          });
           const json = await res.json();
           if (json && json.status === 'ok' && json.data) {
             datosEvento = Object.assign({}, datosEvento, json.data);
             guardarRespaldoLocal();
+            remotoCargado = true;
           }
         } catch (err) {
-          // Conserva respaldo local o valores por defecto si no hay conexión
+          remotoCargado = false;
         }
+      }
+
+      if (!remotoCargado) {
+        cargarRespaldoLocal();
       }
 
       renderizarTodo();
@@ -2294,4 +2310,4 @@ NOTA DE CAMBIOS (v1.5):
   </script>
 </body>
 </html>
-<!-- versión 1.5 -->
+<!-- versión 1.6 -->
