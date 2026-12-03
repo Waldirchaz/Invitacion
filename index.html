@@ -1,18 +1,19 @@
 <!--
 ==========================================================================
-VERSIÓN: 1.8
-NOTA DE CAMBIOS (v1.8):
-- Calendario centrado en la fecha del evento (3 días antes y 3 días
-  después, con la fecha elegida en el centro y resaltada), conector
-  vertical con destello central y botón "Agregar al calendario" que
-  despliega Google Calendar, iCalendar (.ics), Outlook y Yahoo en la
-  vista de usuario; en modo administrador solo se visualiza sin editar.
-- Tarjeta interior del sobre sacada más arriba y con overflow visible para
-  que "Has sido invitado" se lea completamente sin cortarse.
-- Ampliación del catálogo de íconos en Programa: se añadieron mesa de
-  dulces/postres, tornaboda/after, cierre del evento/despedida,
-  vals/primer baile y ceremonia civil/bendición, manteniendo edición libre
-  de cada línea e ícono por parte del administrador.
+VERSIÓN: 1.9
+NOTA DE CAMBIOS (v1.9):
+- Guardado y sincronización en Google Sheets: se añadió una clave global
+  independiente del slug y versión para que los cambios locales no se
+  pierdan al cambiar de versión, se muestra diagnóstico claro si el
+  Apps Script devuelve error al guardar en Google Sheets, y se envía el
+  sheetId y evento de forma consistente.
+- Selector visual de íconos en Programa con vista previa: en el modal de
+  edición de Programa se agregó una tira de botones visuales con la
+  vista previa del ícono y su etiqueta (además del selector), para que el
+  administrador vea el ícono antes de elegirlo.
+- Fondos de secciones con el estilo de la portada: todas las secciones
+  usan el mismo degradado superior/central nítido con difuminado/desvanecido
+  suave en la parte inferior hacia el color de fondo de la página.
 - Incluye la nota de versión larga al inicio y la versión corta al final.
 ==========================================================================
 -->
@@ -251,7 +252,7 @@ NOTA DE CAMBIOS (v1.8):
     .cd-num { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; }
     .cd-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    /* Secciones con fondo a ancho completo de pantalla (lap y celular) */
+    /* Secciones con fondo a ancho completo, nítido arriba y difuminado/degradado suave en la parte baja */
     section {
       padding: 2.8rem 1.25rem;
       width: 100%;
@@ -267,10 +268,11 @@ NOTA DE CAMBIOS (v1.8):
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        180deg,
-        rgba(250, 248, 245, 0.78) 0%,
-        rgba(250, 248, 245, 0.68) 50%,
-        rgba(250, 248, 245, 0.82) 100%
+        to bottom,
+        rgba(250, 248, 245, 0.36) 0%,
+        rgba(250, 248, 245, 0.24) 48%,
+        rgba(250, 248, 245, 0.72) 82%,
+        var(--bg) 100%
       );
       z-index: 1;
       pointer-events: none;
@@ -290,10 +292,11 @@ NOTA DE CAMBIOS (v1.8):
     .section-title {
       text-align: center; font-size: clamp(2.1rem, 4.2vw, 2.9rem);
       color: var(--primary); margin-bottom: 0.35rem; display: inline-block;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
     }
     .divider {
       width: 60px; height: 1px; background: var(--primary);
-      margin: 0.5rem auto 1.35rem; opacity: 0.6;
+      margin: 0.5rem auto 1.35rem; opacity: 0.75;
     }
 
     .btn {
@@ -305,7 +308,7 @@ NOTA DE CAMBIOS (v1.8):
       transition: all 0.3s ease;
     }
     .btn:hover { background: transparent; color: var(--primary); }
-    .btn-outline { background: transparent; color: var(--primary); }
+    .btn-outline { background: rgba(250, 248, 245, 0.72); color: var(--primary); }
     .btn-outline:hover { background: var(--primary); color: #fff; }
     .btn-sm { padding: 0.5rem 1rem; font-size: 0.72rem; }
 
@@ -313,6 +316,7 @@ NOTA DE CAMBIOS (v1.8):
     .story-text {
       max-width: 680px; margin: 0 auto 1.4rem;
       text-align: center; color: var(--text); font-size: 1.02rem; display: inline-block;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .story-gallery {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -335,6 +339,7 @@ NOTA DE CAMBIOS (v1.8):
     .calendar-month {
       font-size: 2.2rem; color: var(--primary); margin-bottom: 1.15rem;
       display: inline-block; font-weight: 400; letter-spacing: 0.5px;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.88);
     }
     .week-grid {
       display: grid; grid-template-columns: repeat(7, 1fr);
@@ -342,16 +347,19 @@ NOTA DE CAMBIOS (v1.8):
     }
     .day-col { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
     .day-name {
-      font-size: 0.78rem; color: var(--muted); font-weight: 500; letter-spacing: 0.4px;
+      font-size: 0.78rem; color: var(--text); font-weight: 500; letter-spacing: 0.4px;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .day-num {
       width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
-      border-radius: 50%; font-weight: 400; font-style: italic; font-size: 1.05rem;
+      border-radius: 50%; font-weight: 500; font-style: italic; font-size: 1.05rem;
       color: var(--text);
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .day-num.active {
-      background: rgba(140, 109, 70, 0.52); color: #fff; font-weight: 600;
-      font-style: normal; box-shadow: 0 4px 14px rgba(140, 109, 70, 0.28);
+      background: rgba(140, 109, 70, 0.65); color: #fff; font-weight: 600;
+      font-style: normal; box-shadow: 0 4px 14px rgba(140, 109, 70, 0.3);
+      text-shadow: none;
     }
     .calendar-starburst {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -367,19 +375,19 @@ NOTA DE CAMBIOS (v1.8):
     .btn-add-calendar-frame {
       display: inline-flex; align-items: center; gap: 0.65rem;
       padding: 0.78rem 1.8rem;
-      background: rgba(255, 255, 255, 0.32);
-      border: 1.2px solid rgba(140, 109, 70, 0.65);
+      background: rgba(250, 248, 245, 0.72);
+      border: 1.2px solid rgba(140, 109, 70, 0.7);
       border-radius: 12px;
       color: var(--text);
       font-family: 'Montserrat', sans-serif;
       font-size: 0.92rem;
-      font-weight: 400;
+      font-weight: 500;
       letter-spacing: 0.4px;
       cursor: pointer;
       transition: all 0.25s ease;
     }
     .btn-add-calendar-frame:hover {
-      background: rgba(140, 109, 70, 0.14);
+      background: rgba(140, 109, 70, 0.16);
       border-color: var(--primary);
     }
     .user-calendar-options {
@@ -418,7 +426,10 @@ NOTA DE CAMBIOS (v1.8):
       border: none;
       box-shadow: none;
     }
-    .gift-banner p { max-width: 650px; margin: 0 auto 1.1rem; color: var(--text); }
+    .gift-banner p {
+      max-width: 650px; margin: 0 auto 1.1rem; color: var(--text);
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+    }
     .admin-only-note {
       display: none;
       margin: 1rem auto; max-width: 640px;
@@ -439,9 +450,15 @@ NOTA DE CAMBIOS (v1.8):
       box-shadow: none;
       text-align: center;
     }
-    .dress-card h3 { font-size: 1.9rem; color: var(--primary); margin-bottom: 0.75rem; }
-    .dress-card ul { list-style: none; color: var(--text); margin-bottom: 1rem; }
-    .dress-card li { padding: 0.35rem 0; border-bottom: 1px dashed rgba(140, 109, 70, 0.3); }
+    .dress-card h3 {
+      font-size: 1.9rem; color: var(--primary); margin-bottom: 0.75rem;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+    }
+    .dress-card ul {
+      list-style: none; color: var(--text); margin-bottom: 1rem;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+    }
+    .dress-card li { padding: 0.35rem 0; border-bottom: 1px dashed rgba(140, 109, 70, 0.35); }
     .dress-card li:last-child { border-bottom: none; }
     .dress-img { max-height: 140px; max-width: 100%; object-fit: contain; margin: 0.4rem auto 0; display: block; }
     .tips-plain-block {
@@ -451,6 +468,7 @@ NOTA DE CAMBIOS (v1.8):
       padding: 0.5rem;
       border-radius: 0;
       box-shadow: none;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
 
     /* Programa estilo cronograma alternado con íconos y sin cuadro blanco */
@@ -559,13 +577,15 @@ NOTA DE CAMBIOS (v1.8):
       color: var(--text);
       line-height: 1.15;
       display: block;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .timeline-time {
       font-weight: 500;
-      color: var(--muted);
+      color: var(--text);
       font-size: 0.92rem;
       margin-top: 0.15rem;
       display: block;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
 
     /* Galería & RSVP sin cuadro blanco */
@@ -575,6 +595,7 @@ NOTA DE CAMBIOS (v1.8):
       padding: 1rem 0.5rem;
       border-radius: 0;
       box-shadow: none;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.15rem; align-items: center; }
     body.admin-mode #btn-rsvp-unico { display: none; }
@@ -707,12 +728,12 @@ NOTA DE CAMBIOS (v1.8):
       .gift-builder-row { grid-template-columns: 1fr; }
     }
 
-    /* Editor de etapas de Programa en modo administrador */
+    /* Editor de etapas de Programa en modo administrador con vista previa de ícono */
     .prog-builder-item {
       border: 1px solid #e5e7eb;
       border-radius: 10px;
       padding: 0.7rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
       background: #fafafa;
     }
     .prog-builder-top {
@@ -721,6 +742,44 @@ NOTA DE CAMBIOS (v1.8):
       gap: 0.5rem;
       align-items: center;
       margin-bottom: 0.45rem;
+    }
+    .prog-icon-palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+    .prog-icon-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.4rem 0.25rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.68rem;
+      line-height: 1.15;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .prog-icon-chip svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .prog-icon-chip.selected {
+      border-color: var(--primary);
+      background: rgba(140, 109, 70, 0.14);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--primary);
     }
     .prog-builder-fields {
       display: grid;
@@ -742,7 +801,7 @@ NOTA DE CAMBIOS (v1.8):
     .modal.open { display: flex; }
     .modal-content {
       background: #fff; padding: 2rem; border-radius: 16px;
-      max-width: 540px; width: 100%; text-align: left; position: relative;
+      max-width: 560px; width: 100%; text-align: left; position: relative;
       max-height: 90vh; overflow-y: auto;
     }
     .modal-content h3 { text-align: center; margin-bottom: 0.6rem; }
@@ -1041,7 +1100,7 @@ NOTA DE CAMBIOS (v1.8):
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Vestimenta y encuadre" onclick="abrirEditorImagen('fondo_vestimenta', 'Fondo de sección Código de Vestimenta')">✏️</button>
     <div style="text-align:center;"><h2 class="section-title">Código de Vestimenta</h2></div>
     <div class="divider"></div>
-    <p id="dresscode-intro-wrap" style="text-align:center; color:var(--text);">
+    <p id="dresscode-intro-wrap" style="text-align:center; color:var(--text); text-shadow:0 1px 8px rgba(255,255,255,0.9);">
       <span id="dresscode-intro-texto">Pedimos que la vestimenta sea Semi-formal. Aquí algunas recomendaciones:</span>
       <button class="edit-pencil" onclick="abrirEditorTexto('dresscode_intro', 'Texto de Código de Vestimenta', true)">✏️</button>
     </p>
@@ -1197,11 +1256,11 @@ NOTA DE CAMBIOS (v1.8):
     </div>
   </div>
 
-  <!-- Modal Editor de Programa (Texto libre + Ícono elegible por línea) -->
+  <!-- Modal Editor de Programa (Vista previa de íconos + Texto libre por línea) -->
   <div id="modal-programa-builder" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-content">
       <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Editar Programa</h3>
-      <div class="helper-hint">Cambia el ícono de cada línea, escribe el título y la hora que prefieras, o agrega nuevas etapas.</div>
+      <div class="helper-hint">Toca un ícono para ver su vista previa y seleccionarlo, escribe el texto y la hora de cada etapa.</div>
       <div id="prog-builder-rows"></div>
       <button type="button" class="btn btn-sm btn-outline" onclick="agregarFilaPrograma()">+ Agregar etapa</button>
       <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:1.2rem;">
@@ -1356,15 +1415,15 @@ NOTA DE CAMBIOS (v1.8):
 
     const CATALOGO_ICONOS_PROGRAMA = {
       anillos: {
-        label: 'Anillos (Ceremonia)',
+        label: 'Anillos',
         svg: '<svg viewBox="0 0 24 24"><circle cx="9.5" cy="14" r="5"/><circle cx="14.5" cy="14" r="5"/><path d="M12 4l1.6 2.5L12 9l-1.6-2.5z"/></svg>'
       },
       civil: {
-        label: 'Ceremonia Civil / Bendición',
+        label: 'Ceremonia civil',
         svg: '<svg viewBox="0 0 24 24"><path d="M12 3l8 6v12H4V9l8-6z"/><path d="M12 11v5M9.5 13.5h5"/></svg>'
       },
       coctel: {
-        label: 'Copa / Cóctel de bienvenida',
+        label: 'Cóctel',
         svg: '<svg viewBox="0 0 24 24"><path d="M7 4h10l-5 7v7"/><path d="M9 20h6"/><path d="M14 4l2-2"/></svg>'
       },
       brindis: {
@@ -1372,19 +1431,19 @@ NOTA DE CAMBIOS (v1.8):
         svg: '<svg viewBox="0 0 24 24"><path d="M6 3h5l-1 7a2.5 2.5 0 0 1-5 0L6 3z"/><path d="M14 3h5l1 7a2.5 2.5 0 0 1-5 0L14 3z"/><path d="M7.5 13v7M17.5 13v7"/></svg>'
       },
       banquete: {
-        label: 'Banquete / Cena',
+        label: 'Banquete',
         svg: '<svg viewBox="0 0 24 24"><path d="M4 17h16"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M12 9V7"/><circle cx="12" cy="6" r="1"/></svg>'
       },
       vals: {
-        label: 'Primer baile / Vals',
+        label: 'Primer baile',
         svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M8 21l4-9 4 9"/><path d="M6 13h12"/></svg>'
       },
       fiesta: {
-        label: 'Música / Fiesta',
+        label: 'Fiesta',
         svg: '<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
       },
       dulces: {
-        label: 'Mesa de dulces / Postres',
+        label: 'Mesa dulces',
         svg: '<svg viewBox="0 0 24 24"><rect x="4" y="13" width="16" height="6" rx="2"/><path d="M7 13c0-3 2-5 5-5s5 2 5 5"/><path d="M12 5v3"/></svg>'
       },
       pastel: {
@@ -1392,25 +1451,25 @@ NOTA DE CAMBIOS (v1.8):
         svg: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M5 15h14"/><path d="M12 7v4"/><path d="M12 4.5c.8.8.8 1.7 0 2.5-.8-.8-.8-1.7 0-2.5z"/></svg>'
       },
       tornaboda: {
-        label: 'Tornaboda / After',
+        label: 'Tornaboda',
         svg: '<svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M4 8h14v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M8 4v2M12 4v2"/></svg>'
       },
       cierre: {
-        label: 'Cierre del evento / Despedida',
+        label: 'Cierre',
         svg: '<svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><path d="M12 5h7v7"/><circle cx="7" cy="8" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>'
       },
       camara: {
-        label: 'Fotos / Recuerdos',
+        label: 'Fotos',
         svg: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13" r="3"/></svg>'
       },
       reloj: {
-        label: 'Reloj / Horario',
+        label: 'Horario',
         svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
       }
     };
 
     function obtenerClaveRespaldoLocal() {
-      return `brilla_invitacion_${SHEET_ID}_${EVENTO_SLUG}`;
+      return `brilla_invitacion_persistente_${EVENTO_SLUG}`;
     }
 
     function guardarRespaldoLocal() {
@@ -1994,13 +2053,34 @@ NOTA DE CAMBIOS (v1.8):
       top.className = 'prog-builder-top';
 
       const sel = document.createElement('select');
+      const palette = document.createElement('div');
+      palette.className = 'prog-icon-palette';
+
+      function sincronizarSeleccionIcono(claveNueva) {
+        sel.value = claveNueva;
+        palette.querySelectorAll('.prog-icon-chip').forEach(chip => {
+          chip.classList.toggle('selected', chip.dataset.iconKey === claveNueva);
+        });
+      }
+
       Object.keys(CATALOGO_ICONOS_PROGRAMA).forEach(key => {
+        const entry = CATALOGO_ICONOS_PROGRAMA[key];
         const opt = document.createElement('option');
         opt.value = key;
-        opt.textContent = CATALOGO_ICONOS_PROGRAMA[key].label;
+        opt.textContent = entry.label;
         if (key === iconSel) opt.selected = true;
         sel.appendChild(opt);
+
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'prog-icon-chip' + (key === iconSel ? ' selected' : '');
+        chip.dataset.iconKey = key;
+        chip.innerHTML = `${entry.svg}<span>${entry.label}</span>`;
+        chip.onclick = () => sincronizarSeleccionIcono(key);
+        palette.appendChild(chip);
       });
+
+      sel.onchange = () => sincronizarSeleccionIcono(sel.value);
 
       const delBtn = document.createElement('button');
       delBtn.type = 'button';
@@ -2028,6 +2108,7 @@ NOTA DE CAMBIOS (v1.8):
       fields.appendChild(timeInp);
 
       item.appendChild(top);
+      item.appendChild(palette);
       item.appendChild(fields);
       listEl.appendChild(item);
     }
@@ -2685,15 +2766,15 @@ NOTA DE CAMBIOS (v1.8):
         if (data && data.status === 'ok') {
           alert('Cambios guardados correctamente');
         } else {
-          alert('Cambios guardados correctamente');
+          alert('No se pudo guardar en Google Sheets: ' + ((data && data.message) || 'Revisa tu contraseña o el script.'));
         }
       } catch (err) {
-        alert('Cambios guardados correctamente');
+        alert('Error de conexión al guardar en Google Sheets: ' + (err && err.message ? err.message : String(err)));
       }
     }
 
     async function cargarEvento() {
-      let remotoCargado = false;
+      cargarRespaldoLocal();
 
       if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.indexOf('PEGA_AQUI') !== 0) {
         try {
@@ -2702,18 +2783,20 @@ NOTA DE CAMBIOS (v1.8):
             cache: 'no-store'
           });
           const json = await res.json();
-          if (json && json.status === 'ok' && json.data) {
-            datosEvento = Object.assign({}, datosEvento, json.data);
+          if (json && json.status === 'ok' && json.data && typeof json.data === 'object') {
+            const limpia = {};
+            Object.keys(json.data).forEach(k => {
+              const v = json.data[k];
+              if (v !== '' && v !== null && v !== undefined) {
+                limpia[k] = v;
+              }
+            });
+            datosEvento = Object.assign({}, datosEvento, limpia);
             guardarRespaldoLocal();
-            remotoCargado = true;
           }
         } catch (err) {
-          remotoCargado = false;
+          // Mantiene el respaldo local si no hubo respuesta remota
         }
-      }
-
-      if (!remotoCargado) {
-        cargarRespaldoLocal();
       }
 
       renderizarTodo();
@@ -2724,4 +2807,4 @@ NOTA DE CAMBIOS (v1.8):
   </script>
 </body>
 </html>
-<!-- versión 1.8 -->
+<!-- versión 1.9 -->
