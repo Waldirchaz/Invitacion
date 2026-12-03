@@ -1,19 +1,18 @@
 <!--
 ==========================================================================
-VERSIÓN: 1.7
-NOTA DE CAMBIOS (v1.7):
-- Sección Programa estilo cronograma alternado con íconos: línea vertical
-  central con nodos alternados a izquierda y derecha, mostrando ícono,
-  título y hora sobre el fondo sin recuadro blanco.
-- Selector de ícono y texto libre por etapa en modo administrador: cada fila
-  permite elegir el ícono (anillos, copa/cóctel, banquete/plato, música/fiesta,
-  reloj, brindis, pastel, foto) o escribir lo que desee, además de agregar o
-  quitar etapas libremente.
-- Eliminación de cuadros blancos en todas las secciones excepto
-  "Dónde y Cuándo": las cajas blancas en calendario, regalos, vestimenta,
-  tips y galería/RSVP se retiraron para dejar los fondos visibles,
-  conservando el recuadro en "Dónde y Cuándo" (#ubicacion).
-- Conserva intactos los demás elementos y funcionalidades de la v1.6.
+VERSIÓN: 1.8
+NOTA DE CAMBIOS (v1.8):
+- Calendario centrado en la fecha del evento (3 días antes y 3 días
+  después, con la fecha elegida en el centro y resaltada), conector
+  vertical con destello central y botón "Agregar al calendario" que
+  despliega Google Calendar, iCalendar (.ics), Outlook y Yahoo en la
+  vista de usuario; en modo administrador solo se visualiza sin editar.
+- Tarjeta interior del sobre sacada más arriba y con overflow visible para
+  que "Has sido invitado" se lea completamente sin cortarse.
+- Ampliación del catálogo de íconos en Programa: se añadieron mesa de
+  dulces/postres, tornaboda/after, cierre del evento/despedida,
+  vals/primer baile y ceremonia civil/bendición, manteniendo edición libre
+  de cada línea e ícono por parte del administrador.
 - Incluye la nota de versión larga al inicio y la versión corta al final.
 ==========================================================================
 -->
@@ -50,7 +49,7 @@ NOTA DE CAMBIOS (v1.7):
       font-weight: 600;
     }
 
-    /* 1. Sobre con fondo opaco sin transparencia y tarjeta "Has sido invitado" visible sin recortes */
+    /* 1. Sobre con fondo opaco y hoja extraída más arriba para que "Has sido invitado" no se corte */
     #envelope-overlay {
       position: fixed; inset: 0; z-index: 500;
       background-color: #efe5d6;
@@ -68,7 +67,7 @@ NOTA DE CAMBIOS (v1.7):
       color: #7c6852; margin-bottom: 1.6rem;
     }
     .wax-envelope-wrap {
-      position: relative; width: min(390px, 90vw); height: 265px;
+      position: relative; width: min(410px, 92vw); height: 265px;
       cursor: pointer; transition: transform 0.35s ease;
     }
     .wax-envelope-wrap:hover { transform: translateY(-6px); }
@@ -95,48 +94,48 @@ NOTA DE CAMBIOS (v1.7):
         inset 0 1px 1px rgba(255, 255, 255, 0.92),
         inset 0 -2px 6px rgba(120, 92, 58, 0.14);
       border: 1px solid #d5c1a5;
-      overflow: hidden;
+      overflow: visible;
     }
     .env-card-insert {
       position: absolute;
-      left: 6%;
-      right: 6%;
-      bottom: 22px;
-      height: 170px;
+      left: 3%;
+      right: 3%;
+      bottom: 36px;
+      min-height: 124px;
       background: linear-gradient(180deg, #fffdf9 0%, #f9f3e8 100%);
       border: 1px solid #e2d3bc;
-      border-radius: 4px;
-      box-shadow: 0 -4px 16px rgba(60, 42, 22, 0.12);
-      z-index: 2;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(60, 42, 22, 0.16);
+      z-index: 5;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 0.9rem;
-      transform: translateY(18px);
+      padding: 0.95rem 1.1rem;
+      transform: translateY(10px);
       opacity: 0;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.55s ease 0.2s;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.5s ease 0.18s;
       pointer-events: none;
     }
     .wax-envelope-wrap.opening .env-card-insert {
-      transform: translateY(-76px);
+      transform: translateY(-136px);
       opacity: 1;
     }
     .invited-card-text {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(1.75rem, 5vw, 2.2rem);
+      font-size: clamp(1.7rem, 5.2vw, 2.25rem);
       color: #7c5d37;
-      line-height: 1.2;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      line-height: 1.25;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
       white-space: nowrap;
     }
     .invited-card-sub {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.86rem;
-      letter-spacing: 1.8px;
+      font-size: 0.84rem;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: #8a755b;
-      margin-top: 0.2rem;
+      margin-top: 0.25rem;
     }
 
     .env-bottom-fold {
@@ -144,18 +143,24 @@ NOTA DE CAMBIOS (v1.7):
       background: linear-gradient(to top, #e7d7c1 0%, #f7efe2 100%);
       clip-path: polygon(0 100%, 50% 18%, 100% 100%);
       border-top: 1px solid rgba(155, 126, 88, 0.35);
+      border-bottom-left-radius: 5px;
+      border-bottom-right-radius: 5px;
       z-index: 3;
     }
     .env-left-fold {
       position: absolute; inset: 0;
       background: linear-gradient(135deg, #f3e8d8 0%, #e3d0b7 100%);
       clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-top-left-radius: 5px;
+      border-bottom-left-radius: 5px;
       z-index: 2;
     }
     .env-right-fold {
       position: absolute; inset: 0;
       background: linear-gradient(225deg, #f0e3d0 0%, #dec9ae 100%);
       clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-top-right-radius: 5px;
+      border-bottom-right-radius: 5px;
       z-index: 2;
     }
     .env-top-flap {
@@ -195,7 +200,7 @@ NOTA DE CAMBIOS (v1.7):
       pointer-events: none;
     }
     .env-title-preview {
-      margin-top: 1.3rem; font-family: 'Cormorant Garamond', serif;
+      margin-top: 2.2rem; font-family: 'Cormorant Garamond', serif;
       font-size: 1.65rem; color: #5d4732;
     }
 
@@ -212,7 +217,7 @@ NOTA DE CAMBIOS (v1.7):
     nav a { text-decoration: none; color: var(--text); transition: color 0.3s; }
     nav a:hover { color: var(--primary); }
 
-    /* 3. Hero perfectamente centrado */
+    /* Portada centrada con contador regresivo */
     .hero {
       position: relative; width: 100%; height: 92vh; min-height: 550px;
       display: flex; align-items: center; justify-content: center;
@@ -318,34 +323,73 @@ NOTA DE CAMBIOS (v1.7):
       border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
     }
 
-    /* Calendario Semanal sin cuadro blanco */
+    /* Calendario centrado en la fecha del evento, conector con destello y menú de calendarios */
     .calendar-box {
       background: transparent;
       border-radius: 0;
       padding: 0.75rem 0.5rem;
       text-align: center;
       box-shadow: none;
-      max-width: 620px; margin: 0 auto;
+      max-width: 560px; margin: 0 auto;
     }
-    .calendar-month { font-size: 2.1rem; color: var(--primary); margin-bottom: 1rem; display: inline-block; }
+    .calendar-month {
+      font-size: 2.2rem; color: var(--primary); margin-bottom: 1.15rem;
+      display: inline-block; font-weight: 400; letter-spacing: 0.5px;
+    }
     .week-grid {
       display: grid; grid-template-columns: repeat(7, 1fr);
-      gap: 0.4rem; margin-bottom: 1.3rem;
+      gap: 0.25rem; margin-bottom: 0.25rem; align-items: center;
     }
-    .day-col { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-    .day-name { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .day-col { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+    .day-name {
+      font-size: 0.78rem; color: var(--muted); font-weight: 500; letter-spacing: 0.4px;
+    }
     .day-num {
-      width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
-      border-radius: 50%; font-weight: 500; color: var(--text);
+      width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; font-weight: 400; font-style: italic; font-size: 1.05rem;
+      color: var(--text);
     }
     .day-num.active {
-      background: var(--primary); color: #fff; font-weight: 600;
-      box-shadow: 0 4px 12px rgba(140, 109, 70, 0.35);
+      background: rgba(140, 109, 70, 0.52); color: #fff; font-weight: 600;
+      font-style: normal; box-shadow: 0 4px 14px rgba(140, 109, 70, 0.28);
+    }
+    .calendar-starburst {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0.35rem auto 0.65rem; color: var(--primary); pointer-events: none;
+    }
+    .calendar-starburst svg {
+      width: 34px; height: 74px; stroke: currentColor; fill: none;
+      stroke-width: 1.4; stroke-linecap: round;
+    }
+    .calendar-add-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+    }
+    .btn-add-calendar-frame {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      padding: 0.78rem 1.8rem;
+      background: rgba(255, 255, 255, 0.32);
+      border: 1.2px solid rgba(140, 109, 70, 0.65);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 400;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-add-calendar-frame:hover {
+      background: rgba(140, 109, 70, 0.14);
+      border-color: var(--primary);
     }
     .user-calendar-options {
-      display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+      display: none; flex-wrap: wrap; gap: 0.55rem; justify-content: center;
+      margin-top: 0.2rem;
     }
-    body.admin-mode .user-calendar-options {
+    .user-calendar-options.open {
+      display: flex;
+    }
+    body.admin-mode .calendar-add-wrap {
       display: none;
     }
 
@@ -609,7 +653,7 @@ NOTA DE CAMBIOS (v1.7):
       letter-spacing: 1px;
     }
 
-    /* 4. Lápiz discreto en esquina inferior izquierda de imágenes/fondos + vista previa arrastrable */
+    /* Lápiz discreto en esquina inferior izquierda de imágenes/fondos + vista previa arrastrable */
     .img-pencil-corner {
       display: none;
       position: absolute;
@@ -651,7 +695,7 @@ NOTA DE CAMBIOS (v1.7):
       pointer-events: none;
     }
 
-    /* 6. Constructor dinámico regalos / datos bancarios */
+    /* Constructor dinámico regalos / datos bancarios */
     .gift-builder-row {
       display: grid;
       grid-template-columns: 165px 1fr auto;
@@ -782,7 +826,7 @@ NOTA DE CAMBIOS (v1.7):
 
   <div id="loader">Cargando invitación...</div>
 
-  <!-- 1. Sobre con textura de papel realista, sello de corazón y tarjeta "Has sido invitado" -->
+  <!-- 1. Sobre con textura de papel realista, sello de corazón y tarjeta "Has sido invitado" extraída más arriba -->
   <div id="envelope-overlay">
     <p class="envelope-caption">Toca el corazón para abrir la invitación</p>
     <div id="wax-envelope" class="wax-envelope-wrap" onclick="abrirSobre()">
@@ -832,7 +876,7 @@ NOTA DE CAMBIOS (v1.7):
     <a href="#rsvp-galeria">Confirmar</a>
   </nav>
 
-  <!-- 3. Portada centrada con contador regresivo -->
+  <!-- Portada centrada con contador regresivo -->
   <header id="inicio" class="hero" style="position:relative;">
     <button class="img-pencil-corner" title="Editar foto de portada y encuadre" onclick="abrirEditorImagen('foto_portada', 'Foto de portada')">✏️</button>
     <div class="hero-content">
@@ -873,7 +917,7 @@ NOTA DE CAMBIOS (v1.7):
     <div id="story-gallery" class="story-gallery"></div>
   </section>
 
-  <!-- 2. Calendario limpio (sin botones de editar fecha) + multi-calendario en vista usuario -->
+  <!-- Calendario centrado en el día del evento, conector con destello y botones de calendario para usuario -->
   <section id="fecha">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Calendario y encuadre" onclick="abrirEditorImagen('fondo_fecha', 'Fondo de sección Calendario')">✏️</button>
     <div class="calendar-box">
@@ -881,16 +925,39 @@ NOTA DE CAMBIOS (v1.7):
         <h3 id="mes-texto" class="calendar-month serif">Octubre</h3>
       </div>
       <div id="week-grid" class="week-grid"></div>
-      <div class="user-calendar-options">
-        <a id="btn-calendar-google" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Google Calendar</a>
-        <button type="button" class="btn btn-sm btn-outline" onclick="descargarICalendar()">iCalendar (.ics)</button>
-        <a id="btn-calendar-outlook" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Outlook</a>
-        <a id="btn-calendar-yahoo" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Yahoo</a>
+
+      <div class="calendar-starburst" aria-hidden="true">
+        <svg viewBox="0 0 36 80">
+          <line x1="18" y1="2" x2="18" y2="24"/>
+          <circle cx="18" cy="36" r="2.6" fill="currentColor" stroke="none"/>
+          <line x1="18" y1="26" x2="18" y2="30"/>
+          <line x1="18" y1="42" x2="18" y2="46"/>
+          <line x1="8" y1="36" x2="12" y2="36"/>
+          <line x1="24" y1="36" x2="28" y2="36"/>
+          <line x1="11" y1="29" x2="14" y2="32"/>
+          <line x1="22" y1="40" x2="25" y2="43"/>
+          <line x1="25" y1="29" x2="22" y2="32"/>
+          <line x1="14" y1="40" x2="11" y2="43"/>
+          <line x1="18" y1="48" x2="18" y2="78"/>
+        </svg>
+      </div>
+
+      <div class="calendar-add-wrap">
+        <button type="button" class="btn-add-calendar-frame" onclick="alternarOpcionesCalendario()">
+          <span>Agregar al calendario</span>
+          <span style="font-size:1.1rem; line-height:1;">›</span>
+        </button>
+        <div id="user-calendar-options" class="user-calendar-options">
+          <a id="btn-calendar-google" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Google Calendar</a>
+          <button type="button" class="btn btn-sm btn-outline" onclick="descargarICalendar()">iCalendar (.ics)</button>
+          <a id="btn-calendar-outlook" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Outlook</a>
+          <a id="btn-calendar-yahoo" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Yahoo</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. Ceremonia y Celebración (única sección con cuadro blanco) -->
+  <!-- Ceremonia y Celebración (única sección con cuadro blanco) -->
   <section id="ubicacion">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Ubicación y encuadre" onclick="abrirEditorImagen('fondo_ubicacion', 'Fondo de sección Dónde y Cuándo')">✏️</button>
     <div style="text-align:center;"><h2 class="section-title">Dónde y Cuándo</h2></div>
@@ -950,7 +1017,7 @@ NOTA DE CAMBIOS (v1.7):
     </div>
   </section>
 
-  <!-- 6. Mesa de Regalos -->
+  <!-- Mesa de Regalos -->
   <section id="regalos">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Mesa de Regalos y encuadre" onclick="abrirEditorImagen('fondo_regalos', 'Fondo de sección Mesa de Regalos')">✏️</button>
     <div class="gift-banner">
@@ -969,7 +1036,7 @@ NOTA DE CAMBIOS (v1.7):
     </div>
   </section>
 
-  <!-- 7 & 8. Código de Vestimenta & Tips y Notas -->
+  <!-- Código de Vestimenta & Tips y Notas -->
   <section id="vestimenta">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Vestimenta y encuadre" onclick="abrirEditorImagen('fondo_vestimenta', 'Fondo de sección Código de Vestimenta')">✏️</button>
     <div style="text-align:center;"><h2 class="section-title">Código de Vestimenta</h2></div>
@@ -1007,7 +1074,7 @@ NOTA DE CAMBIOS (v1.7):
     </div>
   </section>
 
-  <!-- 9. Programa estilo cronograma alternado con íconos editables -->
+  <!-- Programa estilo cronograma alternado con íconos editables -->
   <section id="programa">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Programa y encuadre" onclick="abrirEditorImagen('fondo_programa', 'Fondo de sección Programa')">✏️</button>
     <div style="text-align:center;">
@@ -1025,7 +1092,7 @@ NOTA DE CAMBIOS (v1.7):
     <div id="timeline-container" class="timeline"></div>
   </section>
 
-  <!-- 10. Descubre nuestros momentos y Confirmar Asistencia (RSVP) -->
+  <!-- Descubre nuestros momentos y Confirmar Asistencia (RSVP) -->
   <section id="rsvp-galeria">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Galería y RSVP y encuadre" onclick="abrirEditorImagen('fondo_rsvp_galeria', 'Fondo de sección Galería y Confirmación')">✏️</button>
     <div class="cta-box">
@@ -1292,33 +1359,53 @@ NOTA DE CAMBIOS (v1.7):
         label: 'Anillos (Ceremonia)',
         svg: '<svg viewBox="0 0 24 24"><circle cx="9.5" cy="14" r="5"/><circle cx="14.5" cy="14" r="5"/><path d="M12 4l1.6 2.5L12 9l-1.6-2.5z"/></svg>'
       },
+      civil: {
+        label: 'Ceremonia Civil / Bendición',
+        svg: '<svg viewBox="0 0 24 24"><path d="M12 3l8 6v12H4V9l8-6z"/><path d="M12 11v5M9.5 13.5h5"/></svg>'
+      },
       coctel: {
-        label: 'Copa / Cóctel',
+        label: 'Copa / Cóctel de bienvenida',
         svg: '<svg viewBox="0 0 24 24"><path d="M7 4h10l-5 7v7"/><path d="M9 20h6"/><path d="M14 4l2-2"/></svg>'
       },
+      brindis: {
+        label: 'Brindis',
+        svg: '<svg viewBox="0 0 24 24"><path d="M6 3h5l-1 7a2.5 2.5 0 0 1-5 0L6 3z"/><path d="M14 3h5l1 7a2.5 2.5 0 0 1-5 0L14 3z"/><path d="M7.5 13v7M17.5 13v7"/></svg>'
+      },
       banquete: {
-        label: 'Banquete / Plato',
+        label: 'Banquete / Cena',
         svg: '<svg viewBox="0 0 24 24"><path d="M4 17h16"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M12 9V7"/><circle cx="12" cy="6" r="1"/></svg>'
+      },
+      vals: {
+        label: 'Primer baile / Vals',
+        svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M8 21l4-9 4 9"/><path d="M6 13h12"/></svg>'
       },
       fiesta: {
         label: 'Música / Fiesta',
         svg: '<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
       },
-      brindis: {
-        label: 'Copas Brindis',
-        svg: '<svg viewBox="0 0 24 24"><path d="M6 3h5l-1 7a2.5 2.5 0 0 1-5 0L6 3z"/><path d="M14 3h5l1 7a2.5 2.5 0 0 1-5 0L14 3z"/><path d="M7.5 13v7M17.5 13v7"/></svg>'
+      dulces: {
+        label: 'Mesa de dulces / Postres',
+        svg: '<svg viewBox="0 0 24 24"><rect x="4" y="13" width="16" height="6" rx="2"/><path d="M7 13c0-3 2-5 5-5s5 2 5 5"/><path d="M12 5v3"/></svg>'
       },
       pastel: {
         label: 'Pastel',
         svg: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M5 15h14"/><path d="M12 7v4"/><path d="M12 4.5c.8.8.8 1.7 0 2.5-.8-.8-.8-1.7 0-2.5z"/></svg>'
       },
-      reloj: {
-        label: 'Reloj / Horario',
-        svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
+      tornaboda: {
+        label: 'Tornaboda / After',
+        svg: '<svg viewBox="0 0 24 24"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M4 8h14v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M8 4v2M12 4v2"/></svg>'
+      },
+      cierre: {
+        label: 'Cierre del evento / Despedida',
+        svg: '<svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><path d="M12 5h7v7"/><circle cx="7" cy="8" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>'
       },
       camara: {
         label: 'Fotos / Recuerdos',
         svg: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13" r="3"/></svg>'
+      },
+      reloj: {
+        label: 'Reloj / Horario',
+        svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>'
       }
     };
 
@@ -1356,7 +1443,7 @@ NOTA DE CAMBIOS (v1.7):
       wrap.classList.add('opening');
       setTimeout(() => {
         overlay.classList.add('hidden');
-      }, 1050);
+      }, 1150);
     }
 
     function obtenerEncuadre(clave) {
@@ -1380,6 +1467,12 @@ NOTA DE CAMBIOS (v1.7):
       const url = datosEvento[claveFondo] || FONDO_DEFAULT;
       sec.style.backgroundImage = `url('${url}')`;
       aplicarEncuadreAElemento(sec, claveFondo);
+    }
+
+    function alternarOpcionesCalendario() {
+      const box = document.getElementById('user-calendar-options');
+      if (!box) return;
+      box.classList.toggle('open');
     }
 
     function renderizarTodo() {
@@ -1774,12 +1867,17 @@ NOTA DE CAMBIOS (v1.7):
     function detectarIconoPorTexto(textoEtapa) {
       const t = (textoEtapa || '').toLowerCase();
       if (t.includes('ceremonia') || t.includes('misa') || t.includes('anillo')) return 'anillos';
-      if (t.includes('cóctel') || t.includes('cocktail') || t.includes('recepción') || t.includes('recepcion')) return 'coctel';
+      if (t.includes('civil') || t.includes('bendición') || t.includes('bendicion')) return 'civil';
+      if (t.includes('cóctel') || t.includes('cocktail') || t.includes('recepción') || t.includes('recepcion') || t.includes('bienvenida')) return 'coctel';
       if (t.includes('brindis')) return 'brindis';
       if (t.includes('cena') || t.includes('banquete') || t.includes('comida')) return 'banquete';
+      if (t.includes('vals') || t.includes('baile')) return 'vals';
+      if (t.includes('dulce') || t.includes('postre') || t.includes('candy')) return 'dulces';
       if (t.includes('pastel')) return 'pastel';
+      if (t.includes('tornaboda') || t.includes('after')) return 'tornaboda';
+      if (t.includes('cierre') || t.includes('despedida') || t.includes('fin')) return 'cierre';
       if (t.includes('foto')) return 'camara';
-      if (t.includes('fiesta') || t.includes('baile') || t.includes('música') || t.includes('musica') || t.includes('vals')) return 'fiesta';
+      if (t.includes('fiesta') || t.includes('música') || t.includes('musica')) return 'fiesta';
       return 'reloj';
     }
 
@@ -1918,12 +2016,12 @@ NOTA DE CAMBIOS (v1.7):
 
       const titleInp = document.createElement('input');
       titleInp.type = 'text';
-      titleInp.placeholder = 'Texto de la etapa (ej. Ceremonia)';
+      titleInp.placeholder = 'Texto de la etapa (ej. Mesa de dulces)';
       titleInp.value = titleVal;
 
       const timeInp = document.createElement('input');
       timeInp.type = 'text';
-      timeInp.placeholder = 'Hora (ej. 14:30 hrs)';
+      timeInp.placeholder = 'Hora (ej. 22:00 hrs)';
       timeInp.value = timeVal;
 
       fields.appendChild(titleInp);
@@ -1968,22 +2066,17 @@ NOTA DE CAMBIOS (v1.7):
       const grid = document.getElementById('week-grid');
       grid.innerHTML = '';
 
-      const nombresDias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
-      const diaSemanaIdx = (fechaEvento.getDay() + 6) % 7;
-      const lunes = new Date(fechaEvento);
-      lunes.setDate(fechaEvento.getDate() - diaSemanaIdx);
+      const nombresDias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(lunes);
-        d.setDate(lunes.getDate() + i);
-        const esDiaEvento = d.getDate() === fechaEvento.getDate() &&
-                            d.getMonth() === fechaEvento.getMonth() &&
-                            d.getFullYear() === fechaEvento.getFullYear();
+      for (let offset = -3; offset <= 3; offset++) {
+        const d = new Date(fechaEvento);
+        d.setDate(fechaEvento.getDate() + offset);
+        const esDiaEvento = offset === 0;
 
         const col = document.createElement('div');
         col.className = 'day-col';
         col.innerHTML = `
-          <span class="day-name">${nombresDias[i]}</span>
+          <span class="day-name">${nombresDias[d.getDay()]}</span>
           <span class="day-num ${esDiaEvento ? 'active' : ''}">${d.getDate()}</span>
         `;
         grid.appendChild(col);
@@ -2631,4 +2724,4 @@ NOTA DE CAMBIOS (v1.7):
   </script>
 </body>
 </html>
-<!-- versión 1.7 -->
+<!-- versión 1.8 -->
