@@ -3,1009 +3,1762 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Invitación Digital | Brilla Eventos</title>
+  <title>Nuestra Boda — Lilia y Waldir</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Lato:wght@300;400;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #8c6d46;
-      --bg: #faf8f5;
-      --text: #2c2c2c;
-      --muted: #6e6a64;
-      --card-bg: #ffffff;
+      --bg-dark: #140f0d;
+      --bg-light: #faf7f4;
+      --surface: #ffffff;
+      --accent: #a61c1c;
+      --accent-dark: #7d1212;
+      --text-main: #2a211e;
+      --text-muted: #6e5f59;
+      --text-light: #f6efe9;
+      --border: #e6ddd5;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', sans-serif;
+      --font-script: 'Great Vibes', cursive;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      background: var(--bg-light);
+      color: var(--text-main);
+      font-family: var(--font-sans);
       line-height: 1.65;
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', serif;
+    /* Barra superior Admin */
+    .admin-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: rgba(20, 15, 13, 0.95);
+      color: #fff;
+      padding: 10px 20px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px);
+    }
+    body.is-admin .admin-bar { display: flex; }
+    body.is-admin { padding-top: 54px; }
+
+    .admin-floating-trigger {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 800;
+      background: rgba(20, 15, 13, 0.85);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    body.is-admin .admin-floating-trigger { display: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: rgba(166, 28, 28, 0.08); }
+    .btn-sm { padding: 7px 14px; font-size: 11px; }
+
+    /* Lápiz discreto en esquina inferior izquierda de imágenes */
+    .img-frame {
+      position: relative;
+      overflow: hidden;
+      background: #221916;
+    }
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-pencil-btn {
+      display: none;
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 15;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(20, 15, 13, 0.78);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .img-pencil-btn:hover {
+      transform: scale(1.07);
+      background: var(--accent);
+    }
+    body.is-admin .img-pencil-btn { display: inline-flex; }
+
+    /* Botón lápiz para textos en modo admin */
+    .edit-text-btn {
+      display: none;
+      margin-left: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(20, 15, 13, 0.75);
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    body.is-admin .edit-text-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Portada centrada */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 64px 20px;
+    }
+    .hero .img-frame.hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(16,11,9,0.52), rgba(16,11,9,0.72));
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-kicker {
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero-names {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6.5vw, 5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+    .hero-divider {
+      width: 160px;
+      height: 1px;
+      background: rgba(255,255,255,0.55);
+      margin: 8px auto 14px;
+    }
+    .hero-date {
+      font-size: 15px;
+      letter-spacing: 0.16em;
+      margin-bottom: 28px;
+    }
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 0 auto;
+    }
+    .cd-box {
+      min-width: 78px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(20, 15, 13, 0.58);
+      border: 1px solid rgba(255,255,255,0.22);
+      text-align: center;
+    }
+    .cd-num {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    /* Secciones generales */
+    section.inv-section {
+      padding: 72px 20px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      color: var(--accent);
+      text-align: center;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .section-line {
+      width: 56px;
+      height: 1.5px;
+      background: var(--accent);
+      margin: 0 auto 32px;
+    }
+
+    /* Sello de cera en forma de corazón realista */
+    .wax-seal-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 26px 0;
+    }
+    .wax-heart-seal {
+      position: relative;
+      width: 112px;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter:
+        drop-shadow(0 8px 14px rgba(58, 7, 7, 0.42))
+        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+    .wax-heart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .wax-initials {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #4d0707;
+      text-shadow:
+        0 1px 0 rgba(255, 195, 195, 0.45),
+        0 -1px 1px rgba(25, 0, 0, 0.55);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Historia */
+    .story-banner {
+      height: 320px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    /* Calendario limpio (sin botones de editar fecha) */
+    .calendar-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+    .cal-month-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-transform: capitalize;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      font-size: 13px;
+    }
+    .cal-dow {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
+    .cal-day {
+      padding: 8px 0;
+      border-radius: 50%;
+    }
+    .cal-day.is-event-day {
+      background: var(--accent);
+      color: #fff;
       font-weight: 600;
     }
 
-    /* Sobre elegante con sello de cera en forma de corazón */
-    #envelope-overlay {
-      position: fixed; inset: 0; z-index: 500;
-      background: radial-gradient(circle at center, #f6f1e7 0%, #e7dece 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 1.5rem; text-align: center;
-      transition: opacity 0.75s ease, visibility 0.75s ease;
+    /* Ceremonia y Celebración */
+    .venues-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
     }
-    #envelope-overlay.hidden {
-      opacity: 0; visibility: hidden; pointer-events: none;
-    }
-    .envelope-caption {
-      font-size: 0.8rem; letter-spacing: 2.5px; text-transform: uppercase;
-      color: #7c6852; margin-bottom: 1.6rem;
-    }
-    .wax-envelope-wrap {
-      position: relative; width: min(390px, 90vw); height: 265px;
-      cursor: pointer; transition: transform 0.35s ease;
-    }
-    .wax-envelope-wrap:hover { transform: translateY(-6px); }
-
-    .env-back {
-      position: relative; width: 100%; height: 100%;
-      background: #f4ece0;
-      border-radius: 6px;
-      box-shadow: 0 24px 50px rgba(68, 52, 34, 0.2);
-      border: 1px solid #dccbb2;
+    .venue-card {
+      background: #fff;
+      border-radius: 16px;
       overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
     }
-    /* Líneas decorativas doradas estilo imagen */
-    .env-bottom-fold {
-      position: absolute; bottom: 0; left: 0; right: 0; height: 145px;
-      background: #f7f1e6;
-      clip-path: polygon(0 100%, 50% 18%, 100% 100%);
-      border-top: 2px solid #d4af7a;
-      z-index: 2;
+    .venue-img { height: 220px; }
+    .venue-body { padding: 24px; text-align: center; }
+    .venue-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--accent);
+      margin-bottom: 8px;
     }
-    .env-left-fold {
-      position: absolute; inset: 0;
-      background: #f2e8d9;
-      clip-path: polygon(0 0, 52% 52%, 0 100%);
-      z-index: 1;
-    }
-    .env-right-fold {
-      position: absolute; inset: 0;
-      background: #efe4d2;
-      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
-      z-index: 1;
-    }
-    .env-top-flap {
-      position: absolute; top: 0; left: 0; right: 0; height: 148px;
-      background: linear-gradient(180deg, #faf5ec 0%, #efe4d2 100%);
-      clip-path: polygon(0 0, 50% 92%, 100% 0);
-      transform-origin: top center;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 3;
-      filter: drop-shadow(0 4px 6px rgba(170, 135, 85, 0.22));
-    }
-    .wax-envelope-wrap.opening .env-top-flap {
-      transform: rotateX(175deg);
+    .map-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
     }
 
-    /* Sello de cera corazón nacarado/bronce */
-    .heart-wax-seal {
-      position: absolute; top: 54%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 5; width: 92px; height: 86px;
-      display: flex; align-items: center; justify-content: center;
-      filter: drop-shadow(0 10px 16px rgba(92, 62, 34, 0.35));
-      transition: transform 0.35s ease, opacity 0.4s ease;
+    /* Mesa de regalos y datos bancarios */
+    .gifts-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
     }
-    .wax-envelope-wrap:hover .heart-wax-seal {
-      transform: translate(-50%, -50%) scale(1.06);
+    .gift-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
     }
-    .wax-envelope-wrap.opening .heart-wax-seal {
-      transform: translate(-50%, -50%) scale(0.8);
-      opacity: 0;
-    }
-    .heart-wax-seal svg { width: 100%; height: 100%; }
-    .seal-label {
-      position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%);
-      font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700;
-      color: #5c371c; text-shadow: 0 1px 1px rgba(255,255,255,0.65);
-      pointer-events: none;
-    }
-    .env-title-preview {
-      margin-top: 1.3rem; font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem; color: #5d4732;
-    }
-
-    /* Navegación */
-    nav {
-      position: fixed; top: 0; width: 100%; z-index: 100;
-      background: rgba(250, 248, 245, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(140, 109, 70, 0.15);
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem;
-      padding: 0.85rem 1rem; font-size: 0.75rem;
-      letter-spacing: 1.5px; text-transform: uppercase;
-    }
-    nav a { text-decoration: none; color: var(--text); transition: color 0.3s; }
-    nav a:hover { color: var(--primary); }
-
-    /* Hero */
-    .hero {
-      position: relative; height: 92vh; min-height: 550px;
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; color: #fff;
-      background-size: cover; background-position: center;
-    }
-    .hero::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.58));
-    }
-    .hero-content { position: relative; z-index: 2; padding: 1.5rem; max-width: 780px; }
-    .hero-subtitle { letter-spacing: 4px; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 0.8rem; display: inline-block; }
-    .hero h1 { font-size: clamp(3rem, 7vw, 5.2rem); line-height: 1.05; margin-bottom: 1rem; font-weight: 400; display: inline-block; }
-    .hero-date { font-size: 1.1rem; letter-spacing: 3px; border-top: 1px solid rgba(255,255,255,0.6); border-bottom: 1px solid rgba(255,255,255,0.6); display: inline-block; padding: 0.4rem 1.5rem; }
-
-    /* Contador hacia 0 */
-    .countdown {
-      display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
-      margin-top: 1.8rem;
-    }
-    .cd-box {
-      background: rgba(0, 0, 0, 0.38); backdrop-filter: blur(4px);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 10px; padding: 0.65rem 1rem; min-width: 74px;
-    }
-    .cd-num { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; }
-    .cd-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
-
-    /* Secciones */
-    section { padding: 4.5rem 1.25rem; max-width: 1050px; margin: 0 auto; position: relative; }
-    .section-title {
-      text-align: center; font-size: clamp(2rem, 4vw, 2.8rem);
-      color: var(--primary); margin-bottom: 0.5rem; display: inline-block;
-    }
-    .divider {
-      width: 60px; height: 1px; background: var(--primary);
-      margin: 0.8rem auto 2.5rem; opacity: 0.6;
+    .bank-card {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: #faf6f2;
+      border: 1px dashed #cbbba9;
+      text-align: left;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .btn {
-      display: inline-block; padding: 0.8rem 1.8rem;
-      background: var(--primary); color: #fff;
-      text-decoration: none; border-radius: 30px;
-      font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase;
-      border: 1px solid var(--primary); cursor: pointer;
-      transition: all 0.3s ease;
+    /* Código de vestimenta */
+    .dress-band {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 72px 20px;
     }
-    .btn:hover { background: transparent; color: var(--primary); }
-    .btn-outline { background: transparent; color: var(--primary); }
-    .btn-outline:hover { background: var(--primary); color: #fff; }
-    .btn-sm { padding: 0.5rem 1rem; font-size: 0.72rem; }
-
-    /* Historia */
-    .story-text {
-      max-width: 680px; margin: 0 auto 2.5rem;
-      text-align: center; color: var(--muted); font-size: 1.02rem; display: inline-block;
+    .dress-inner { max-width: 1040px; margin: 0 auto; }
+    .dress-lead {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+      font-size: 16px;
     }
-    .story-gallery {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.2rem;
+    .dress-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
     }
-    .story-gallery img {
-      width: 100%; height: 290px; object-fit: cover;
-      border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    .dress-col {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
     }
-
-    /* Calendario Semanal */
-    .calendar-box {
-      background: var(--card-bg); border-radius: 16px;
-      padding: 2.5rem 1.5rem; text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-      max-width: 620px; margin: 0 auto;
+    .dress-img { height: 210px; border-radius: 12px; margin-bottom: 18px; }
+    .dress-list {
+      list-style: none;
+      text-align: left;
+      margin-top: 14px;
     }
-    .calendar-month { font-size: 2rem; color: var(--primary); margin-bottom: 1.2rem; display: inline-block; }
-    .week-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr);
-      gap: 0.4rem; margin-bottom: 1.8rem;
-    }
-    .day-col { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-    .day-name { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
-    .day-num {
-      width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
-      border-radius: 50%; font-weight: 500;
-    }
-    .day-num.active {
-      background: var(--primary); color: #fff; font-weight: 600;
-      box-shadow: 0 4px 12px rgba(140, 109, 70, 0.35);
+    .dress-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
-    /* Ubicaciones */
-    .locations-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+    /* Programa con íconos transparentes y elegantes */
+    .timeline-list {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
-    .location-card {
-      background: var(--card-bg); border-radius: 16px; overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;
-      padding-bottom: 2rem;
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
     }
-    .location-card img { width: 100%; height: 220px; object-fit: cover; }
-    .location-card h3 { font-size: 1.9rem; color: var(--primary); margin: 1.2rem 0 0.4rem; }
-    .location-card p { color: var(--muted); padding: 0 1.5rem; margin-bottom: 0.5rem; }
-    .map-apps { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; padding: 0 1rem; }
+    .prog-icon-transparent {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: transparent !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .prog-icon-transparent svg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
-    /* Regalos */
-    .gift-banner {
-      background: var(--card-bg); border-radius: 16px;
-      padding: 3rem 2rem; text-align: center;
-      border: 1px solid rgba(140, 109, 70, 0.2);
+    /* Tips y Notas */
+    .tips-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 760px;
+      margin: 0 auto;
     }
-    .gift-banner p { max-width: 650px; margin: 0 auto 1.5rem; color: var(--muted); }
-    .admin-only-note {
-      display: none;
-      margin: 1rem auto; max-width: 640px;
-      background: #fffbeb; border: 1px dashed #d97706; color: #92400e;
-      padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.82rem; text-align: left;
-    }
-    body.admin-mode .admin-only-note { display: block; }
+    .tips-lines p { margin-bottom: 10px; }
+    .tips-lines p:last-child { margin-bottom: 0; }
 
-    /* Código de Vestimenta */
-    .dresscode-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 2rem; margin-top: 2rem;
+    /* Descubre nuestros momentos (solo galería) y Rubro independiente RSVP */
+    .moments-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
     }
-    .dress-card {
-      background: var(--card-bg); padding: 2rem; border-radius: 16px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.04); text-align: center;
+    .rsvp-standalone {
+      margin-top: 32px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.04);
     }
-    .dress-card h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1rem; }
-    .dress-card ul { list-style: none; color: var(--muted); margin-bottom: 1.2rem; }
-    .dress-card li { padding: 0.35rem 0; border-bottom: 1px dashed #eee; }
-    .dress-card li:last-child { border-bottom: none; }
-    .dress-img { max-height: 150px; max-width: 100%; object-fit: contain; margin: 0.5rem auto 0; display: block; }
-
-    /* Programa con íconos elegantes */
-    .timeline {
-      position: relative; max-width: 620px; margin: 0 auto; padding-left: 2.4rem;
-      border-left: 2px solid var(--primary);
-    }
-    .timeline-item { position: relative; margin-bottom: 2rem; }
-    .timeline-icon {
-      position: absolute; left: -3.2rem; top: 0;
-      width: 34px; height: 34px; border-radius: 50%;
-      background: var(--card-bg); border: 1.5px solid var(--primary);
-      color: var(--primary); display: flex; align-items: center; justify-content: center;
-      font-size: 0.95rem; box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-    }
-    .timeline-time { font-weight: 600; color: var(--primary); font-size: 0.88rem; }
-    .timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; display: inline-block; }
-
-    /* Galería & RSVP */
-    .cta-box {
-      text-align: center; background: var(--card-bg);
-      padding: 3.5rem 1.5rem; border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-    }
-    .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; align-items: center; }
 
     /* Modales */
-    .modal {
-      display: none; position: fixed; inset: 0; z-index: 600;
-      background: rgba(0,0,0,0.65); align-items: center; justify-content: center; padding: 1rem;
-    }
-    .modal.open { display: flex; }
-    .modal-content {
-      background: #fff; padding: 2rem; border-radius: 16px;
-      max-width: 520px; width: 100%; text-align: left; position: relative;
-      max-height: 90vh; overflow-y: auto;
-    }
-    .modal-content h3 { text-align: center; margin-bottom: 0.6rem; }
-    .modal-content input, .modal-content textarea, .modal-content select {
-      width: 100%; padding: 0.7rem; margin: 0.45rem 0 0.9rem;
-      border: 1px solid #d1d5db; border-radius: 8px; font-family: inherit;
-    }
-    .helper-hint {
-      background: #f3f4f6; color: #374151; padding: 0.6rem 0.8rem;
-      border-radius: 8px; font-size: 0.78rem; margin-bottom: 0.8rem;
-    }
-
-    /* Lápices de edición */
-    .edit-pencil {
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 10, 8, 0.72);
       display: none;
-      margin-left: 6px;
-      background: #1f2937; color: #fff; border: none;
-      border-radius: 50%; width: 26px; height: 26px;
-      font-size: 0.74rem; cursor: pointer; vertical-align: middle;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
-    body.admin-mode .edit-pencil { display: inline-flex; align-items: center; justify-content: center; }
-
-    #admin-bar {
-      display: none; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 450; background: #111827; color: #fff; padding: 0.75rem 1.25rem;
-      border-radius: 40px; box-shadow: 0 12px 30px rgba(0,0,0,0.3);
-      gap: 0.75rem; align-items: center; flex-wrap: wrap; font-size: 0.8rem;
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      color: var(--text-main);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
     }
-    body.admin-mode #admin-bar { display: flex; }
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .field-group { margin-bottom: 14px; text-align: left; }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d5c9be;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .field-group textarea { min-height: 110px; resize: vertical; }
 
-    footer {
-      text-align: center; padding: 2.5rem 1rem 5rem; font-size: 0.85rem;
-      color: var(--muted); border-top: 1px solid rgba(0,0,0,0.06);
+    /* Vista previa arrastrable para reencuadrar imagen */
+    .drag-crop-stage {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #d5c9be;
+      background: #1d1512;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      margin-bottom: 10px;
+    }
+    .drag-crop-stage:active { cursor: grabbing; }
+    .drag-crop-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .drag-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 12px;
     }
 
-    #loader {
-      position: fixed; inset: 0; background: var(--bg); z-index: 999;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--primary);
+    /* Filas dinámicas de regalos y datos bancarios */
+    .dynamic-row {
+      display: grid;
+      grid-template-columns: 165px 1fr auto;
+      gap: 8px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 540px) {
+      .dynamic-row { grid-template-columns: 1fr; }
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: none;
+    }
+    .status-msg.error {
+      display: block;
+      background: #fdecec;
+      color: #9e1b1b;
+      border: 1px solid #f5c2c2;
+    }
+    .status-msg.ok {
+      display: block;
+      background: #eaf7ee;
+      color: #1b6b35;
+      border: 1px solid #b8e4c6;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
     }
   </style>
 </head>
 <body>
 
-  <div id="loader">Cargando invitación...</div>
-
-  <!-- Sobre cerrado con sello de cera en forma de corazón -->
-  <div id="envelope-overlay">
-    <p class="envelope-caption">Toca el corazón para abrir la invitación</p>
-    <div id="wax-envelope" class="wax-envelope-wrap" onclick="abrirSobre()">
-      <div class="env-back">
-        <div class="env-left-fold"></div>
-        <div class="env-right-fold"></div>
-        <div class="env-bottom-fold"></div>
-        <div class="env-top-flap"></div>
-        <div class="heart-wax-seal" aria-label="Abrir invitación">
-          <svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="waxHeartGrad" cx="38%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#f7dfd0"/>
-                <stop offset="45%" stop-color="#e3b699"/>
-                <stop offset="85%" stop-color="#c6906e"/>
-                <stop offset="100%" stop-color="#a67252"/>
-              </radialGradient>
-              <radialGradient id="waxHighlight" cx="35%" cy="28%" r="35%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <path d="M60 104 C56 101 10 70 10 35 C10 16 25 6 41 6 C50 6 57 11 60 17 C63 11 70 6 79 6 C95 6 110 16 110 35 C110 70 64 101 60 104 Z"
-                  fill="url(#waxHeartGrad)" stroke="#b68262" stroke-width="2.5"/>
-            <ellipse cx="42" cy="30" rx="14" ry="9" transform="rotate(-22 42 30)" fill="url(#waxHighlight)"/>
-          </svg>
-          <span id="wax-initials" class="seal-label">L&amp;W</span>
-        </div>
-      </div>
+  <!-- Barra superior Modo Admin -->
+  <div class="admin-bar">
+    <span style="font-size:12px;">✨ Modo Anfitrión activo</span>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-sm btn-primary" onclick="openRsvpConfigModal()">Configurar enlace RSVP</button>
+      <button class="btn btn-sm btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);" onclick="saveAllConfig()">Guardar en nube</button>
+      <button class="btn btn-sm btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.25);" onclick="exitAdminMode()">Salir</button>
     </div>
-    <div id="env-title-preview" class="env-title-preview">Lilia y Waldir</div>
   </div>
 
-  <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#historia">Historia</a>
-    <a href="#ubicacion">Lugar</a>
-    <a href="#vestimenta">Vestimenta</a>
-    <a href="#programa">Programa</a>
-    <a href="#rsvp-galeria">Confirmar</a>
-  </nav>
+  <button class="admin-floating-trigger" onclick="openAdminLogin()">⚙️ Modo Admin</button>
 
-  <!-- Portada -->
-  <header id="inicio" class="hero">
+  <!-- 1. PORTADA CENTRADA -->
+  <header class="hero">
+    <div class="img-frame hero-bg" id="frame-hero">
+      <img id="img-hero" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80" alt="Portada">
+      <button class="img-pencil-btn" title="Editar imagen de portada" onclick="openImageModal('hero', 'Imagen de portada')">✏️</button>
+    </div>
+
     <div class="hero-content">
-      <div>
-        <span id="tipo-evento" class="hero-subtitle">Nuestra Boda</span>
-        <button class="edit-pencil" title="Editar tipo de evento" onclick="abrirEditorTexto('tipo_evento', 'Tipo de evento')">✏️</button>
-        <button class="edit-pencil" title="Subir o cambiar foto de portada" onclick="abrirEditorImagen('foto_portada', 'Foto de portada')">🖼️</button>
-      </div>
-      <div>
-        <h1 id="titulo-principal">Lilia y Waldir</h1>
-        <button class="edit-pencil" title="Editar nombres" onclick="abrirEditorTexto('titulo_principal', 'Título / Nombres')">✏️</button>
-      </div>
-      <div>
-        <div id="fecha-hero" class="hero-date">17 • Octubre • 2026</div>
-        <button class="edit-pencil" title="Seleccionar fecha en el calendario" onclick="abrirSelectorFecha()">📅</button>
+      <div class="hero-kicker">
+        <span id="txt-kicker">NUESTRA BODA</span>
+        <button class="edit-text-btn" onclick="openTextModal('kicker', 'Encabezado superior')">✏️</button>
       </div>
 
-      <div id="countdown" class="countdown">
-        <div class="cd-box"><span id="cd-days" class="cd-num">00</span><span class="cd-label">Días</span></div>
-        <div class="cd-box"><span id="cd-hours" class="cd-num">00</span><span class="cd-label">Horas</span></div>
-        <div class="cd-box"><span id="cd-mins" class="cd-num">00</span><span class="cd-label">Min</span></div>
-        <div class="cd-box"><span id="cd-secs" class="cd-num">00</span><span class="cd-label">Seg</span></div>
+      <h1 class="hero-names">
+        <span id="txt-couple">Lilia y Waldir</span>
+        <button class="edit-text-btn" onclick="openTextModal('couple', 'Nombres')">✏️</button>
+      </h1>
+
+      <div class="hero-divider"></div>
+
+      <div class="hero-date">
+        <span id="txt-dateDisplay">17 · Diciembre · 2026</span>
+        <button class="edit-text-btn" onclick="openDateModal()">✏️</button>
+      </div>
+
+      <div class="countdown-grid" aria-label="Contador regresivo">
+        <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-lbl">Días</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-lbl">Horas</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-lbl">Seg</div></div>
       </div>
     </div>
   </header>
 
-  <!-- Historia -->
-  <section id="historia">
-    <div style="text-align:center;">
-      <h2 id="historia-titulo" class="section-title">Nuestra Historia de Amor</h2>
-      <button class="edit-pencil" title="Editar título historia" onclick="abrirEditorTexto('historia_titulo', 'Título de historia')">✏️</button>
-    </div>
-    <div class="divider"></div>
-    <div style="text-align:center;">
-      <p id="historia-texto" class="story-text"></p>
-      <button class="edit-pencil" title="Editar historia" onclick="abrirEditorTexto('historia_texto', 'Texto de la historia', true)">✏️</button>
-    </div>
-    <div style="text-align:center; margin-bottom:1.2rem;">
-      <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorGaleriaHistoria()">🖼️ Gestionar fotos de historia</button>
-    </div>
-    <div id="story-gallery" class="story-gallery"></div>
-  </section>
+  <!-- 2. HISTORIA + SELLO DE CERA REALISTA EN FORMA DE CORAZÓN -->
+  <section class="inv-section" id="historia">
+    <h2 class="section-title">Nuestra Historia</h2>
+    <div class="section-line"></div>
 
-  <!-- Calendario -->
-  <section id="fecha">
-    <div class="calendar-box">
-      <div>
-        <h3 id="mes-texto" class="calendar-month serif">Octubre</h3>
-        <button class="edit-pencil" title="Cambiar fecha en el calendario" onclick="abrirSelectorFecha()">📅</button>
-      </div>
-      <div id="week-grid" class="week-grid"></div>
-      <a id="btn-calendar" href="#" target="_blank" rel="noopener" class="btn btn-outline">Agregar al calendario</a>
+    <div class="img-frame story-banner" id="frame-story">
+      <img id="img-story" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80" alt="Historia">
+      <button class="img-pencil-btn" title="Editar foto de historia" onclick="openImageModal('story', 'Foto de historia')">✏️</button>
     </div>
-  </section>
 
-  <!-- Ceremonia y Celebración -->
-  <section id="ubicacion">
-    <div style="text-align:center;"><h2 class="section-title">Dónde y Cuándo</h2></div>
-    <div class="divider"></div>
-    <div class="locations-grid">
-      <div class="location-card">
-        <img id="ceremonia-foto" src="" alt="Ceremonia">
-        <h3>
-          Ceremonia
-          <button class="edit-pencil" title="Cambiar foto ceremonia" onclick="abrirEditorImagen('ceremonia_foto', 'Foto de Ceremonia')">🖼️</button>
-        </h3>
-        <p>
-          <strong>Hora:</strong> <span id="ceremonia-hora"></span>
-          <button class="edit-pencil" onclick="abrirEditorTexto('ceremonia_hora', 'Hora de ceremonia')">✏️</button>
-        </p>
-        <p>
-          <span id="ceremonia-lugar"></span>
-          <button class="edit-pencil" onclick="abrirEditorTexto('ceremonia_lugar', 'Lugar de ceremonia')">✏️</button>
-        </p>
-        <div class="map-apps">
-          <a id="ceremonia-gmaps" href="#" target="_blank" rel="noopener" class="btn btn-sm">Google Maps</a>
-          <a id="ceremonia-waze" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Waze</a>
-          <a id="ceremonia-apple" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Apple Maps</a>
-          <button class="edit-pencil" title="Configurar ubicación de mapas" onclick="abrirEditorMapa('ceremonia_maps', 'Ubicación o enlace de Google Maps (Ceremonia)')">📍</button>
-        </div>
-      </div>
-
-      <div class="location-card">
-        <img id="recepcion-foto" src="" alt="Celebración">
-        <h3>
-          Celebración
-          <button class="edit-pencil" title="Cambiar foto celebración" onclick="abrirEditorImagen('recepcion_foto', 'Foto de Celebración')">🖼️</button>
-        </h3>
-        <p>
-          <strong>Hora:</strong> <span id="recepcion-hora"></span>
-          <button class="edit-pencil" onclick="abrirEditorTexto('recepcion_hora', 'Hora de celebración')">✏️</button>
-        </p>
-        <p>
-          <span id="recepcion-lugar"></span>
-          <button class="edit-pencil" onclick="abrirEditorTexto('recepcion_lugar', 'Lugar de celebración')">✏️</button>
-        </p>
-        <div class="map-apps">
-          <a id="recepcion-gmaps" href="#" target="_blank" rel="noopener" class="btn btn-sm">Google Maps</a>
-          <a id="recepcion-waze" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Waze</a>
-          <a id="recepcion-apple" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Apple Maps</a>
-          <button class="edit-pencil" title="Configurar ubicación de mapas" onclick="abrirEditorMapa('recepcion_maps', 'Ubicación o enlace de Google Maps (Celebración)')">📍</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mesa de Regalos -->
-  <section id="regalos">
-    <div class="gift-banner">
-      <div style="text-align:center;"><h2 class="section-title">Mesa de Regalos</h2></div>
-      <div class="divider"></div>
-      <p>
-        <span id="regalos-texto"></span>
-        <button class="edit-pencil" onclick="abrirEditorTexto('regalos_texto', 'Mensaje de mesa de regalos', true)">✏️</button>
-      </p>
-      <div class="admin-only-note">
-        💡 <strong>Nota para el anfitrión:</strong> Aquí puedes colocar uno o varios enlaces a tu mesa de regalos (separados por coma) o escribir tus datos bancarios para transferencia.
-      </div>
-      <div id="regalos-links-container" style="margin-bottom:1rem; display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;"></div>
-      <div id="regalos-banco-texto" style="color:var(--muted); font-size:0.92rem; margin-bottom:1rem; white-space:pre-line;"></div>
-      <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorEnlace('regalos_url', 'Mesa de regalos o datos bancarios', 'Puedes pegar uno o varios enlaces (ej. Liverpool, Amazon) separados por coma, o escribir aquí tu CLABE / cuenta bancaria.')">🔗 Editar enlaces / datos bancarios</button>
-    </div>
-  </section>
-
-  <!-- Código de Vestimenta & Tips -->
-  <section id="vestimenta">
-    <div style="text-align:center;"><h2 class="section-title">Código de Vestimenta</h2></div>
-    <div class="divider"></div>
-    <p style="text-align:center; color:var(--muted);">
-      Pedimos que la vestimenta sea <strong id="dresscode-tipo">Semi-formal</strong>
-      <button class="edit-pencil" onclick="abrirEditorTexto('dresscode_tipo', 'Tipo de vestimenta')">✏️</button>. Aquí algunas recomendaciones:
+    <p style="text-align:center; max-width:740px; margin:0 auto;">
+      <span id="txt-storyText">Cada paso nos trajo hasta este momento especial. Queremos celebrar rodeados de quienes hacen nuestra vida más luminosa.</span>
+      <button class="edit-text-btn" onclick="openTextModal('storyText', 'Texto de historia')">✏️</button>
     </p>
-    <div class="dresscode-grid">
-      <div class="dress-card">
-        <h3>Caballeros</h3>
-        <ul id="dresscode-hombres"></ul>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorTexto('dresscode_hombres', 'Recomendaciones para Caballeros (separadas por coma)', true)">✏️ Texto</button>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorImagen('dresscode_hombres_img', 'Imagen Caballeros (se prefiere fondo transparente)')">🖼️ Imagen</button>
-        <img id="dresscode-hombres-img" class="dress-img" src="" alt="Caballeros">
-      </div>
-      <div class="dress-card">
-        <h3>Damas</h3>
-        <ul id="dresscode-mujeres"></ul>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorTexto('dresscode_mujeres', 'Recomendaciones para Damas (separadas por coma)', true)">✏️ Texto</button>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorImagen('dresscode_mujeres_img', 'Imagen Damas (se prefiere fondo transparente)')">🖼️ Imagen</button>
-        <img id="dresscode-mujeres-img" class="dress-img" src="" alt="Damas">
-      </div>
-    </div>
 
-    <div style="text-align:center; margin-top:3rem;">
-      <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Tips y Notas</h3>
-      <p style="color:var(--muted); margin-bottom:1rem;">Información adicional a tomar en cuenta.</p>
-      <button class="btn btn-outline" onclick="document.getElementById('modal-tips').classList.add('open')">Más info.</button>
-      <button class="edit-pencil" onclick="abrirEditorTexto('tips_notas', 'Tips y notas', true)">✏️</button>
+    <!-- Sello de cera en forma de corazón con textura y relieve realista -->
+    <div class="wax-seal-wrap">
+      <div class="wax-heart-seal" title="Sello de lacre">
+        <svg class="wax-heart-svg" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="waxLacquerGrad" cx="36%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#d63636" />
+              <stop offset="45%" stop-color="#9e1616" />
+              <stop offset="82%" stop-color="#6b0a0a" />
+              <stop offset="100%" stop-color="#470505" />
+            </radialGradient>
+            <radialGradient id="waxGlossHighlight" cx="30%" cy="24%" r="34%">
+              <stop offset="0%" stop-color="rgba(255,220,220,0.45)" />
+              <stop offset="100%" stop-color="rgba(255,220,220,0)" />
+            </radialGradient>
+            <filter id="waxNoiseFilter" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="14" result="noise" />
+              <feColorMatrix type="matrix" values="
+                0.2 0 0 0 0
+                0 0.05 0 0 0
+                0 0 0.05 0 0
+                0 0 0 0.16 0" in="noise" result="tintedNoise" />
+              <feComposite operator="over" in="tintedNoise" in2="SourceGraphic" />
+            </filter>
+          </defs>
+
+          <!-- Borde orgánico fundido del lacre -->
+          <path
+            d="M60 103
+               C46 93, 12 69, 9 41
+               C6 20, 22 6, 40 7
+               C49 7.5, 56 13, 60 20
+               C64 13, 71 7.5, 80 7
+               C98 6, 114 20, 111 41
+               C108 69, 74 93, 60 103 Z"
+            fill="url(#waxLacquerGrad)"
+            filter="url(#waxNoiseFilter)"
+          />
+
+          <!-- Reborde interior estampado -->
+          <path
+            d="M60 94
+               C48 85, 19 64, 17 40
+               C15 24, 27 14, 41 15
+               C49 15.5, 55 20, 60 27
+               C65 20, 71 15.5, 79 15
+               C93 14, 105 24, 103 40
+               C101 64, 72 85, 60 94 Z"
+            fill="none"
+            stroke="rgba(255, 185, 185, 0.24)"
+            stroke-width="1.6"
+          />
+          <path
+            d="M60 92
+               C49 83, 21 63, 19 40
+               C17 25, 28 16, 41 17
+               C48 17.5, 55 22, 60 29
+               C65 22, 72 17.5, 79 17
+               C92 16, 103 25, 101 40
+               C99 63, 71 83, 60 92 Z"
+            fill="none"
+            stroke="rgba(35, 0, 0, 0.55)"
+            stroke-width="1.5"
+          />
+
+          <!-- Brillo suave del lacre -->
+          <ellipse cx="40" cy="30" rx="16" ry="9" transform="rotate(-24 40 30)" fill="url(#waxGlossHighlight)" />
+        </svg>
+        <span class="wax-initials" id="wax-initials">L &amp; W</span>
+      </div>
     </div>
   </section>
 
-  <!-- Programa con íconos elegantes -->
-  <section id="programa">
-    <div style="text-align:center;">
-      <h2 class="section-title">Programa</h2>
-      <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorPrograma()">✏️ Editar etapas y horarios</button>
+  <!-- 3. CALENDARIO LIMPIO (sin botones de editar fecha) -->
+  <section class="inv-section" style="padding-top:16px;">
+    <div class="calendar-card">
+      <div class="cal-month-title" id="cal-month-title">Diciembre 2026</div>
+      <div class="cal-grid" id="cal-grid"></div>
     </div>
-    <div class="divider"></div>
-    <div id="timeline-container" class="timeline"></div>
   </section>
 
-  <!-- Galería, RSVP y Contacto WhatsApp -->
-  <section id="rsvp-galeria">
-    <div class="cta-box">
-      <div style="text-align:center;"><h2 class="section-title">Descubre nuestros momentos</h2></div>
-      <div class="divider"></div>
-      <p style="max-width:620px; margin:0 auto; color:var(--muted);">
-        Sumérgete en nuestro viaje de amor. Te invitamos a confirmar tu asistencia, revivir cada instante en nuestra galería o escribirnos directamente.
+  <!-- 4. CEREMONIA Y CELEBRACIÓN (un solo botón claro para ubicación en admin; 3 enlaces al invitado) -->
+  <section class="inv-section" id="lugar">
+    <h2 class="section-title">Ceremonia y Celebración</h2>
+    <div class="section-line"></div>
+
+    <div class="venues-grid">
+      <!-- Ceremonia -->
+      <div class="venue-card">
+        <div class="img-frame venue-img" id="frame-ceremonyImg">
+          <img id="img-ceremonyImg" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80" alt="Ceremonia">
+          <button class="img-pencil-btn" title="Editar foto de ceremonia" onclick="openImageModal('ceremonyImg', 'Foto de ceremonia')">✏️</button>
+        </div>
+        <div class="venue-body">
+          <h3 class="venue-title">Ceremonia</h3>
+          <p><strong id="txt-ceremonyTime">14:30 hrs</strong> <button class="edit-text-btn" onclick="openTextModal('ceremonyTime', 'Hora de ceremonia')">✏️</button></p>
+          <p style="color:var(--text-muted); margin-top:4px;">
+            <span id="txt-ceremonyPlace">Área de ceremonias en Jardín Allegra 55</span>
+            <button class="edit-text-btn" onclick="openTextModal('ceremonyPlace', 'Lugar de ceremonia')">✏️</button>
+          </p>
+
+          <div style="margin-top:12px;">
+            <button class="btn btn-sm btn-outline edit-text-btn" style="border-radius:10px;" onclick="openLocationModal('ceremony')">
+              📍 Agregar / editar ubicación
+            </button>
+          </div>
+
+          <div class="map-links-row" id="links-ceremony"></div>
+        </div>
+      </div>
+
+      <!-- Celebración -->
+      <div class="venue-card">
+        <div class="img-frame venue-img" id="frame-receptionImg">
+          <img id="img-receptionImg" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80" alt="Celebración">
+          <button class="img-pencil-btn" title="Editar foto de celebración" onclick="openImageModal('receptionImg', 'Foto de celebración')">✏️</button>
+        </div>
+        <div class="venue-body">
+          <h3 class="venue-title">Celebración</h3>
+          <p><strong id="txt-receptionTime">16:00 hrs</strong> <button class="edit-text-btn" onclick="openTextModal('receptionTime', 'Hora de celebración')">✏️</button></p>
+          <p style="color:var(--text-muted); margin-top:4px;">
+            <span id="txt-receptionPlace">Jardín Allegra 55</span>
+            <button class="edit-text-btn" onclick="openTextModal('receptionPlace', 'Lugar de celebración')">✏️</button>
+          </p>
+
+          <div style="margin-top:12px;">
+            <button class="btn btn-sm btn-outline edit-text-btn" style="border-radius:10px;" onclick="openLocationModal('reception')">
+              📍 Agregar / editar ubicación
+            </button>
+          </div>
+
+          <div class="map-links-row" id="links-reception"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MESA DE REGALOS Y DATOS BANCARIOS -->
+  <section class="inv-section" id="regalos">
+    <h2 class="section-title">Mesa de Regalos</h2>
+    <div class="section-line"></div>
+
+    <div class="gifts-box">
+      <p style="max-width:660px; margin:0 auto; color:var(--text-muted);">
+        <span id="txt-giftsIntro">Su presencia es nuestro mayor regalo. Si desean tener un detalle con nosotros, aquí tienen nuestras opciones:</span>
+        <button class="edit-text-btn" onclick="openTextModal('giftsIntro', 'Mensaje de mesa de regalos')">✏️</button>
       </p>
-      <div class="cta-buttons">
-        <a id="btn-rsvp" href="#" target="_blank" rel="noopener" class="btn">Confirmar Asistencia (RSVP)</a>
-        <a id="btn-galeria" href="#" target="_blank" rel="noopener" class="btn btn-outline">Ver Galería</a>
-        <a id="btn-whatsapp" href="#" target="_blank" rel="noopener" class="btn btn-outline">Enviar mensaje por WhatsApp</a>
-        <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorTexto('whatsapp_anfitrion', 'Número de celular para WhatsApp (ej. 5215512345678)')">📱 Celular WhatsApp</button>
+
+      <div style="margin-top:14px;">
+        <button class="btn btn-sm btn-outline edit-text-btn" onclick="openGiftsModal()">🎁 Gestionar enlaces y datos bancarios</button>
+      </div>
+
+      <div class="gift-buttons" id="guest-gift-buttons"></div>
+      <div id="guest-bank-cards"></div>
+    </div>
+  </section>
+
+  <!-- 6. CÓDIGO DE VESTIMENTA (texto completo editable + listas naturales con Enter) -->
+  <section class="dress-band" id="vestimenta">
+    <div class="dress-inner">
+      <h2 class="section-title" style="color:#fff;">Código de Vestimenta</h2>
+      <div class="section-line" style="background:#e05a5a;"></div>
+
+      <div class="dress-lead">
+        <span id="txt-dressLead">Pedimos que la vestimenta sea Semi-formal. Aquí algunas recomendaciones:</span>
+        <button class="edit-text-btn" style="background:rgba(255,255,255,0.2);" onclick="openTextModal('dressLead', 'Texto de código de vestimenta')">✏️</button>
+      </div>
+
+      <div class="dress-cols">
+        <div class="dress-col">
+          <div class="img-frame dress-img" id="frame-menImg">
+            <img id="img-menImg" src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=900&q=80" alt="Caballeros">
+            <button class="img-pencil-btn" title="Editar imagen caballeros" onclick="openImageModal('menImg', 'Imagen Caballeros')">✏️</button>
+          </div>
+          <h3 style="font-family:var(--font-serif); font-size:26px; color:#f3b1b1;">
+            Caballeros
+            <button class="edit-text-btn" style="background:rgba(255,255,255,0.2);" onclick="openListModal('menList', 'Recomendaciones para Caballeros')">✏️</button>
+          </h3>
+          <ul class="dress-list" id="list-menList"></ul>
+        </div>
+
+        <div class="dress-col">
+          <div class="img-frame dress-img" id="frame-womenImg">
+            <img id="img-womenImg" src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80" alt="Damas">
+            <button class="img-pencil-btn" title="Editar imagen damas" onclick="openImageModal('womenImg', 'Imagen Damas')">✏️</button>
+          </div>
+          <h3 style="font-family:var(--font-serif); font-size:26px; color:#f3b1b1;">
+            Damas
+            <button class="edit-text-btn" style="background:rgba(255,255,255,0.2);" onclick="openListModal('womenList', 'Recomendaciones para Damas')">✏️</button>
+          </h3>
+          <ul class="dress-list" id="list-womenList"></ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Modal Tips -->
-  <div id="modal-tips" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-content">
-      <h3 class="serif" style="font-size:2rem; color:var(--primary);">Tips y Notas</h3>
-      <p id="tips-texto" style="color:var(--muted); margin:1rem 0 1.5rem; text-align:center;"></p>
-      <div style="text-align:center;"><button class="btn" onclick="document.getElementById('modal-tips').classList.remove('open')">Cerrar</button></div>
-    </div>
-  </div>
+  <!-- 7. PROGRAMA (íconos elegantes con fondo transparente) -->
+  <section class="inv-section" id="programa">
+    <h2 class="section-title">Programa</h2>
+    <div class="section-line"></div>
 
-  <!-- Modal Login Anfitrión -->
-  <div id="modal-login" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-content">
-      <h3 class="serif" style="font-size:2rem; color:var(--primary);">Modo Anfitrión</h3>
-      <p style="color:var(--muted); font-size:0.9rem; text-align:center;">Ingresa tu contraseña para editar esta invitación.</p>
-      <input type="password" id="admin-pass-input" placeholder="Contraseña..." />
-      <div style="display:flex; gap:0.75rem; justify-content:center;">
-        <button class="btn" onclick="verificarLogin()">Entrar</button>
-        <button class="btn btn-outline" onclick="document.getElementById('modal-login').classList.remove('open')">Cancelar</button>
+    <div style="text-align:center; margin-bottom:20px;">
+      <button class="btn btn-sm btn-outline edit-text-btn" onclick="openProgramModal()">🗓️ Editar programa</button>
+    </div>
+
+    <div class="timeline-list" id="program-container"></div>
+  </section>
+
+  <!-- 8. TIPS Y NOTAS (escrito natural con Enter) -->
+  <section class="inv-section" style="padding-top:16px;" id="tips">
+    <h2 class="section-title">Tips y Notas</h2>
+    <div class="section-line"></div>
+
+    <div class="tips-box">
+      <div style="text-align:right; margin-bottom:10px;">
+        <button class="btn btn-sm btn-outline edit-text-btn" onclick="openListModal('tipsList', 'Tips y Notas (una idea por línea con Enter)')">✏️ Editar tips</button>
+      </div>
+      <div class="tips-lines" id="list-tipsList"></div>
+    </div>
+  </section>
+
+  <!-- 9. DESCUBRE NUESTROS MOMENTOS (solo galería) + RUBRO INDEPENDIENTE DE RSVP -->
+  <section class="inv-section" id="momentos">
+    <h2 class="section-title">Descubre nuestros momentos</h2>
+    <div class="section-line"></div>
+
+    <div class="moments-box">
+      <p style="color:var(--text-muted); max-width:600px; margin:0 auto 22px;">
+        Revive cada instante especial y comparte tus fotos en nuestra galería.
+      </p>
+      <a class="btn btn-primary" id="btn-gallery-link" href="#momentos" target="_blank" rel="noopener">Ver Galería</a>
+    </div>
+
+    <!-- Rubro independiente de RSVP con un solo botón -->
+    <div class="rsvp-standalone" id="rsvp">
+      <h2 class="section-title" style="margin-bottom:8px;">Confirmar Asistencia</h2>
+      <div class="section-line" style="margin-bottom:18px;"></div>
+      <p style="color:var(--text-muted); max-width:560px; margin:0 auto 22px;">
+        Por favor confírmanos tu asistencia para prepararlo todo con cariño.
+      </p>
+      <div style="margin-bottom:14px;">
+        <button class="btn btn-sm btn-outline edit-text-btn" onclick="openRsvpConfigModal()">⚙️ Configurar botón RSVP</button>
+      </div>
+      <a class="btn btn-primary" id="btn-rsvp-single" href="#rsvp" target="_blank" rel="noopener">Confirmar Asistencia</a>
+    </div>
+  </section>
+
+  <!-- MODAL 1: Login Admin -->
+  <div class="modal-backdrop" id="modal-login">
+    <div class="modal-card" style="max-width:380px;">
+      <h3 class="modal-title">Acceso Anfitrión</h3>
+      <div class="field-group">
+        <label for="input-pin">Código PIN</label>
+        <input type="password" id="input-pin" placeholder="Ingresa el PIN" />
+      </div>
+      <div class="status-msg error" id="login-error"></div>
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" onclick="closeModal('modal-login')">Cancelar</button>
+        <button class="btn btn-sm btn-primary" onclick="verifyAdminPin()">Entrar</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Editor General (Texto + Fuente + Color + Enlace) -->
-  <div id="modal-edit" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-content">
-      <h3 id="edit-label" class="serif" style="font-size:1.8rem; color:var(--primary);">Editar</h3>
-      <div id="edit-helper" class="helper-hint" style="display:none;"></div>
+  <!-- MODAL 2: Editar Texto -->
+  <div class="modal-backdrop" id="modal-text">
+    <div class="modal-card">
+      <h3 class="modal-title" id="text-modal-title">Editar texto</h3>
+      <div class="field-group">
+        <label for="text-modal-input">Contenido</label>
+        <textarea id="text-modal-input"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" onclick="closeModal('modal-text')">Cancelar</button>
+        <button class="btn btn-sm btn-primary" onclick="applyTextModal()">Aplicar</button>
+      </div>
+    </div>
+  </div>
 
-      <textarea id="edit-textarea" rows="4" style="display:none;"></textarea>
-      <input type="text" id="edit-input" style="display:none;" />
+  <!-- MODAL 3: Editar Fecha desde portada -->
+  <div class="modal-backdrop" id="modal-date">
+    <div class="modal-card">
+      <h3 class="modal-title">Fecha del evento</h3>
+      <div class="field-group">
+        <label for="date-modal-input">Selecciona la fecha</label>
+        <input type="date" id="date-modal-input" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" onclick="closeModal('modal-date')">Cancelar</button>
+        <button class="btn btn-sm btn-primary" onclick="applyDateModal()">Aplicar</button>
+      </div>
+    </div>
+  </div>
 
-      <div id="edit-style-controls" style="display:none; margin-top:0.4rem;">
-        <label style="font-size:0.8rem; color:var(--muted);">Tipo de fuente:</label>
-        <select id="edit-font">
-          <option value="">Fuente por defecto del diseño</option>
-          <option value="'Cormorant Garamond', serif">Cormorant Garamond (Clásica elegante)</option>
-          <option value="'Great Vibes', cursive">Great Vibes (Caligráfica)</option>
-          <option value="'Playfair Display', serif">Playfair Display (Editorial)</option>
-          <option value="'Montserrat', sans-serif">Montserrat (Moderna limpia)</option>
-          <option value="'Lato', sans-serif">Lato (Suave)</option>
+  <!-- MODAL 4: Subir Imagen a Drive + Preview Arrastrable -->
+  <div class="modal-backdrop" id="modal-image">
+    <div class="modal-card">
+      <h3 class="modal-title" id="img-modal-title">Actualizar imagen</h3>
+
+      <div class="field-group">
+        <label for="img-file-input">Selecciona una imagen desde tu dispositivo</label>
+        <input type="file" id="img-file-input" accept="image/*" onchange="handleImageFileSelected(event)" />
+      </div>
+
+      <div class="drag-crop-stage" id="drag-crop-stage" title="Arrastra la imagen para ajustar el encuadre">
+        <img id="drag-crop-img" src="" alt="Vista previa" />
+      </div>
+      <div class="drag-hint">Arrastra dentro del recuadro para acomodar el encuadre a tu gusto.</div>
+
+      <div class="status-msg" id="img-upload-status"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" onclick="closeModal('modal-image')">Cerrar</button>
+        <button class="btn btn-sm btn-primary" id="btn-upload-drive" onclick="uploadSelectedImageToDrive()">Subir a Drive</button>
+        <button class="btn btn-sm btn-primary" id="btn-save-crop" onclick="applyCropOnly()">Guardar encuadre</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Ubicación (un solo botón claro en Ceremonia/Celebración -> 3 enlaces en invitado) -->
+  <div class="modal-backdrop" id="modal-location">
+    <div class="modal-card">
+      <h3 class="modal-title" id="loc-modal-title">Ubicación del evento</h3>
+      <div class="field-group">
+        <label for="loc-query-input">Dirección o enlace de ubicación</label>
+        <input type="text" id="loc-query-input" placeholder="Ej. Jardín Allegra 55, CDMX o enlace de Google Maps" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" onclick="closeModal('modal-location')">Cancelar</button>
+        <button class="btn btn-sm btn-primary" onclick="applyLocationModal()">Guardar ubicación</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: Mesa de Regalos y Datos Bancarios (desplegable + enlace/cuenta + Agregar otro) -->
+  <div class="modal-backdrop" id="modal-gifts">
+    <div class="modal-card">
+      <h3 class="modal-title">Mesa de regalos y datos bancarios</h3>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+        Elige el tipo de enlace o datos bancarios, escribe el enlace o cuenta/CLABE justo al lado y usa <strong>+ Agregar otro</strong>.
+      </p>
+
+      <div id="gift-rows-container"></div>
+
+      <button type="button" class="btn btn-sm btn-outline" style="margin-top:6px;" onclick="addGiftRow()">+ Agregar otro</button>
+
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" onclick="closeModal('modal-gifts')">Cancelar</button>
+        <button class="btn btn-sm btn-primary" onclick="applyGiftsModal()">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: Listas con Enter natural (Caballeros, Damas, Tips y Notas) -->
+  <div class="modal-backdrop" id="modal-list">
+    <div class="modal-card">
+      <h3 class="modal-title" id="list-modal-title">Editar lista</h3>
+      <div class="field-group">
+        <label for="list-modal-textarea">Escribe cada elemento y presiona Enter para pasar al siguiente</label>
+        <textarea id="list-modal-textarea" placeholder="Escribe aquí y presiona Enter en cada línea..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" onclick="closeModal('modal-list')">Cancelar</button>
+        <button class="btn btn-sm btn-primary" onclick="applyListModal()">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8: Programa (íconos transparentes elegantes) -->
+  <div class="modal-backdrop" id="modal-program">
+    <div class="modal-card">
+      <h3 class="modal-title">Programa del evento</h3>
+      <div id="program-rows-editor"></div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="addProgramRow()">+ Agregar etapa</button>
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" onclick="closeModal('modal-program')">Cancelar</button>
+        <button class="btn btn-sm btn-primary" onclick="applyProgramModal()">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: Configuración RSVP (un solo botón: enlace propio o WhatsApp por celular) -->
+  <div class="modal-backdrop" id="modal-rsvp">
+    <div class="modal-card">
+      <h3 class="modal-title">Botón de Confirmar Asistencia (RSVP)</h3>
+      <div class="field-group">
+        <label for="rsvp-mode-select">¿Qué enlace usará el botón único?</label>
+        <select id="rsvp-mode-select">
+          <option value="custom">Enlace de confirmación asignado</option>
+          <option value="whatsapp">Enlace de WhatsApp con mi número de celular</option>
         </select>
-
-        <label style="font-size:0.8rem; color:var(--muted);">Color de fuente:</label>
-        <input type="color" id="edit-color" value="#2c2c2c" style="height:40px; padding:2px;" />
       </div>
-
-      <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:0.5rem;">
-        <button class="btn" onclick="aplicarCambioGeneral()">Aplicar</button>
-        <button class="btn btn-outline" onclick="document.getElementById('modal-edit').classList.remove('open')">Cancelar</button>
+      <div class="field-group">
+        <label for="rsvp-phone-input">Número de celular para WhatsApp (incluye lada, ej. 5215512345678)</label>
+        <input type="text" id="rsvp-phone-input" placeholder="Ej. 5215512345678" />
       </div>
-    </div>
-  </div>
-
-  <!-- Modal Subir Imagen desde Celular/PC a Google Drive -->
-  <div id="modal-image" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-content">
-      <h3 id="img-modal-title" class="serif" style="font-size:1.8rem; color:var(--primary);">Cambiar Imagen</h3>
-      <div id="img-modal-note" class="helper-hint">
-        Sube una foto o imagen desde tu computadora o celular. Se guardará automáticamente en tu carpeta de Google Drive.
+      <div class="field-group">
+        <label for="rsvp-custom-url-input">Enlace alternativo (si usas enlace propio)</label>
+        <input type="url" id="rsvp-custom-url-input" placeholder="https://..." />
       </div>
-      <input type="file" id="img-file-input" accept="image/*" />
-      <p id="img-upload-status" style="font-size:0.82rem; color:var(--primary); margin:0.4rem 0 0.8rem;"></p>
-      <div style="display:flex; gap:0.75rem; justify-content:center;">
-        <button id="btn-subir-img" class="btn" onclick="subirImagenDrive()">Subir a Drive</button>
-        <button class="btn btn-outline" onclick="document.getElementById('modal-image').classList.remove('open')">Cerrar</button>
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-outline" onclick="closeModal('modal-rsvp')">Cancelar</button>
+        <button class="btn btn-sm btn-primary" onclick="applyRsvpModal()">Aplicar</button>
       </div>
     </div>
   </div>
-
-  <!-- Modal Selector de Fecha Moderno -->
-  <div id="modal-date" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-content">
-      <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Selecciona la Fecha del Evento</h3>
-      <div class="helper-hint">
-        Elige año, mes y día en el calendario. El mes, la semana marcada, el enlace a calendario y el contador hacia 0 se actualizarán solos.
-      </div>
-      <label style="font-size:0.82rem; color:var(--muted);">Fecha:</label>
-      <input type="date" id="picker-date-input" />
-      <label style="font-size:0.82rem; color:var(--muted);">Hora de inicio:</label>
-      <input type="time" id="picker-time-input" />
-      <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:0.5rem;">
-        <button class="btn" onclick="aplicarFechaSeleccionada()">Aplicar fecha</button>
-        <button class="btn btn-outline" onclick="document.getElementById('modal-date').classList.remove('open')">Cancelar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Editor de Programa -->
-  <div id="modal-programa" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="modal-content">
-      <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Editar Programa</h3>
-      <div class="helper-hint">
-        Escribe cada etapa en una línea con el formato: <strong>Hora | Etapa</strong> (ejemplo: <code>14:30 horas | Ceremonia</code>).
-      </div>
-      <textarea id="programa-lines-textarea" rows="7"></textarea>
-      <div style="display:flex; gap:0.75rem; justify-content:center;">
-        <button class="btn" onclick="aplicarPrograma()">Guardar etapas</button>
-        <button class="btn btn-outline" onclick="document.getElementById('modal-programa').classList.remove('open')">Cancelar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Barra flotante Modo Anfitrión -->
-  <div id="admin-bar">
-    <span>✨ Modo Anfitrión</span>
-    <label style="display:inline-flex; align-items:center; gap:4px;">
-      Acento: <input type="color" id="picker-primary" onchange="cambiarColor('--primary', this.value)" />
-    </label>
-    <label style="display:inline-flex; align-items:center; gap:4px;">
-      Fondo: <input type="color" id="picker-bg" onchange="cambiarColor('--bg', this.value)" />
-    </label>
-    <button class="btn btn-sm" onclick="guardarEnAppsScript()">💾 Guardar</button>
-    <button class="btn btn-sm btn-outline" style="color:#fff; border-color:#fff;" onclick="salirModoAdmin()">Salir</button>
-  </div>
-
-  <footer>
-    © 2026 por <strong>Brilla Eventos</strong> • Invitaciones Digitales •
-    <a href="#" onclick="event.preventDefault(); abrirLoginAdmin();" style="color:var(--muted); text-decoration:underline;">Modo Anfitrión</a> •
-    <a href="#" onclick="event.preventDefault(); mostrarSobre();" style="color:var(--muted); text-decoration:underline;">Ver sobre</a>
-  </footer>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyfh8ORaFTv3JW-hsSsBmvnQRbIn9PJkW4VD5kLE0z5pQL_YLZZhuQlHxEf3Rpywgm6/exec';
+    const API_URL = 'PON_AQUI_TU_URL_DE_WEB_APP_APPS_SCRIPT';
+    const ADMIN_PIN = '2026';
 
-    let EVENTO_ACTUAL = {};
-    let CAMBIOS_PENDIENTES = {};
-    let ESTILOS_TEXTO = {};
-    let ADMIN_PASSWORD = '';
-    let EDIT_CTX = null;
-    let countdownInterval = null;
-
-    // Mapeo de campo de dato -> selector DOM para fuente y color
-    const CAMPO_DOM_MAP = {
-      tipo_evento: '#tipo-evento',
-      titulo_principal: '#titulo-principal',
-      historia_titulo: '#historia-titulo',
-      historia_texto: '#historia-texto',
-      mes_texto: '#mes-texto',
-      ceremonia_hora: '#ceremonia-hora',
-      ceremonia_lugar: '#ceremonia-lugar',
-      recepcion_hora: '#recepcion-hora',
-      recepcion_lugar: '#recepcion-lugar',
-      regalos_texto: '#regalos-texto',
-      dresscode_tipo: '#dresscode-tipo',
-      tips_notas: '#tips-texto'
+    const DEFAULT_STATE = {
+      kicker: 'NUESTRA BODA',
+      couple: 'Lilia y Waldir',
+      waxInitials: 'L & W',
+      eventDate: '2026-12-17',
+      storyText: 'Cada paso nos trajo hasta este momento especial. Queremos celebrar rodeados de quienes hacen nuestra vida más luminosa.',
+      ceremonyTime: '14:30 hrs',
+      ceremonyPlace: 'Área de ceremonias en Jardín Allegra 55',
+      ceremonyLocation: 'Jardín Allegra 55, Ciudad de México',
+      receptionTime: '16:00 hrs',
+      receptionPlace: 'Jardín Allegra 55',
+      receptionLocation: 'Jardín Allegra 55, Ciudad de México',
+      giftsIntro: 'Su presencia es nuestro mayor regalo. Si desean tener un detalle con nosotros, aquí tienen nuestras opciones:',
+      giftItems: [
+        { type: 'Liverpool', value: 'https://mesaderegalos.liverpool.com.mx' },
+        { type: 'Datos bancarios', value: 'BBVA · Cuenta 0123456789 · CLABE 012180001234567890 · Titular: Waldir Chazarin' }
+      ],
+      dressLead: 'Pedimos que la vestimenta sea Semi-formal. Aquí algunas recomendaciones:',
+      menList: [
+        'Pantalón formal y camisa de vestir',
+        'Saco opcional',
+        'Zapato formal (evitar tenis)'
+      ],
+      womenList: [
+        'Vestido midi o largo / conjunto elegante',
+        'Tacón cómodo, bloque o plataforma',
+        'Chalina o abrigo ligero para la noche'
+      ],
+      tipsList: [
+        'Les recomendamos llegar con 20 minutos de anticipación.',
+        'La recepción se realizará al aire libre en jardín.'
+      ],
+      program: [
+        { time: '14:30 hrs', title: 'Ceremonia', icon: 'rings' },
+        { time: '16:00 hrs', title: 'Recepción y brindis', icon: 'toast' },
+        { time: '18:00 hrs', title: 'Banquete', icon: 'dinner' },
+        { time: '20:30 hrs', title: 'Baile y fiesta', icon: 'music' }
+      ],
+      galleryUrl: 'https://brillaeventos.fyi',
+      rsvpMode: 'whatsapp',
+      rsvpPhone: '5215500000000',
+      rsvpCustomUrl: 'https://brillaeventos.fyi',
+      images: {
+        hero: {
+          url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
+          posX: 50,
+          posY: 50
+        },
+        story: {
+          url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80',
+          posX: 50,
+          posY: 50
+        },
+        ceremonyImg: {
+          url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80',
+          posX: 50,
+          posY: 50
+        },
+        receptionImg: {
+          url: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80',
+          posX: 50,
+          posY: 50
+        },
+        menImg: {
+          url: 'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=900&q=80',
+          posX: 50,
+          posY: 35
+        },
+        womenImg: {
+          url: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80',
+          posX: 50,
+          posY: 35
+        }
+      }
     };
 
-    function abrirSobre() {
-      const env = document.getElementById('wax-envelope');
-      const overlay = document.getElementById('envelope-overlay');
-      env.classList.add('opening');
-      setTimeout(() => overlay.classList.add('hidden'), 650);
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activeTextKey = null;
+    let activeListKey = null;
+    let activeLocationKey = null;
+    let activeImageKey = null;
+    let pendingUploadData = null;
+    let cropPos = { x: 50, y: 50 };
+
+    function renderAll() {
+      document.getElementById('txt-kicker').textContent = state.kicker;
+      document.getElementById('txt-couple').textContent = state.couple;
+      document.getElementById('wax-initials').textContent = state.waxInitials || 'L & W';
+      document.getElementById('txt-storyText').textContent = state.storyText;
+      document.getElementById('txt-ceremonyTime').textContent = state.ceremonyTime;
+      document.getElementById('txt-ceremonyPlace').textContent = state.ceremonyPlace;
+      document.getElementById('txt-receptionTime').textContent = state.receptionTime;
+      document.getElementById('txt-receptionPlace').textContent = state.receptionPlace;
+      document.getElementById('txt-giftsIntro').textContent = state.giftsIntro;
+      document.getElementById('txt-dressLead').textContent = state.dressLead;
+
+      renderDateAndCalendar();
+      renderImages();
+      renderMapLinks('links-ceremony', state.ceremonyLocation);
+      renderMapLinks('links-reception', state.receptionLocation);
+      renderGiftsAndBanks();
+      renderBulletList('list-menList', state.menList);
+      renderBulletList('list-womenList', state.womenList);
+      renderTipsLines('list-tipsList', state.tipsList);
+      renderProgram();
+      renderMomentsAndSingleRsvp();
     }
 
-    function mostrarSobre() {
-      document.body.classList.remove('admin-mode');
-      document.getElementById('wax-envelope').classList.remove('opening');
-      document.getElementById('envelope-overlay').classList.remove('hidden');
+    function renderImages() {
+      Object.keys(state.images).forEach(function (key) {
+        const cfg = state.images[key];
+        const imgEl = document.getElementById('img-' + key);
+        if (imgEl && cfg) {
+          imgEl.src = cfg.url;
+          imgEl.style.objectPosition = (cfg.posX ?? 50) + '% ' + (cfg.posY ?? 50) + '%';
+        }
+      });
     }
 
-    function abrirLoginAdmin() {
-      document.getElementById('admin-pass-input').value = '';
+    function renderDateAndCalendar() {
+      const parts = (state.eventDate || '2026-12-17').split('-').map(Number);
+      const year = parts[0] || 2026;
+      const monthIdx = (parts[1] || 12) - 1;
+      const day = parts[2] || 17;
+
+      const meses = [
+        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+      ];
+      const mesNombre = meses[monthIdx] || 'Diciembre';
+      document.getElementById('txt-dateDisplay').textContent = day + ' · ' + mesNombre + ' · ' + year;
+      document.getElementById('cal-month-title').textContent = mesNombre + ' ' + year;
+
+      const grid = document.getElementById('cal-grid');
+      grid.innerHTML = '';
+      ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach(function (d) {
+        const el = document.createElement('div');
+        el.className = 'cal-dow';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+
+      const firstDay = new Date(year, monthIdx, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        grid.appendChild(document.createElement('div'));
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-day' + (d === day ? ' is-event-day' : '');
+        cell.textContent = d;
+        grid.appendChild(cell);
+      }
+    }
+
+    function updateCountdown() {
+      const target = new Date((state.eventDate || '2026-12-17') + 'T14:30:00').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    function renderMapLinks(containerId, locationText) {
+      const container = document.getElementById(containerId);
+      const q = encodeURIComponent((locationText || '').trim());
+      if (!q) {
+        container.innerHTML = '';
+        return;
+      }
+      const gmaps = 'https://www.google.com/maps/search/?api=1&query=' + q;
+      const waze = 'https://waze.com/ul?q=' + q + '&navigate=yes';
+      const apple = 'https://maps.apple.com/?q=' + q;
+
+      container.innerHTML =
+        '<a class="btn btn-sm btn-primary" href="' + gmaps + '" target="_blank" rel="noopener">Google Maps</a>' +
+        '<a class="btn btn-sm btn-outline" href="' + waze + '" target="_blank" rel="noopener">Waze</a>' +
+        '<a class="btn btn-sm btn-outline" href="' + apple + '" target="_blank" rel="noopener">Apple Maps</a>';
+    }
+
+    function renderGiftsAndBanks() {
+      const btnWrap = document.getElementById('guest-gift-buttons');
+      const bankWrap = document.getElementById('guest-bank-cards');
+      btnWrap.innerHTML = '';
+      bankWrap.innerHTML = '';
+
+      const items = Array.isArray(state.giftItems) ? state.giftItems : [];
+      items.forEach(function (item) {
+        const val = (item.value || '').trim();
+        if (!val) return;
+        if (item.type === 'Datos bancarios') {
+          const card = document.createElement('div');
+          card.className = 'bank-card';
+          card.innerHTML = '<strong style="color:var(--accent);">Datos bancarios</strong><p style="margin-top:6px;">' + escapeHtml(val) + '</p>';
+          bankWrap.appendChild(card);
+        } else {
+          const a = document.createElement('a');
+          a.className = 'btn btn-outline';
+          a.href = /^https?:\/\//i.test(val) ? val : ('https://' + val);
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = item.type || 'Mesa de regalos';
+          btnWrap.appendChild(a);
+        }
+      });
+    }
+
+    function parseNaturalLines(rawText) {
+      return String(rawText || '')
+        .split(/\r?\n/)
+        .map(function (line) { return line.trim(); })
+        .filter(Boolean);
+    }
+
+    function renderBulletList(listId, lines) {
+      const ul = document.getElementById(listId);
+      ul.innerHTML = '';
+      (lines || []).forEach(function (line) {
+        const li = document.createElement('li');
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+    }
+
+    function renderTipsLines(containerId, lines) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = '';
+      (lines || []).forEach(function (line) {
+        const p = document.createElement('p');
+        p.textContent = '• ' + line;
+        box.appendChild(p);
+      });
+    }
+
+    function getTransparentIconSvg(iconKey) {
+      const icons = {
+        rings: '<svg viewBox="0 0 24 24"><circle cx="9.5" cy="13.5" r="5"/><circle cx="14.5" cy="13.5" r="5"/><path d="M12 4.5l1.5 2.5L12 9l-1.5-2z"/></svg>',
+        toast: '<svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3z"/><path d="M12 13v7"/><path d="M8 20h8"/></svg>',
+        dinner: '<svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M17 3c2.5 2 2.5 7 0 9"/></svg>',
+        music: '<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
+      };
+      return icons[iconKey] || icons.rings;
+    }
+
+    function renderProgram() {
+      const wrap = document.getElementById('program-container');
+      wrap.innerHTML = '';
+      (state.program || []).forEach(function (step) {
+        const row = document.createElement('div');
+        row.className = 'timeline-item';
+        row.innerHTML =
+          '<div class="prog-icon-transparent">' + getTransparentIconSvg(step.icon) + '</div>' +
+          '<div>' +
+            '<div style="font-size:12px; font-weight:600; color:var(--accent); letter-spacing:0.08em;">' + escapeHtml(step.time || '') + '</div>' +
+            '<div style="font-family:var(--font-serif); font-size:22px;">' + escapeHtml(step.title || '') + '</div>' +
+          '</div>';
+        wrap.appendChild(row);
+      });
+    }
+
+    function renderMomentsAndSingleRsvp() {
+      const galleryBtn = document.getElementById('btn-gallery-link');
+      galleryBtn.href = state.galleryUrl || '#momentos';
+
+      const rsvpBtn = document.getElementById('btn-rsvp-single');
+      if (state.rsvpMode === 'whatsapp') {
+        const cleanPhone = String(state.rsvpPhone || '').replace(/\D/g, '');
+        const msg = encodeURIComponent('¡Hola! Confirmo mi asistencia a la boda de ' + state.couple + '.');
+        rsvpBtn.href = cleanPhone ? ('https://wa.me/' + cleanPhone + '?text=' + msg) : '#rsvp';
+        rsvpBtn.textContent = 'Confirmar por WhatsApp';
+      } else {
+        rsvpBtn.href = state.rsvpCustomUrl || '#rsvp';
+        rsvpBtn.textContent = 'Confirmar Asistencia';
+      }
+    }
+
+    /* Admin y Modales */
+    function openAdminLogin() {
+      document.getElementById('input-pin').value = '';
+      document.getElementById('login-error').className = 'status-msg';
       document.getElementById('modal-login').classList.add('open');
     }
 
-    function verificarLogin() {
-      const pass = document.getElementById('admin-pass-input').value;
-      if (!pass) return;
-      ADMIN_PASSWORD = pass;
-      document.getElementById('modal-login').classList.remove('open');
-      document.body.classList.add('admin-mode');
-      document.getElementById('envelope-overlay').classList.add('hidden');
-      document.getElementById('picker-primary').value = EVENTO_ACTUAL.color_primario || '#8c6d46';
-      document.getElementById('picker-bg').value = EVENTO_ACTUAL.color_fondo || '#faf8f5';
-      renderEvento(EVENTO_ACTUAL);
-    }
-
-    function salirModoAdmin() {
-      ADMIN_PASSWORD = '';
-      document.body.classList.remove('admin-mode');
-      renderEvento(EVENTO_ACTUAL);
-    }
-
-    function abrirEditorTexto(campo, etiqueta, multilinea = false, helperMsg = '', conEstilo = true) {
-      EDIT_CTX = { tipo: 'texto', campo, multilinea };
-      document.getElementById('edit-label').textContent = etiqueta;
-
-      const helper = document.getElementById('edit-helper');
-      if (helperMsg) {
-        helper.textContent = helperMsg;
-        helper.style.display = 'block';
+    function verifyAdminPin() {
+      const pin = document.getElementById('input-pin').value.trim();
+      if (pin === ADMIN_PIN) {
+        document.body.classList.add('is-admin');
+        closeModal('modal-login');
       } else {
-        helper.style.display = 'none';
+        const err = document.getElementById('login-error');
+        err.textContent = 'PIN incorrecto.';
+        err.className = 'status-msg error';
       }
-
-      const input = document.getElementById('edit-input');
-      const textarea = document.getElementById('edit-textarea');
-      const valActual = (EVENTO_ACTUAL[campo] || '').toString();
-
-      if (multilinea) {
-        input.style.display = 'none';
-        textarea.style.display = 'block';
-        textarea.value = valActual;
-      } else {
-        textarea.style.display = 'none';
-        input.style.display = 'block';
-        input.value = valActual;
-      }
-
-      const styleBox = document.getElementById('edit-style-controls');
-      if (conEstilo) {
-        styleBox.style.display = 'block';
-        const st = ESTILOS_TEXTO[campo] || {};
-        document.getElementById('edit-font').value = st.fontFamily || '';
-        document.getElementById('edit-color').value = st.color || '#2c2c2c';
-      } else {
-        styleBox.style.display = 'none';
-      }
-
-      document.getElementById('modal-edit').classList.add('open');
     }
 
-    function abrirEditorMapa(campo, etiqueta) {
-      abrirEditorTexto(
-        campo,
-        etiqueta,
-        false,
-        'Coloca aquí la ubicación o el enlace de Google Maps; al guardarlo, los accesos de Google Maps, Waze y Apple Maps se actualizarán automáticamente para tus invitados.',
-        false
-      );
+    function exitAdminMode() {
+      document.body.classList.remove('is-admin');
     }
 
-    function abrirEditorEnlace(campo, etiqueta, helperMsg) {
-      abrirEditorTexto(campo, etiqueta, true, helperMsg, false);
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
     }
 
-    function aplicarCambioGeneral() {
-      if (!EDIT_CTX) return;
-      const { campo, multilinea } = EDIT_CTX;
-      const nuevoValor = multilinea
-        ? document.getElementById('edit-textarea').value
-        : document.getElementById('edit-input').value;
-
-      EVENTO_ACTUAL[campo] = nuevoValor;
-      CAMBIOS_PENDIENTES[campo] = nuevoValor;
-
-      if (document.getElementById('edit-style-controls').style.display !== 'none') {
-        const fontFamily = document.getElementById('edit-font').value;
-        const color = document.getElementById('edit-color').value;
-        ESTILOS_TEXTO[campo] = { fontFamily, color };
-        EVENTO_ACTUAL.estilos_texto = JSON.stringify(ESTILOS_TEXTO);
-        CAMBIOS_PENDIENTES.estilos_texto = EVENTO_ACTUAL.estilos_texto;
-      }
-
-      document.getElementById('modal-edit').classList.remove('open');
-      renderEvento(EVENTO_ACTUAL);
+    function openTextModal(key, label) {
+      activeTextKey = key;
+      document.getElementById('text-modal-title').textContent = label;
+      document.getElementById('text-modal-input').value = state[key] || '';
+      document.getElementById('modal-text').classList.add('open');
     }
 
-    // Subida de imagen desde celular o PC a Google Drive vía Apps Script
-    function abrirEditorImagen(campo, etiqueta, esGaleriaHistoria = false) {
-      EDIT_CTX = { tipo: 'imagen', campo, esGaleriaHistoria };
-      document.getElementById('img-modal-title').textContent = etiqueta;
+    function applyTextModal() {
+      if (!activeTextKey) return;
+      state[activeTextKey] = document.getElementById('text-modal-input').value.trim();
+      renderAll();
+      closeModal('modal-text');
+    }
+
+    function openDateModal() {
+      document.getElementById('date-modal-input').value = state.eventDate || '2026-12-17';
+      document.getElementById('modal-date').classList.add('open');
+    }
+
+    function applyDateModal() {
+      const val = document.getElementById('date-modal-input').value;
+      if (val) state.eventDate = val;
+      renderDateAndCalendar();
+      updateCountdown();
+      closeModal('modal-date');
+    }
+
+    function openLocationModal(which) {
+      activeLocationKey = which === 'ceremony' ? 'ceremonyLocation' : 'receptionLocation';
+      document.getElementById('loc-modal-title').textContent =
+        which === 'ceremony' ? 'Ubicación de Ceremonia' : 'Ubicación de Celebración';
+      document.getElementById('loc-query-input').value = state[activeLocationKey] || '';
+      document.getElementById('modal-location').classList.add('open');
+    }
+
+    function applyLocationModal() {
+      if (!activeLocationKey) return;
+      state[activeLocationKey] = document.getElementById('loc-query-input').value.trim();
+      renderMapLinks('links-ceremony', state.ceremonyLocation);
+      renderMapLinks('links-reception', state.receptionLocation);
+      closeModal('modal-location');
+    }
+
+    /* Imagen + Preview arrastrable + Subida a Drive */
+    function openImageModal(key, title) {
+      activeImageKey = key;
+      pendingUploadData = null;
+      document.getElementById('img-modal-title').textContent = title;
       document.getElementById('img-file-input').value = '';
-      document.getElementById('img-upload-status').textContent = '';
+      const statusEl = document.getElementById('img-upload-status');
+      statusEl.className = 'status-msg';
+      statusEl.textContent = '';
 
-      const nota = document.getElementById('img-modal-note');
-      if (campo === 'dresscode_hombres_img' || campo === 'dresscode_mujeres_img') {
-        nota.innerHTML = 'Selecciona una imagen desde tu dispositivo. <strong>Se prefiere que la imagen tenga fondo transparente (PNG)</strong> para que luzca mejor. Se guardará en tu carpeta de Google Drive.';
-      } else {
-        nota.textContent = 'Selecciona una imagen desde tu computadora o celular. Se guardará automáticamente en tu carpeta de Google Drive.';
-      }
+      const cfg = state.images[key] || { url: '', posX: 50, posY: 50 };
+      cropPos = { x: cfg.posX ?? 50, y: cfg.posY ?? 50 };
+
+      const cropImg = document.getElementById('drag-crop-img');
+      cropImg.src = cfg.url;
+      cropImg.style.objectPosition = cropPos.x + '% ' + cropPos.y + '%';
 
       document.getElementById('modal-image').classList.add('open');
     }
 
-    function abrirEditorGaleriaHistoria() {
-      abrirEditorImagen('fotos_historia', 'Agregar foto a Nuestra Historia', true);
-    }
+    (function initDragCrop() {
+      const stage = document.getElementById('drag-crop-stage');
+      const img = document.getElementById('drag-crop-img');
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
 
-    async function subirImagenDrive() {
-      if (!ADMIN_PASSWORD) {
-        abrirLoginAdmin();
-        return;
-      }
-      const fileInput = document.getElementById('img-file-input');
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) {
-        alert('Selecciona primero una imagen.');
-        return;
-      }
+      stage.addEventListener('pointerdown', function (e) {
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        stage.setPointerCapture(e.pointerId);
+      });
 
-      const statusEl = document.getElementById('img-upload-status');
-      const btn = document.getElementById('btn-subir-img');
-      btn.disabled = true;
-      statusEl.textContent = 'Subiendo imagen a Google Drive...';
+      stage.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        const dx = ((e.clientX - startX) / stage.clientWidth) * 100;
+        const dy = ((e.clientY - startY) / stage.clientHeight) * 100;
+        startX = e.clientX;
+        startY = e.clientY;
+        cropPos.x = Math.max(0, Math.min(100, cropPos.x - dx));
+        cropPos.y = Math.max(0, Math.min(100, cropPos.y - dy));
+        img.style.objectPosition = cropPos.x.toFixed(1) + '% ' + cropPos.y.toFixed(1) + '%';
+      });
+
+      stage.addEventListener('pointerup', function () { dragging = false; });
+      stage.addEventListener('pointercancel', function () { dragging = false; });
+    })();
+
+    function handleImageFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const base64Data = reader.result.toString().split(',')[1];
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'subirImagen',
-              evento: EVENTO_ACTUAL.slug || 'lilia-y-waldir',
-              password: ADMIN_PASSWORD,
-              fileName: file.name,
-              mimeType: file.type || 'image/jpeg',
-              base64Data
-            })
-          });
-          const data = await res.json();
-          if (data.status === 'ok' && data.url) {
-            const { campo, esGaleriaHistoria } = EDIT_CTX;
-            if (esGaleriaHistoria) {
-              const actual = (EVENTO_ACTUAL[campo] || '').toString().trim();
-              const combinado = actual ? `${actual},${data.url}` : data.url;
-              EVENTO_ACTUAL[campo] = combinado;
-              CAMBIOS_PENDIENTES[campo] = combinado;
+      reader.onload = function (ev) {
+        const tempImg = new Image();
+        tempImg.onload = function () {
+          // Optimiza tamaño para evitar cuellos de botella en base64
+          const maxDim = 1600;
+          let w = tempImg.width;
+          let h = tempImg.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
             } else {
-              EVENTO_ACTUAL[campo] = data.url;
-              CAMBIOS_PENDIENTES[campo] = data.url;
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
             }
-            statusEl.textContent = '¡Imagen subida! Recuerda pulsar Guardar en la barra inferior.';
-            renderEvento(EVENTO_ACTUAL);
-            setTimeout(() => {
-              document.getElementById('modal-image').classList.remove('open');
-            }, 900);
-          } else {
-            statusEl.textContent = 'Error: ' + (data.message || 'No se pudo subir');
           }
-        } catch (err) {
-          statusEl.textContent = 'Error de red: ' + err.message;
-        } finally {
-          btn.disabled = false;
-        }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(tempImg, 0, 0, w, h);
+
+          const isPng = file.type === 'image/png';
+          const outMime = isPng ? 'image/png' : 'image/jpeg';
+          const dataUrl = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.86);
+
+          pendingUploadData = {
+            fileName: file.name,
+            mimeType: outMime,
+            base64: dataUrl
+          };
+
+          cropPos = { x: 50, y: 50 };
+          const cropImg = document.getElementById('drag-crop-img');
+          cropImg.src = dataUrl;
+          cropImg.style.objectPosition = '50% 50%';
+        };
+        tempImg.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    // Selector de fecha moderno: ajusta mes, tirilla semanal y contador hacia 0 automáticamente
-    function abrirSelectorFecha() {
-      const isoActual = (EVENTO_ACTUAL.fecha_iso || '2026-10-17T14:30:00').toString();
-      const d = new Date(isoActual);
-      if (!isNaN(d.getTime())) {
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const dd = String(d.getDate()).padStart(2, '0');
-        const hh = String(d.getHours()).padStart(2, '0');
-        const min = String(d.getMinutes()).padStart(2, '0');
-        document.getElementById('picker-date-input').value = `${yyyy}-${mm}-${dd}`;
-        document.getElementById('picker-time-input').value = `${hh}:${min}`;
-      }
-      document.getElementById('modal-date').classList.add('open');
-    }
+    async function uploadSelectedImageToDrive() {
+      const statusEl = document.getElementById('img-upload-status');
+      const btn = document.getElementById('btn-upload-drive');
 
-    function aplicarFechaSeleccionada() {
-      const dateStr = document.getElementById('picker-date-input').value;
-      const timeStr = document.getElementById('picker-time-input').value || '14:30';
-      if (!dateStr) return;
-
-      const [y, m, day] = dateStr.split('-').map(Number);
-      const [hh, mm] = timeStr.split(':').map(Number);
-      const fechaObj = new Date(y, m - 1, day, hh || 0, mm || 0, 0);
-
-      const nuevaIso = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}T${String(hh || 0).padStart(2, '0')}:${String(mm || 0).padStart(2, '0')}:00`;
-
-      const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-      const nombresCortos = ['Dom','Lun','Mar','Mie','Jue','Vie','Sab'];
-
-      // Generar tirilla de 7 días centrada o iniciando en el día seleccionado
-      const diasSemana = [];
-      for (let offset = -3; offset <= 3; offset++) {
-        const temp = new Date(y, m - 1, day + offset);
-        const labelDia = nombresCortos[temp.getDay()];
-        const numDia = temp.getDate();
-        diasSemana.push(`${labelDia}:${numDia}${offset === 0 ? '*' : ''}`);
+      if (!pendingUploadData) {
+        statusEl.className = 'status-msg error';
+        statusEl.textContent = 'Primero selecciona una imagen desde tu dispositivo.';
+        return;
       }
 
-      EVENTO_ACTUAL.fecha_iso = nuevaIso;
-      EVENTO_ACTUAL.mes_texto = meses[fechaObj.getMonth()];
-      EVENTO_ACTUAL.dias_semana = diasSemana.join(',');
+      if (!API_URL || API_URL.indexOf('PON_AQUI') === 0) {
+        statusEl.className = 'status-msg error';
+        statusEl.textContent = 'Falta configurar API_URL de Google Apps Script en el código.';
+        return;
+      }
 
-      CAMBIOS_PENDIENTES.fecha_iso = EVENTO_ACTUAL.fecha_iso;
-      CAMBIOS_PENDIENTES.mes_texto = EVENTO_ACTUAL.mes_texto;
-      CAMBIOS_PENDIENTES.dias_semana = EVENTO_ACTUAL.dias_semana;
+      btn.disabled = true;
+      statusEl.className = 'status-msg ok';
+      statusEl.textContent = 'Subiendo imagen a Google Drive...';
 
-      document.getElementById('modal-date').classList.remove('open');
-      renderEvento(EVENTO_ACTUAL);
-    }
-
-    function abrirEditorPrograma() {
-      const raw = (EVENTO_ACTUAL.programa || '').toString().split(';').filter(Boolean);
-      const lineas = raw.map(b => {
-        const [h, act] = b.split('|');
-        return `${(h || '').trim()} | ${(act || '').trim()}`;
-      });
-      document.getElementById('programa-lines-textarea').value = lineas.join('\n');
-      document.getElementById('modal-programa').classList.add('open');
-    }
-
-    function aplicarPrograma() {
-      const lineas = document.getElementById('programa-lines-textarea').value
-        .split('\n')
-        .map(l => l.trim())
-        .filter(Boolean)
-        .map(l => {
-          const partes = l.split('|');
-          const hora = (partes[0] || '').trim();
-          const act = (partes.slice(1).join('|') || '').trim();
-          return `${hora}|${act}`;
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'uploadImage',
+            fileName: pendingUploadData.fileName,
+            mimeType: pendingUploadData.mimeType,
+            base64: pendingUploadData.base64
+          })
         });
+        const data = await res.json();
+        if (!data || !data.ok || !data.url) {
+          throw new Error((data && data.error) || 'No se pudo subir la imagen a Drive.');
+        }
 
-      const serializado = lineas.join(';');
-      EVENTO_ACTUAL.programa = serializado;
-      CAMBIOS_PENDIENTES.programa = serializado;
-      document.getElementById('modal-programa').classList.remove('open');
-      renderEvento(EVENTO_ACTUAL);
+        state.images[activeImageKey] = {
+          url: data.url,
+          posX: cropPos.x,
+          posY: cropPos.y
+        };
+        renderImages();
+        statusEl.className = 'status-msg ok';
+        statusEl.textContent = '¡Imagen subida a Google Drive y encuadre aplicado!';
+      } catch (err) {
+        statusEl.className = 'status-msg error';
+        statusEl.textContent = 'Error al subir a Drive: ' + (err && err.message ? err.message : String(err));
+      } finally {
+        btn.disabled = false;
+      }
     }
 
-    function cambiarColor(varName, hex) {
-      document.documentElement.style.setProperty(varName, hex);
-      const campo = varName === '--primary' ? 'color_primario' : 'color_fondo';
-      EVENTO_ACTUAL[campo] = hex;
-      CAMBIOS_PENDIENTES[campo] = hex;
+    function applyCropOnly() {
+      if (!activeImageKey) return;
+      const current = state.images[activeImageKey] || {};
+      state.images[activeImageKey] = {
+        url: current.url || document.getElementById('drag-crop-img').src,
+        posX: cropPos.x,
+        posY: cropPos.y
+      };
+      renderImages();
+      closeModal('modal-image');
     }
 
-    async function guardarEnAppsScript() {
-      if (!ADMIN_PASSWORD) {
-        abrirLoginAdmin();
+    /* Mesa de regalos y datos bancarios (desplegable + enlace/cuenta + Agregar otro) */
+    const GIFT_OPTIONS = [
+      'Liverpool',
+      'Amazon',
+      'El Palacio de Hierro',
+      'Sears',
+      'Otra mesa de regalos',
+      'Datos bancarios'
+    ];
+
+    function openGiftsModal() {
+      const container = document.getElementById('gift-rows-container');
+      container.innerHTML = '';
+      const list = (state.giftItems && state.giftItems.length)
+        ? state.giftItems
+        : [{ type: 'Liverpool', value: '' }];
+      list.forEach(function (item) {
+        addGiftRow(item.type, item.value);
+      });
+      document.getElementById('modal-gifts').classList.add('open');
+    }
+
+    function addGiftRow(selectedType, val) {
+      const container = document.getElementById('gift-rows-container');
+      const row = document.createElement('div');
+      row.className = 'dynamic-row';
+
+      const select = document.createElement('select');
+      GIFT_OPTIONS.forEach(function (opt) {
+        const optionEl = document.createElement('option');
+        optionEl.value = opt;
+        optionEl.textContent = opt;
+        if (opt === selectedType) optionEl.selected = true;
+        select.appendChild(optionEl);
+      });
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = val || '';
+      input.placeholder = select.value === 'Datos bancarios'
+        ? 'Banco, cuenta, CLABE y titular'
+        : 'Pega aquí el enlace (https://...)';
+
+      select.addEventListener('change', function () {
+        input.placeholder = select.value === 'Datos bancarios'
+          ? 'Banco, cuenta, CLABE y titular'
+          : 'Pega aquí el enlace (https://...)';
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn btn-sm btn-outline';
+      delBtn.textContent = '✕';
+      delBtn.onclick = function () { row.remove(); };
+
+      row.appendChild(select);
+      row.appendChild(input);
+      row.appendChild(delBtn);
+      container.appendChild(row);
+    }
+
+    function applyGiftsModal() {
+      const rows = document.querySelectorAll('#gift-rows-container .dynamic-row');
+      const parsed = [];
+      rows.forEach(function (r) {
+        const type = r.querySelector('select').value;
+        const value = r.querySelector('input').value.trim();
+        if (value) parsed.push({ type: type, value: value });
+      });
+      state.giftItems = parsed;
+      renderGiftsAndBanks();
+      closeModal('modal-gifts');
+    }
+
+    /* Listas naturales con Enter */
+    function openListModal(key, title) {
+      activeListKey = key;
+      document.getElementById('list-modal-title').textContent = title;
+      document.getElementById('list-modal-textarea').value = (state[key] || []).join('\n');
+      document.getElementById('modal-list').classList.add('open');
+    }
+
+    function applyListModal() {
+      if (!activeListKey) return;
+      state[activeListKey] = parseNaturalLines(document.getElementById('list-modal-textarea').value);
+      renderAll();
+      closeModal('modal-list');
+    }
+
+    /* Programa */
+    function openProgramModal() {
+      const editor = document.getElementById('program-rows-editor');
+      editor.innerHTML = '';
+      (state.program || []).forEach(function (step) {
+        addProgramRow(step.time, step.title, step.icon);
+      });
+      document.getElementById('modal-program').classList.add('open');
+    }
+
+    function addProgramRow(timeVal, titleVal, iconVal) {
+      const editor = document.getElementById('program-rows-editor');
+      const row = document.createElement('div');
+      row.className = 'dynamic-row';
+      row.innerHTML =
+        '<input type="text" class="prog-time" value="' + escapeAttr(timeVal || '') + '" placeholder="Hora (ej. 16:00 hrs)" />' +
+        '<input type="text" class="prog-title" value="' + escapeAttr(titleVal || '') + '" placeholder="Etapa (ej. Recepción)" />' +
+        '<select class="prog-icon">' +
+          '<option value="rings" ' + (iconVal === 'rings' ? 'selected' : '') + '>Ceremonia</option>' +
+          '<option value="toast" ' + (iconVal === 'toast' ? 'selected' : '') + '>Brindis</option>' +
+          '<option value="dinner" ' + (iconVal === 'dinner' ? 'selected' : '') + '>Banquete</option>' +
+          '<option value="music" ' + (iconVal === 'music' ? 'selected' : '') + '>Fiesta</option>' +
+        '</select>';
+      editor.appendChild(row);
+    }
+
+    function applyProgramModal() {
+      const rows = document.querySelectorAll('#program-rows-editor .dynamic-row');
+      const nextProg = [];
+      rows.forEach(function (r) {
+        const time = r.querySelector('.prog-time').value.trim();
+        const title = r.querySelector('.prog-title').value.trim();
+        const icon = r.querySelector('.prog-icon').value;
+        if (time || title) nextProg.push({ time: time, title: title, icon: icon });
+      });
+      state.program = nextProg;
+      renderProgram();
+      closeModal('modal-program');
+    }
+
+    /* RSVP único */
+    function openRsvpConfigModal() {
+      document.getElementById('rsvp-mode-select').value = state.rsvpMode || 'whatsapp';
+      document.getElementById('rsvp-phone-input').value = state.rsvpPhone || '';
+      document.getElementById('rsvp-custom-url-input').value = state.rsvpCustomUrl || '';
+      document.getElementById('modal-rsvp').classList.add('open');
+    }
+
+    function applyRsvpModal() {
+      state.rsvpMode = document.getElementById('rsvp-mode-select').value;
+      state.rsvpPhone = document.getElementById('rsvp-phone-input').value.trim();
+      state.rsvpCustomUrl = document.getElementById('rsvp-custom-url-input').value.trim();
+      renderMomentsAndSingleRsvp();
+      closeModal('modal-rsvp');
+    }
+
+    /* Guardar / Cargar configuración desde Apps Script */
+    async function saveAllConfig() {
+      if (!API_URL || API_URL.indexOf('PON_AQUI') === 0) {
+        alert('Configura primero API_URL en el código para guardar en tu hoja de cálculo.');
         return;
       }
       try {
@@ -1013,291 +1766,51 @@
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            evento: EVENTO_ACTUAL.slug || 'lilia-y-waldir',
-            password: ADMIN_PASSWORD,
-            updates: CAMBIOS_PENDIENTES
+            action: 'saveConfig',
+            pin: ADMIN_PIN,
+            config: state
           })
         });
         const data = await res.json();
-        if (data.status === 'ok') {
-          CAMBIOS_PENDIENTES = {};
-          alert('✅ Cambios guardados en tu configuración.');
-        } else {
-          alert('⚠️ ' + (data.message || 'No se pudo guardar'));
+        if (!data || !data.ok) throw new Error((data && data.error) || 'Error al guardar.');
+        alert('Cambios guardados correctamente.');
+      } catch (err) {
+        alert('Error al guardar: ' + (err && err.message ? err.message : String(err)));
+      }
+    }
+
+    async function loadRemoteConfig() {
+      if (!API_URL || API_URL.indexOf('PON_AQUI') === 0) return;
+      try {
+        const res = await fetch(API_URL + '?action=getConfig');
+        const data = await res.json();
+        if (data && data.ok && data.config && Object.keys(data.config).length > 0) {
+          state = Object.assign({}, state, data.config, {
+            images: Object.assign({}, state.images, (data.config.images || {}))
+          });
+          renderAll();
         }
       } catch (err) {
-        alert('Error al guardar: ' + err.message);
+        // Mantiene DEFAULT_STATE si no hay conexión o aún no hay datos guardados
       }
     }
 
-    function normalizarImagen(url) {
-      if (!url) return '';
-      const limpio = url.toString().trim();
-      const matchDrive = limpio.match(/(?:\/file\/d\/|[?&]id=)([a-zA-Z0-9_-]{25,})/);
-      if (matchDrive && matchDrive[1]) {
-        return `https://drive.google.com/thumbnail?id=${matchDrive[1]}&sz=w1600`;
-      }
-      return limpio;
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function setImgSafe(imgEl, rawUrl) {
-      const url = normalizarImagen(rawUrl);
-      if (!url) {
-        imgEl.style.display = 'none';
-        return;
-      }
-      imgEl.style.display = 'block';
-      imgEl.onerror = () => { imgEl.style.display = 'none'; };
-      imgEl.src = url;
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
     }
 
-    function construirLinksMapas(rawMaps, lugarFallback) {
-      const val = (rawMaps || lugarFallback || '').toString().trim();
-      const encoded = encodeURIComponent(val);
-      const gmaps = val.startsWith('http')
-        ? val
-        : `https://www.google.com/maps/search/?api=1&query=${encoded}`;
-      const waze = `https://waze.com/ul?q=${encoded}&navigate=yes`;
-      const apple = `https://maps.apple.com/?q=${encoded}`;
-      return { gmaps, waze, apple };
-    }
-
-    function obtenerIconoEtapa(textoEtapa) {
-      const t = (textoEtapa || '').toLowerCase();
-      if (t.includes('ceremonia') || t.includes('misa') || t.includes('civil') || t.includes('boda')) return '💍';
-      if (t.includes('cóctel') || t.includes('coctel') || t.includes('brindis') || t.includes('bebida')) return '🥂';
-      if (t.includes('banquete') || t.includes('cena') || t.includes('comida')) return '🍽️';
-      if (t.includes('fiesta') || t.includes('baile') || t.includes('vals')) return '🎶';
-      if (t.includes('pastel') || t.includes('mesa de dulces')) return '🎂';
-      return '✦';
-    }
-
-    function iniciarContador(fechaIso) {
-      if (countdownInterval) clearInterval(countdownInterval);
-      const target = new Date(fechaIso).getTime();
-      if (isNaN(target)) return;
-
-      function tick() {
-        const diff = Math.max(0, target - Date.now());
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
-
-        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-      }
-      tick();
-      countdownInterval = setInterval(tick, 1000);
-    }
-
-    function aplicarEstilosPersonalizados() {
-      try {
-        ESTILOS_TEXTO = EVENTO_ACTUAL.estilos_texto ? JSON.parse(EVENTO_ACTUAL.estilos_texto) : {};
-      } catch {
-        ESTILOS_TEXTO = {};
-      }
-      Object.entries(CAMPO_DOM_MAP).forEach(([campo, selector]) => {
-        const el = document.querySelector(selector);
-        if (!el) return;
-        const st = ESTILOS_TEXTO[campo] || {};
-        el.style.fontFamily = st.fontFamily || '';
-        el.style.color = st.color || '';
-      });
-    }
-
-    function renderEvento(ev) {
-      if (ev.color_primario) document.documentElement.style.setProperty('--primary', ev.color_primario.toString().trim());
-      if (ev.color_fondo) document.documentElement.style.setProperty('--bg', ev.color_fondo.toString().trim());
-
-      const titulo = ev.titulo_principal || 'Invitación';
-      document.title = `${titulo} | Invitación Digital`;
-      document.getElementById('tipo-evento').textContent = ev.tipo_evento || '';
-      document.getElementById('titulo-principal').textContent = titulo;
-      document.getElementById('env-title-preview').textContent = titulo;
-
-      const palabras = titulo.split(/\s+/).filter(w => w.length > 1);
-      const iniciales = palabras.length >= 2
-        ? `${palabras[0][0]}&${palabras[palabras.length - 1][0]}`.toUpperCase()
-        : (titulo.slice(0, 2) || 'BE').toUpperCase();
-      document.getElementById('wax-initials').textContent = iniciales;
-
-      const portadaUrl = normalizarImagen(ev.foto_portada);
-      if (portadaUrl) {
-        document.getElementById('inicio').style.backgroundImage = `url('${portadaUrl}')`;
-      } else {
-        document.getElementById('inicio').style.background = `linear-gradient(135deg, var(--primary), #3b2f23)`;
-      }
-
-      if (ev.fecha_iso) {
-        const d = new Date(ev.fecha_iso);
-        if (!isNaN(d.getTime())) {
-          const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-          document.getElementById('fecha-hero').textContent = `${d.getDate()} • ${meses[d.getMonth()]} • ${d.getFullYear()}`;
-          const start = ev.fecha_iso.toString().replace(/[-:]/g, '').slice(0, 15);
-          const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent((ev.tipo_evento || 'Evento') + ': ' + titulo)}&dates=${start}/${start}&location=${encodeURIComponent(ev.ceremonia_lugar || '')}`;
-          document.getElementById('btn-calendar').href = gcal;
-          iniciarContador(ev.fecha_iso);
-        }
-      }
-
-      document.getElementById('historia-titulo').textContent = ev.historia_titulo || '';
-      document.getElementById('historia-texto').textContent = ev.historia_texto || '';
-      const galeriaHistoria = document.getElementById('story-gallery');
-      galeriaHistoria.innerHTML = '';
-      (ev.fotos_historia || '').toString()
-        .split(/[\n;]+|,(?=https?:)/)
-        .map(u => u.replace(/\s+/g, '').trim())
-        .filter(u => u.startsWith('http'))
-        .forEach(url => {
-          const img = document.createElement('img');
-          img.alt = 'Momento especial';
-          img.onerror = () => { img.remove(); };
-          img.src = normalizarImagen(url);
-          galeriaHistoria.appendChild(img);
-        });
-
-      document.getElementById('mes-texto').textContent = ev.mes_texto || '';
-      const weekGrid = document.getElementById('week-grid');
-      weekGrid.innerHTML = '';
-      (ev.dias_semana || '').toString().split(',').forEach(item => {
-        const [dia, numRaw] = item.split(':');
-        if (!dia || !numRaw) return;
-        const isActive = numRaw.includes('*');
-        const num = numRaw.replace('*', '');
-        weekGrid.innerHTML += `
-          <div class="day-col">
-            <span class="day-name">${dia.trim()}</span>
-            <span class="day-num ${isActive ? 'active' : ''}">${num.trim()}</span>
-          </div>`;
-      });
-
-      setImgSafe(document.getElementById('ceremonia-foto'), ev.ceremonia_foto);
-      document.getElementById('ceremonia-hora').textContent = ev.ceremonia_hora || '';
-      document.getElementById('ceremonia-lugar').textContent = ev.ceremonia_lugar || '';
-      const mapsCer = construirLinksMapas(ev.ceremonia_maps, ev.ceremonia_lugar);
-      document.getElementById('ceremonia-gmaps').href = mapsCer.gmaps;
-      document.getElementById('ceremonia-waze').href = mapsCer.waze;
-      document.getElementById('ceremonia-apple').href = mapsCer.apple;
-
-      setImgSafe(document.getElementById('recepcion-foto'), ev.recepcion_foto);
-      document.getElementById('recepcion-hora').textContent = ev.recepcion_hora || '';
-      document.getElementById('recepcion-lugar').textContent = ev.recepcion_lugar || '';
-      const mapsRec = construirLinksMapas(ev.recepcion_maps, ev.recepcion_lugar);
-      document.getElementById('recepcion-gmaps').href = mapsRec.gmaps;
-      document.getElementById('recepcion-waze').href = mapsRec.waze;
-      document.getElementById('recepcion-apple').href = mapsRec.apple;
-
-      // Regalos: soporta uno o varios enlaces separados por coma o datos bancarios en texto
-      document.getElementById('regalos-texto').textContent = ev.regalos_texto || '';
-      const rawRegalos = (ev.regalos_url || '').toString().trim();
-      const linksCont = document.getElementById('regalos-links-container');
-      const bancoCont = document.getElementById('regalos-banco-texto');
-      linksCont.innerHTML = '';
-      bancoCont.textContent = '';
-
-      if (rawRegalos && rawRegalos !== '#') {
-        const items = rawRegalos.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
-        const urls = items.filter(x => /^https?:\/\//i.test(x));
-        const noUrls = items.filter(x => !/^https?:\/\//i.test(x));
-
-        urls.forEach((u, idx) => {
-          const a = document.createElement('a');
-          a.href = u;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.className = 'btn btn-sm';
-          a.textContent = urls.length > 1 ? `Mesa de regalos ${idx + 1}` : 'Ver mesa de regalos';
-          linksCont.appendChild(a);
-        });
-
-        if (noUrls.length > 0) {
-          bancoCont.textContent = noUrls.join('\n');
-        }
-      }
-
-      // Vestimenta (títulos Caballeros y Damas fijos)
-      document.getElementById('dresscode-tipo').textContent = ev.dresscode_tipo || '';
-      document.getElementById('dresscode-hombres').innerHTML = (ev.dresscode_hombres || '').toString().split(',').filter(Boolean).map(i => `<li>${i.trim()}</li>`).join('');
-      document.getElementById('dresscode-mujeres').innerHTML = (ev.dresscode_mujeres || '').toString().split(',').filter(Boolean).map(i => `<li>${i.trim()}</li>`).join('');
-      setImgSafe(document.getElementById('dresscode-hombres-img'), ev.dresscode_hombres_img);
-      setImgSafe(document.getElementById('dresscode-mujeres-img'), ev.dresscode_mujeres_img);
-      document.getElementById('tips-texto').textContent = ev.tips_notas || '';
-
-      // Programa con íconos elegantes
-      const timeline = document.getElementById('timeline-container');
-      timeline.innerHTML = '';
-      (ev.programa || '').toString().split(';').filter(Boolean).forEach(bloque => {
-        const [hora, actividad] = bloque.split('|');
-        const icono = obtenerIconoEtapa(actividad);
-        timeline.innerHTML += `
-          <div class="timeline-item">
-            <div class="timeline-icon">${icono}</div>
-            <div class="timeline-time">${(hora || '').trim()}</div>
-            <div class="timeline-title">${(actividad || '').trim()}</div>
-          </div>`;
-      });
-
-      // Galería y RSVP bloqueados para edición de URL; WhatsApp generado desde número de celular
-      const btnRsvp = document.getElementById('btn-rsvp');
-      const btnGal = document.getElementById('btn-galeria');
-      const btnWa = document.getElementById('btn-whatsapp');
-
-      if (ev.rsvp_url && ev.rsvp_url.toString().trim() !== '#') {
-        btnRsvp.style.display = 'inline-block';
-        btnRsvp.href = ev.rsvp_url.toString().trim();
-      } else {
-        btnRsvp.style.display = 'none';
-      }
-
-      if (ev.galeria_url && ev.galeria_url.toString().trim() !== '#') {
-        btnGal.style.display = 'inline-block';
-        btnGal.href = ev.galeria_url.toString().trim();
-      } else {
-        btnGal.style.display = 'none';
-      }
-
-      const telLimpio = (ev.whatsapp_anfitrion || '').toString().replace(/\D+/g, '');
-      if (telLimpio) {
-        btnWa.style.display = 'inline-block';
-        const msg = encodeURIComponent(`¡Hola! Les escribo respecto a la invitación de ${titulo}.`);
-        btnWa.href = `https://wa.me/${telLimpio}?text=${msg}`;
-      } else {
-        btnWa.style.display = 'none';
-      }
-
-      aplicarEstilosPersonalizados();
-      document.getElementById('loader').style.display = 'none';
-    }
-
-    async function init() {
-      const params = new URLSearchParams(window.location.search);
-      const slug = params.get('evento') || 'lilia-y-waldir';
-      const modo = params.get('modo');
-
-      if (modo === 'admin') {
-        document.getElementById('envelope-overlay').classList.add('hidden');
-        setTimeout(abrirLoginAdmin, 250);
-      }
-
-      try {
-        const res = await fetch(`${API_URL}?evento=${encodeURIComponent(slug)}`);
-        const json = await res.json();
-        if (json.status === 'ok' && json.data) {
-          EVENTO_ACTUAL = json.data;
-          renderEvento(EVENTO_ACTUAL);
-        } else {
-          document.getElementById('loader').innerHTML = 'Evento no encontrado en la configuración.';
-        }
-      } catch (err) {
-        console.error('Error cargando evento:', err);
-        document.getElementById('loader').innerHTML = 'Error al cargar la invitación.';
-      }
-    }
-
-    init();
+    renderAll();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    loadRemoteConfig();
   </script>
 </body>
 </html>
