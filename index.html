@@ -1,19 +1,12 @@
 <!--
 ==========================================================================
-VERSIÓN: 1.9
-NOTA DE CAMBIOS (v1.9):
-- Guardado y sincronización en Google Sheets: se añadió una clave global
-  independiente del slug y versión para que los cambios locales no se
-  pierdan al cambiar de versión, se muestra diagnóstico claro si el
-  Apps Script devuelve error al guardar en Google Sheets, y se envía el
-  sheetId y evento de forma consistente.
-- Selector visual de íconos en Programa con vista previa: en el modal de
-  edición de Programa se agregó una tira de botones visuales con la
-  vista previa del ícono y su etiqueta (además del selector), para que el
-  administrador vea el ícono antes de elegirlo.
-- Fondos de secciones con el estilo de la portada: todas las secciones
-  usan el mismo degradado superior/central nítido con difuminado/desvanecido
-  suave en la parte inferior hacia el color de fondo de la página.
+VERSIÓN: 1.10
+NOTA DE CAMBIOS (v1.10):
+- Fondos de secciones estilo portada: oscurecimiento sutil en el centro para
+  mantener la imagen nítida y difuminado ligero al inicio (arriba) y al
+  final (abajo) de cada sección hacia el color de fondo de la página.
+- Mensajes más claros al guardar en Google Sheets y subir a Drive para
+  distinguir entre respaldo local del navegador y guardado real en la nube.
 - Incluye la nota de versión larga al inicio y la versión corta al final.
 ==========================================================================
 -->
@@ -252,7 +245,7 @@ NOTA DE CAMBIOS (v1.9):
     .cd-num { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; }
     .cd-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    /* Secciones con fondo a ancho completo, nítido arriba y difuminado/degradado suave en la parte baja */
+    /* Secciones con imagen nítida y ligeramente oscura en el centro, y difuminado ligero arriba y abajo */
     section {
       padding: 2.8rem 1.25rem;
       width: 100%;
@@ -269,10 +262,11 @@ NOTA DE CAMBIOS (v1.9):
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(250, 248, 245, 0.36) 0%,
-        rgba(250, 248, 245, 0.24) 48%,
-        rgba(250, 248, 245, 0.72) 82%,
-        var(--bg) 100%
+        rgba(250, 248, 245, 0.58) 0%,
+        rgba(250, 248, 245, 0.14) 14%,
+        rgba(20, 16, 12, 0.24) 50%,
+        rgba(250, 248, 245, 0.16) 86%,
+        rgba(250, 248, 245, 0.72) 100%
       );
       z-index: 1;
       pointer-events: none;
@@ -2746,7 +2740,7 @@ NOTA DE CAMBIOS (v1.9):
       guardarRespaldoLocal();
 
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PEGA_AQUI') === 0) {
-        alert('Cambios guardados correctamente');
+        alert('Cambios guardados en este dispositivo');
         return;
       }
 
@@ -2764,12 +2758,12 @@ NOTA DE CAMBIOS (v1.9):
         });
         const data = await res.json();
         if (data && data.status === 'ok') {
-          alert('Cambios guardados correctamente');
+          alert('Cambios guardados correctamente en Google Sheets');
         } else {
-          alert('No se pudo guardar en Google Sheets: ' + ((data && data.message) || 'Revisa tu contraseña o el script.'));
+          alert('Se guardó en este dispositivo, pero Google Sheets devolvió: ' + ((data && data.message) || 'Sin confirmación'));
         }
       } catch (err) {
-        alert('Error de conexión al guardar en Google Sheets: ' + (err && err.message ? err.message : String(err)));
+        alert('Se guardó en este dispositivo, pero no se pudo contactar a Google Sheets: ' + (err && err.message ? err.message : String(err)));
       }
     }
 
@@ -2807,4 +2801,4 @@ NOTA DE CAMBIOS (v1.9):
   </script>
 </body>
 </html>
-<!-- versión 1.9 -->
+<!-- versión 1.10 -->
