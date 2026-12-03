@@ -1,21 +1,17 @@
 <!--
 ==========================================================================
-VERSIÓN: 1.4
-NOTA DE CAMBIOS (v1.4):
-- Guardado de cambios: se conectó el ID de hoja '19j9kontpLTaRtiy8OjnMPWF6bqtWgDen'
-  y se habilitó respaldo local automático si aún no se ha pegado la URL de
-  Apps Script (o si hay fallo de red), evitando el bloqueo "Configura
-  APPS_SCRIPT_URL".
-- Botón de subir rápido: fijado en la parte inferior izquierda tanto en
-  vista normal/usuario como en modo anfitrión/administrador (ajustando la
-  barra inferior para no taparlo).
-- Transición continua entre secciones: se redujeron los espacios verticales
-  excesivos entre secciones y se añadió un degradado suave continuo entre
-  ellas.
-- Sobre inicial: textura de papel algodonado con grano sutil, bordes y
-  sombra más orgánicos (conservando intacto el sello de corazón) y al
-  abrirse emerge una tarjeta de invitación elegante con el texto "Has sido
-  invitado".
+VERSIÓN: 1.5
+NOTA DE CAMBIOS (v1.5):
+- Conexión a Google Apps Script: se configuró APPS_SCRIPT_URL con la Web App
+  indicada para sincronizar cambios y subir imágenes a Google Sheets y Drive
+  desde cualquier dispositivo (incluyendo celular).
+- Fondos de imagen en todas las secciones: cada sección principal
+  (#historia, #fecha, #ubicacion, #regalos, #vestimenta, #programa,
+  #rsvp-galeria) ahora cuenta con imagen de fondo estilo portada con velo
+  suave para conservar la legibilidad y continuidad visual.
+- Lápiz y encuadre en todos los fondos: en modo administrador, cada
+  sección tiene su botón de lápiz en la esquina inferior izquierda para
+  cambiar su imagen de fondo y acomodar el encuadre arrastrando.
 - Incluye la nota de versión larga al inicio y la versión corta al final.
 ==========================================================================
 -->
@@ -34,7 +30,7 @@ NOTA DE CAMBIOS (v1.4):
       --bg: #faf8f5;
       --text: #2c2c2c;
       --muted: #6e6a64;
-      --card-bg: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.94);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -246,16 +242,36 @@ NOTA DE CAMBIOS (v1.4):
     .cd-num { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; }
     .cd-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    /* Secciones con transición continua y espaciado compacto */
+    /* Secciones con fondo tipo portada editable y transición continua */
     section {
-      padding: 2.35rem 1.25rem;
+      padding: 2.6rem 1.25rem;
       max-width: 1050px;
       margin: 0 auto;
       position: relative;
-      background: linear-gradient(180deg, rgba(250, 248, 245, 0) 0%, rgba(244, 239, 231, 0.48) 50%, rgba(250, 248, 245, 0) 100%);
+      background-size: cover;
+      background-position: center;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(250, 248, 245, 0.84) 0%,
+        rgba(250, 248, 245, 0.72) 50%,
+        rgba(250, 248, 245, 0.86) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+    section > * {
+      position: relative;
+      z-index: 2;
     }
     section + section {
-      border-top: 1px solid rgba(140, 109, 70, 0.08);
+      margin-top: 0.65rem;
     }
     .section-title {
       text-align: center; font-size: clamp(2rem, 4vw, 2.8rem);
@@ -297,7 +313,7 @@ NOTA DE CAMBIOS (v1.4):
     .calendar-box {
       background: var(--card-bg); border-radius: 16px;
       padding: 1.85rem 1.5rem; text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
       max-width: 620px; margin: 0 auto;
     }
     .calendar-month { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; display: inline-block; }
@@ -329,7 +345,7 @@ NOTA DE CAMBIOS (v1.4):
     }
     .location-card {
       background: var(--card-bg); border-radius: 16px; overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06); text-align: center;
       padding-bottom: 1.5rem;
     }
     .location-card img { width: 100%; height: 210px; object-fit: cover; }
@@ -343,6 +359,7 @@ NOTA DE CAMBIOS (v1.4):
       background: var(--card-bg); border-radius: 16px;
       padding: 2rem 1.75rem; text-align: center;
       border: 1px solid rgba(140, 109, 70, 0.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
     }
     .gift-banner p { max-width: 650px; margin: 0 auto 1.1rem; color: var(--muted); }
     .admin-only-note {
@@ -360,7 +377,7 @@ NOTA DE CAMBIOS (v1.4):
     }
     .dress-card {
       background: var(--card-bg); padding: 1.5rem; border-radius: 16px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.04); text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06); text-align: center;
     }
     .dress-card h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 0.75rem; }
     .dress-card ul { list-style: none; color: var(--muted); margin-bottom: 1rem; }
@@ -372,6 +389,8 @@ NOTA DE CAMBIOS (v1.4):
     .timeline {
       position: relative; max-width: 620px; margin: 0 auto; padding-left: 2.6rem;
       border-left: 2px solid var(--primary);
+      background: var(--card-bg); padding-top: 1.4rem; padding-bottom: 1.4rem; padding-right: 1.4rem;
+      border-radius: 14px; box-shadow: 0 8px 25px rgba(0,0,0,0.05);
     }
     .timeline-item { position: relative; margin-bottom: 1.35rem; }
     .timeline-item:last-child { margin-bottom: 0; }
@@ -393,7 +412,7 @@ NOTA DE CAMBIOS (v1.4):
     .cta-box {
       text-align: center; background: var(--card-bg);
       padding: 2.25rem 1.5rem; border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
     }
     .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.15rem; align-items: center; }
     body.admin-mode #btn-rsvp-unico { display: none; }
@@ -472,7 +491,7 @@ NOTA DE CAMBIOS (v1.4):
       letter-spacing: 1px;
     }
 
-    /* 4. Lápiz discreto en esquina inferior izquierda de imágenes + vista previa arrastrable */
+    /* 4. Lápiz discreto en esquina inferior izquierda de imágenes/fondos + vista previa arrastrable */
     .img-pencil-corner {
       display: none;
       position: absolute;
@@ -696,6 +715,7 @@ NOTA DE CAMBIOS (v1.4):
 
   <!-- Historia -->
   <section id="historia">
+    <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Historia y encuadre" onclick="abrirEditorImagen('fondo_historia', 'Fondo de sección Historia')">✏️</button>
     <div style="text-align:center;">
       <h2 id="historia-titulo" class="section-title">Nuestra Historia de Amor</h2>
       <button class="edit-pencil" title="Editar título historia" onclick="abrirEditorTexto('historia_titulo', 'Título de historia')">✏️</button>
@@ -710,6 +730,7 @@ NOTA DE CAMBIOS (v1.4):
 
   <!-- 2. Calendario limpio (sin botones de editar fecha) + multi-calendario en vista usuario -->
   <section id="fecha">
+    <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Calendario y encuadre" onclick="abrirEditorImagen('fondo_fecha', 'Fondo de sección Calendario')">✏️</button>
     <div class="calendar-box">
       <div>
         <h3 id="mes-texto" class="calendar-month serif">Octubre</h3>
@@ -726,6 +747,7 @@ NOTA DE CAMBIOS (v1.4):
 
   <!-- 5. Ceremonia y Celebración -->
   <section id="ubicacion">
+    <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Ubicación y encuadre" onclick="abrirEditorImagen('fondo_ubicacion', 'Fondo de sección Dónde y Cuándo')">✏️</button>
     <div style="text-align:center;"><h2 class="section-title">Dónde y Cuándo</h2></div>
     <div class="divider"></div>
     <div class="locations-grid">
@@ -785,6 +807,7 @@ NOTA DE CAMBIOS (v1.4):
 
   <!-- 6. Mesa de Regalos (constructor dinámico con desplegable y "+ Agregar otro" solo para admin) -->
   <section id="regalos">
+    <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Mesa de Regalos y encuadre" onclick="abrirEditorImagen('fondo_regalos', 'Fondo de sección Mesa de Regalos')">✏️</button>
     <div class="gift-banner">
       <div style="text-align:center;"><h2 class="section-title">Mesa de Regalos</h2></div>
       <div class="divider"></div>
@@ -803,6 +826,7 @@ NOTA DE CAMBIOS (v1.4):
 
   <!-- 7 & 8. Código de Vestimenta (texto completo editable + Enter natural) & Tips y Notas (Enter natural) -->
   <section id="vestimenta">
+    <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Vestimenta y encuadre" onclick="abrirEditorImagen('fondo_vestimenta', 'Fondo de sección Código de Vestimenta')">✏️</button>
     <div style="text-align:center;"><h2 class="section-title">Código de Vestimenta</h2></div>
     <div class="divider"></div>
     <p id="dresscode-intro-wrap" style="text-align:center; color:var(--muted);">
@@ -830,7 +854,7 @@ NOTA DE CAMBIOS (v1.4):
       </div>
     </div>
 
-    <div style="text-align:center; margin-top:2rem;">
+    <div style="text-align:center; margin-top:2rem; background:var(--card-bg); padding:1.4rem; border-radius:16px; box-shadow:0 8px 25px rgba(0,0,0,0.05);">
       <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Tips y Notas</h3>
       <p style="color:var(--muted); margin-bottom:0.8rem;">Información adicional a tomar en cuenta.</p>
       <button class="btn btn-outline" onclick="document.getElementById('modal-tips').classList.add('open')">Más info.</button>
@@ -840,6 +864,7 @@ NOTA DE CAMBIOS (v1.4):
 
   <!-- 9. Programa con íconos elegantes de fondo transparente -->
   <section id="programa">
+    <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Programa y encuadre" onclick="abrirEditorImagen('fondo_programa', 'Fondo de sección Programa')">✏️</button>
     <div style="text-align:center;">
       <h2 class="section-title">Programa</h2>
       <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorPrograma()">✏️ Editar etapas y horarios</button>
@@ -850,6 +875,7 @@ NOTA DE CAMBIOS (v1.4):
 
   <!-- 10. Descubre nuestros momentos (slideshow usuario / carga hasta 10 img a Drive admin) y sección independiente debajo para RSVP -->
   <section id="rsvp-galeria">
+    <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Galería y RSVP y encuadre" onclick="abrirEditorImagen('fondo_rsvp_galeria', 'Fondo de sección Galería y Confirmación')">✏️</button>
     <div class="cta-box">
       <div style="text-align:center;"><h2 class="section-title">Descubre nuestros momentos</h2></div>
       <div class="divider"></div>
@@ -1034,10 +1060,12 @@ NOTA DE CAMBIOS (v1.4):
 
   <script>
     const SHEET_ID = '19j9kontpLTaRtiy8OjnMPWF6bqtWgDen';
-    const APPS_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_WEB_APP_APPS_SCRIPT';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyfh8ORaFTv3JW-hsSsBmvnQRbIn9PJkW4VD5kLE0z5pQL_YLZZhuQlHxEf3Rpywgm6/exec';
 
     const urlParams = new URLSearchParams(window.location.search);
     const EVENTO_SLUG = (urlParams.get('evento') || 'lilia-y-waldir').trim().toLowerCase();
+
+    const FONDO_DEFAULT = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80';
 
     let datosEvento = {
       tipo_evento: 'Nuestra Boda',
@@ -1046,7 +1074,14 @@ NOTA DE CAMBIOS (v1.4):
       fecha_iso: '2026-10-17',
       hora_evento: '16:00',
       mes_texto: 'Octubre',
-      foto_portada: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
+      foto_portada: FONDO_DEFAULT,
+      fondo_historia: FONDO_DEFAULT,
+      fondo_fecha: FONDO_DEFAULT,
+      fondo_ubicacion: FONDO_DEFAULT,
+      fondo_regalos: FONDO_DEFAULT,
+      fondo_vestimenta: FONDO_DEFAULT,
+      fondo_programa: FONDO_DEFAULT,
+      fondo_rsvp_galeria: FONDO_DEFAULT,
       historia_titulo: 'Nuestra Historia de Amor',
       historia_texto: 'Desde el primer día supimos que queríamos caminar juntos. Acompáñanos a celebrar este nuevo capítulo.',
       historia_fotos: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80,https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80',
@@ -1138,6 +1173,14 @@ NOTA DE CAMBIOS (v1.4):
       el.style.backgroundPosition = enc.x + '% ' + enc.y + '%';
     }
 
+    function aplicarFondoSeccion(sectionId, claveFondo) {
+      const sec = document.getElementById(sectionId);
+      if (!sec) return;
+      const url = datosEvento[claveFondo] || FONDO_DEFAULT;
+      sec.style.backgroundImage = `url('${url}')`;
+      aplicarEncuadreAElemento(sec, claveFondo);
+    }
+
     function renderizarTodo() {
       const nombres = datosEvento.titulo_principal || 'Nuestra Boda';
       document.getElementById('env-title-preview').textContent = nombres;
@@ -1148,8 +1191,16 @@ NOTA DE CAMBIOS (v1.4):
       document.getElementById('wax-initials').textContent = iniciales.toUpperCase();
 
       const heroEl = document.getElementById('inicio');
-      heroEl.style.backgroundImage = `url('${datosEvento.foto_portada || ''}')`;
+      heroEl.style.backgroundImage = `url('${datosEvento.foto_portada || FONDO_DEFAULT}')`;
       aplicarEncuadreAElemento(heroEl, 'foto_portada');
+
+      aplicarFondoSeccion('historia', 'fondo_historia');
+      aplicarFondoSeccion('fecha', 'fondo_fecha');
+      aplicarFondoSeccion('ubicacion', 'fondo_ubicacion');
+      aplicarFondoSeccion('regalos', 'fondo_regalos');
+      aplicarFondoSeccion('vestimenta', 'fondo_vestimenta');
+      aplicarFondoSeccion('programa', 'fondo_programa');
+      aplicarFondoSeccion('rsvp-galeria', 'fondo_rsvp_galeria');
 
       document.getElementById('tipo-evento').textContent = datosEvento.tipo_evento || 'Nuestra Boda';
       document.getElementById('titulo-principal').textContent = nombres;
@@ -1947,6 +1998,9 @@ NOTA DE CAMBIOS (v1.4):
         const arr = (datosEvento.historia_fotos || '').split(',').map(s => s.trim()).filter(Boolean);
         return arr[idx] || '';
       }
+      if (clave.startsWith('fondo_')) {
+        return datosEvento[clave] || FONDO_DEFAULT;
+      }
       return datosEvento[clave] || '';
     }
 
@@ -2240,4 +2294,4 @@ NOTA DE CAMBIOS (v1.4):
   </script>
 </body>
 </html>
-<!-- versión 1.4 -->
+<!-- versión 1.5 -->
