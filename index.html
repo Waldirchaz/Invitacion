@@ -1,14 +1,14 @@
 <!--
 ==========================================================================
-VERSIÓN: 1.11
-NOTA DE CAMBIOS (v1.11):
-- Se actualizó SHEET_ID al identificador completo de la hoja de Google
-  Sheets (193UomBarU5pa783kBgGVzQ0-FxE741rTWwbJ6CFhocE) para corregir el
-  error de acceso al documento en el modo anfitrión y sincronización.
-- Mantiene los fondos con oscurecimiento sutil y difuminado ligero al
-  inicio y final de cada sección, vista previa visual de íconos en
-  Programa y respaldo/sincronización con Google Sheets y Google Drive.
-- Incluye la nota de versión larga al inicio y la versión corta al final.
+VERSIÓN: 1.12
+NOTA DE CAMBIOS (v1.12):
+- Se eliminó por completo el resplandor/sombreado blanco en títulos,
+  textos, calendario, vestimenta, programa y bloques de confirmación.
+- Se ajustó la transición inferior de la portada y el degradado de las
+  secciones para evitar la franja blanca entre secciones y mantener un
+  aspecto de fondo uniforme y continuo.
+- Conserva SHEET_ID configurado y notas de versión larga al inicio y corta
+  al final.
 ==========================================================================
 -->
 <!DOCTYPE html>
@@ -121,7 +121,6 @@ NOTA DE CAMBIOS (v1.11):
       font-size: clamp(1.7rem, 5.2vw, 2.25rem);
       color: #7c5d37;
       line-height: 1.25;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
       white-space: nowrap;
     }
     .invited-card-sub {
@@ -191,7 +190,7 @@ NOTA DE CAMBIOS (v1.11):
     .seal-label {
       position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%);
       font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; font-weight: 700;
-      color: #522e14; text-shadow: 0 1px 0 rgba(255,245,235,0.8), 0 -1px 1px rgba(55,25,8,0.35);
+      color: #522e14;
       pointer-events: none;
     }
     .env-title-preview {
@@ -221,7 +220,7 @@ NOTA DE CAMBIOS (v1.11):
     }
     .hero::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.52) 82%, var(--bg) 100%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.48) 100%);
       z-index: 1;
       pointer-events: none;
     }
@@ -246,7 +245,7 @@ NOTA DE CAMBIOS (v1.11):
     .cd-num { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; }
     .cd-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    /* Secciones con imagen nítida y ligeramente oscura en el centro, y difuminado ligero arriba y abajo */
+    /* Secciones con fondo uniforme y continuo como la portada */
     section {
       padding: 2.8rem 1.25rem;
       width: 100%;
@@ -263,11 +262,9 @@ NOTA DE CAMBIOS (v1.11):
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(250, 248, 245, 0.58) 0%,
-        rgba(250, 248, 245, 0.14) 14%,
-        rgba(20, 16, 12, 0.24) 50%,
-        rgba(250, 248, 245, 0.16) 86%,
-        rgba(250, 248, 245, 0.72) 100%
+        rgba(22, 18, 14, 0.34) 0%,
+        rgba(22, 18, 14, 0.42) 50%,
+        rgba(22, 18, 14, 0.34) 100%
       );
       z-index: 1;
       pointer-events: none;
@@ -287,7 +284,6 @@ NOTA DE CAMBIOS (v1.11):
     .section-title {
       text-align: center; font-size: clamp(2.1rem, 4.2vw, 2.9rem);
       color: var(--primary); margin-bottom: 0.35rem; display: inline-block;
-      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
     }
     .divider {
       width: 60px; height: 1px; background: var(--primary);
@@ -311,7 +307,6 @@ NOTA DE CAMBIOS (v1.11):
     .story-text {
       max-width: 680px; margin: 0 auto 1.4rem;
       text-align: center; color: var(--text); font-size: 1.02rem; display: inline-block;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .story-gallery {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -334,7 +329,6 @@ NOTA DE CAMBIOS (v1.11):
     .calendar-month {
       font-size: 2.2rem; color: var(--primary); margin-bottom: 1.15rem;
       display: inline-block; font-weight: 400; letter-spacing: 0.5px;
-      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.88);
     }
     .week-grid {
       display: grid; grid-template-columns: repeat(7, 1fr);
@@ -343,18 +337,15 @@ NOTA DE CAMBIOS (v1.11):
     .day-col { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
     .day-name {
       font-size: 0.78rem; color: var(--text); font-weight: 500; letter-spacing: 0.4px;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .day-num {
       width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
       border-radius: 50%; font-weight: 500; font-style: italic; font-size: 1.05rem;
       color: var(--text);
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .day-num.active {
       background: rgba(140, 109, 70, 0.65); color: #fff; font-weight: 600;
       font-style: normal; box-shadow: 0 4px 14px rgba(140, 109, 70, 0.3);
-      text-shadow: none;
     }
     .calendar-starburst {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -423,7 +414,6 @@ NOTA DE CAMBIOS (v1.11):
     }
     .gift-banner p {
       max-width: 650px; margin: 0 auto 1.1rem; color: var(--text);
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .admin-only-note {
       display: none;
@@ -447,11 +437,9 @@ NOTA DE CAMBIOS (v1.11):
     }
     .dress-card h3 {
       font-size: 1.9rem; color: var(--primary); margin-bottom: 0.75rem;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .dress-card ul {
       list-style: none; color: var(--text); margin-bottom: 1rem;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .dress-card li { padding: 0.35rem 0; border-bottom: 1px dashed rgba(140, 109, 70, 0.35); }
     .dress-card li:last-child { border-bottom: none; }
@@ -463,7 +451,6 @@ NOTA DE CAMBIOS (v1.11):
       padding: 0.5rem;
       border-radius: 0;
       box-shadow: none;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
 
     /* Programa estilo cronograma alternado con íconos y sin cuadro blanco */
@@ -572,7 +559,6 @@ NOTA DE CAMBIOS (v1.11):
       color: var(--text);
       line-height: 1.15;
       display: block;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .timeline-time {
       font-weight: 500;
@@ -580,7 +566,6 @@ NOTA DE CAMBIOS (v1.11):
       font-size: 0.92rem;
       margin-top: 0.15rem;
       display: block;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
 
     /* Galería & RSVP sin cuadro blanco */
@@ -590,7 +575,6 @@ NOTA DE CAMBIOS (v1.11):
       padding: 1rem 0.5rem;
       border-radius: 0;
       box-shadow: none;
-      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
     }
     .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.15rem; align-items: center; }
     body.admin-mode #btn-rsvp-unico { display: none; }
@@ -1095,7 +1079,7 @@ NOTA DE CAMBIOS (v1.11):
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Vestimenta y encuadre" onclick="abrirEditorImagen('fondo_vestimenta', 'Fondo de sección Código de Vestimenta')">✏️</button>
     <div style="text-align:center;"><h2 class="section-title">Código de Vestimenta</h2></div>
     <div class="divider"></div>
-    <p id="dresscode-intro-wrap" style="text-align:center; color:var(--text); text-shadow:0 1px 8px rgba(255,255,255,0.9);">
+    <p id="dresscode-intro-wrap" style="text-align:center; color:var(--text);">
       <span id="dresscode-intro-texto">Pedimos que la vestimenta sea Semi-formal. Aquí algunas recomendaciones:</span>
       <button class="edit-pencil" onclick="abrirEditorTexto('dresscode_intro', 'Texto de Código de Vestimenta', true)">✏️</button>
     </p>
@@ -2802,4 +2786,4 @@ NOTA DE CAMBIOS (v1.11):
   </script>
 </body>
 </html>
-<!-- versión 1.11 -->
+<!-- versión 1.12 -->
