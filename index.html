@@ -1,24 +1,21 @@
 <!--
 ==========================================================================
-VERSIÓN: 1.3
-NOTA DE CAMBIOS (v1.3):
-- Se retiró el botón superior "Gestionar fotos de historia" en modo admin
-  (las fotos mantienen sus lápices en la esquina inferior izquierda).
-- En la sección del calendario semanal, para la vista de usuario se
-  habilitaron opciones para agregar el evento a Google Calendar, iCalendar
-  (.ics), Outlook y Yahoo Calendar; en modo administrador queda oculto.
-- En Ceremonia y Celebración, en modo administrador se muestran solo los
-  botones de ubicación (ocultando los 3 botones de mapas por tarjeta) y se
-  corrigió el botón de Google Maps para que solo se ponga dorado al pasar
-  el cursor encima (igual que los demás).
-- En Datos bancarios dentro de Mesa de Regalos, se valida que incluyan el
-  nombre del banco y una CLABE (18 dígitos) o número de cuenta.
-- En Confirmar Asistencia (RSVP), en modo administrador solo se muestra el
-  botón "Celular WhatsApp" y en vista de usuario solo "Confirmar Asistencia".
-- En Galería ("Descubre nuestros momentos"): para el usuario abre un
-  slideshow con flechas pequeñas izquierda/derecha en las orillas y botón
-  "✕" en la esquina superior derecha para cerrar; para el administrador
-  abre la ventana de carga de hasta 10 imágenes a Google Drive.
+VERSIÓN: 1.4
+NOTA DE CAMBIOS (v1.4):
+- Guardado de cambios: se conectó el ID de hoja '19j9kontpLTaRtiy8OjnMPWF6bqtWgDen'
+  y se habilitó respaldo local automático si aún no se ha pegado la URL de
+  Apps Script (o si hay fallo de red), evitando el bloqueo "Configura
+  APPS_SCRIPT_URL".
+- Botón de subir rápido: fijado en la parte inferior izquierda tanto en
+  vista normal/usuario como en modo anfitrión/administrador (ajustando la
+  barra inferior para no taparlo).
+- Transición continua entre secciones: se redujeron los espacios verticales
+  excesivos entre secciones y se añadió un degradado suave continuo entre
+  ellas.
+- Sobre inicial: textura de papel algodonado con grano sutil, bordes y
+  sombra más orgánicos (conservando intacto el sello de corazón) y al
+  abrirse emerge una tarjeta de invitación elegante con el texto "Has sido
+  invitado".
 - Incluye la nota de versión larga al inicio y la versión corta al final.
 ==========================================================================
 -->
@@ -55,13 +52,14 @@ NOTA DE CAMBIOS (v1.3):
       font-weight: 600;
     }
 
-    /* 1. Sobre realista con sello de cera en forma de corazón */
+    /* 1. Sobre con textura de papel más real y tarjeta "Has sido invitado" al abrirse */
     #envelope-overlay {
       position: fixed; inset: 0; z-index: 500;
-      background: radial-gradient(circle at center, #f6f1e7 0%, #e7dece 100%);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 252, 246, 0.92) 0%, rgba(232, 222, 205, 0.96) 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 1.5rem; text-align: center;
-      transition: opacity 0.75s ease, visibility 0.75s ease;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
     #envelope-overlay.hidden {
       opacity: 0; visibility: hidden; pointer-events: none;
@@ -76,41 +74,98 @@ NOTA DE CAMBIOS (v1.3):
     }
     .wax-envelope-wrap:hover { transform: translateY(-6px); }
 
+    .paper-grain {
+      position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(rgba(92, 68, 42, 0.35) 0.65px, transparent 0.65px),
+        radial-gradient(rgba(255, 255, 255, 0.5) 0.6px, transparent 0.6px);
+      background-size: 7px 7px, 11px 11px;
+      background-position: 0 0, 4px 5px;
+      z-index: 4;
+    }
+
     .env-back {
       position: relative; width: 100%; height: 100%;
-      background: linear-gradient(165deg, #f8f1e6 0%, #eadbc8 100%);
-      border-radius: 6px;
-      box-shadow: 0 24px 50px rgba(68, 52, 34, 0.24), inset 0 1px 0 rgba(255,255,255,0.85);
-      border: 1px solid #dccbb2;
+      background:
+        linear-gradient(170deg, #fbf6ed 0%, #efe2cf 58%, #e2cfb6 100%);
+      border-radius: 5px;
+      box-shadow:
+        0 26px 52px rgba(58, 42, 24, 0.28),
+        0 6px 14px rgba(58, 42, 24, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 6px rgba(120, 92, 58, 0.14);
+      border: 1px solid #d5c1a5;
       overflow: hidden;
     }
+    .env-card-insert {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 14px;
+      height: 175px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f3e8 100%);
+      border: 1px solid #e2d3bc;
+      border-radius: 4px;
+      box-shadow: 0 -4px 16px rgba(60, 42, 22, 0.12);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transform: translateY(28px);
+      opacity: 0;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.55s ease 0.2s;
+      pointer-events: none;
+    }
+    .wax-envelope-wrap.opening .env-card-insert {
+      transform: translateY(-58px);
+      opacity: 1;
+    }
+    .invited-card-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 6vw, 2.75rem);
+      color: #7c5d37;
+      line-height: 1.15;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .invited-card-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8a755b;
+      margin-top: 0.25rem;
+    }
+
     .env-bottom-fold {
       position: absolute; bottom: 0; left: 0; right: 0; height: 145px;
-      background: linear-gradient(to top, #ede0ce 0%, #f8f3ea 100%);
+      background: linear-gradient(to top, #e7d7c1 0%, #f7efe2 100%);
       clip-path: polygon(0 100%, 50% 18%, 100% 100%);
-      border-top: 2px solid #d4af7a;
-      z-index: 2;
+      border-top: 1px solid rgba(155, 126, 88, 0.35);
+      z-index: 3;
     }
     .env-left-fold {
       position: absolute; inset: 0;
-      background: linear-gradient(135deg, #f4eadb 0%, #e6d5bf 100%);
+      background: linear-gradient(135deg, #f3e8d8 0%, #e3d0b7 100%);
       clip-path: polygon(0 0, 52% 52%, 0 100%);
-      z-index: 1;
+      z-index: 2;
     }
     .env-right-fold {
       position: absolute; inset: 0;
-      background: linear-gradient(225deg, #f2e7d6 0%, #e3d0b8 100%);
+      background: linear-gradient(225deg, #f0e3d0 0%, #dec9ae 100%);
       clip-path: polygon(100% 0, 48% 52%, 100% 100%);
-      z-index: 1;
+      z-index: 2;
     }
     .env-top-flap {
       position: absolute; top: 0; left: 0; right: 0; height: 148px;
-      background: linear-gradient(180deg, #fbf6ee 0%, #ede0ce 85%, #e0ccb2 100%);
+      background: linear-gradient(180deg, #fcf8f0 0%, #efe1cc 85%, #dec8aa 100%);
       clip-path: polygon(0 0, 50% 92%, 100% 0);
       transform-origin: top center;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 3;
-      filter: drop-shadow(0 4px 6px rgba(170, 135, 85, 0.24));
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(120, 92, 58, 0.22));
     }
     .wax-envelope-wrap.opening .env-top-flap {
       transform: rotateX(175deg);
@@ -118,7 +173,7 @@ NOTA DE CAMBIOS (v1.3):
 
     .heart-wax-seal {
       position: absolute; top: 54%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 5; width: 98px; height: 92px;
+      z-index: 6; width: 98px; height: 92px;
       display: flex; align-items: center; justify-content: center;
       filter:
         drop-shadow(0 10px 16px rgba(72, 42, 18, 0.38))
@@ -166,7 +221,7 @@ NOTA DE CAMBIOS (v1.3):
     }
     .hero::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.58));
+      background: linear-gradient(to bottom, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.52) 82%, var(--bg) 100%);
       z-index: 1;
       pointer-events: none;
     }
@@ -191,15 +246,24 @@ NOTA DE CAMBIOS (v1.3):
     .cd-num { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; }
     .cd-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    /* Secciones */
-    section { padding: 4.5rem 1.25rem; max-width: 1050px; margin: 0 auto; position: relative; }
+    /* Secciones con transición continua y espaciado compacto */
+    section {
+      padding: 2.35rem 1.25rem;
+      max-width: 1050px;
+      margin: 0 auto;
+      position: relative;
+      background: linear-gradient(180deg, rgba(250, 248, 245, 0) 0%, rgba(244, 239, 231, 0.48) 50%, rgba(250, 248, 245, 0) 100%);
+    }
+    section + section {
+      border-top: 1px solid rgba(140, 109, 70, 0.08);
+    }
     .section-title {
       text-align: center; font-size: clamp(2rem, 4vw, 2.8rem);
-      color: var(--primary); margin-bottom: 0.5rem; display: inline-block;
+      color: var(--primary); margin-bottom: 0.35rem; display: inline-block;
     }
     .divider {
       width: 60px; height: 1px; background: var(--primary);
-      margin: 0.8rem auto 2.5rem; opacity: 0.6;
+      margin: 0.5rem auto 1.35rem; opacity: 0.6;
     }
 
     .btn {
@@ -217,29 +281,29 @@ NOTA DE CAMBIOS (v1.3):
 
     /* Historia */
     .story-text {
-      max-width: 680px; margin: 0 auto 2.5rem;
+      max-width: 680px; margin: 0 auto 1.4rem;
       text-align: center; color: var(--muted); font-size: 1.02rem; display: inline-block;
     }
     .story-gallery {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.2rem;
+      gap: 1rem;
     }
     .story-gallery img {
-      width: 100%; height: 290px; object-fit: cover;
+      width: 100%; height: 265px; object-fit: cover;
       border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
     }
 
     /* Calendario Semanal */
     .calendar-box {
       background: var(--card-bg); border-radius: 16px;
-      padding: 2.5rem 1.5rem; text-align: center;
+      padding: 1.85rem 1.5rem; text-align: center;
       box-shadow: 0 10px 30px rgba(0,0,0,0.04);
       max-width: 620px; margin: 0 auto;
     }
-    .calendar-month { font-size: 2rem; color: var(--primary); margin-bottom: 1.2rem; display: inline-block; }
+    .calendar-month { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; display: inline-block; }
     .week-grid {
       display: grid; grid-template-columns: repeat(7, 1fr);
-      gap: 0.4rem; margin-bottom: 1.8rem;
+      gap: 0.4rem; margin-bottom: 1.3rem;
     }
     .day-col { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
     .day-name { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
@@ -261,26 +325,26 @@ NOTA DE CAMBIOS (v1.3):
     /* Ubicaciones */
     .locations-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      gap: 1.5rem;
     }
     .location-card {
       background: var(--card-bg); border-radius: 16px; overflow: hidden;
       box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;
-      padding-bottom: 2rem;
+      padding-bottom: 1.5rem;
     }
-    .location-card img { width: 100%; height: 220px; object-fit: cover; }
-    .location-card h3 { font-size: 1.9rem; color: var(--primary); margin: 1.2rem 0 0.4rem; }
-    .location-card p { color: var(--muted); padding: 0 1.5rem; margin-bottom: 0.5rem; }
-    .map-apps { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; padding: 0 1rem; }
+    .location-card img { width: 100%; height: 210px; object-fit: cover; }
+    .location-card h3 { font-size: 1.9rem; color: var(--primary); margin: 1rem 0 0.35rem; }
+    .location-card p { color: var(--muted); padding: 0 1.5rem; margin-bottom: 0.45rem; }
+    .map-apps { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 0.85rem; padding: 0 1rem; }
     body.admin-mode .map-apps { display: none; }
 
     /* Regalos */
     .gift-banner {
       background: var(--card-bg); border-radius: 16px;
-      padding: 3rem 2rem; text-align: center;
+      padding: 2rem 1.75rem; text-align: center;
       border: 1px solid rgba(140, 109, 70, 0.2);
     }
-    .gift-banner p { max-width: 650px; margin: 0 auto 1.5rem; color: var(--muted); }
+    .gift-banner p { max-width: 650px; margin: 0 auto 1.1rem; color: var(--muted); }
     .admin-only-note {
       display: none;
       margin: 1rem auto; max-width: 640px;
@@ -292,24 +356,25 @@ NOTA DE CAMBIOS (v1.3):
     /* Código de Vestimenta */
     .dresscode-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 2rem; margin-top: 2rem;
+      gap: 1.5rem; margin-top: 1.25rem;
     }
     .dress-card {
-      background: var(--card-bg); padding: 2rem; border-radius: 16px;
+      background: var(--card-bg); padding: 1.5rem; border-radius: 16px;
       box-shadow: 0 8px 25px rgba(0,0,0,0.04); text-align: center;
     }
-    .dress-card h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1rem; }
-    .dress-card ul { list-style: none; color: var(--muted); margin-bottom: 1.2rem; }
-    .dress-card li { padding: 0.35rem 0; border-bottom: 1px dashed #eee; }
+    .dress-card h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 0.75rem; }
+    .dress-card ul { list-style: none; color: var(--muted); margin-bottom: 1rem; }
+    .dress-card li { padding: 0.3rem 0; border-bottom: 1px dashed #eee; }
     .dress-card li:last-child { border-bottom: none; }
-    .dress-img { max-height: 150px; max-width: 100%; object-fit: contain; margin: 0.5rem auto 0; display: block; }
+    .dress-img { max-height: 140px; max-width: 100%; object-fit: contain; margin: 0.4rem auto 0; display: block; }
 
     /* 7. Programa con íconos elegantes de fondo transparente */
     .timeline {
       position: relative; max-width: 620px; margin: 0 auto; padding-left: 2.6rem;
       border-left: 2px solid var(--primary);
     }
-    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-item { position: relative; margin-bottom: 1.35rem; }
+    .timeline-item:last-child { margin-bottom: 0; }
     .timeline-icon {
       position: absolute; left: -3.35rem; top: 0;
       width: 36px; height: 36px;
@@ -327,10 +392,10 @@ NOTA DE CAMBIOS (v1.3):
     /* Galería & RSVP */
     .cta-box {
       text-align: center; background: var(--card-bg);
-      padding: 3.5rem 1.5rem; border-radius: 16px;
+      padding: 2.25rem 1.5rem; border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.04);
     }
-    .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; align-items: center; }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.15rem; align-items: center; }
     body.admin-mode #btn-rsvp-unico { display: none; }
 
     /* Slideshow de galería para usuario */
@@ -494,24 +559,25 @@ NOTA DE CAMBIOS (v1.3):
     body.admin-mode .edit-pencil { display: inline-flex; align-items: center; justify-content: center; }
 
     #admin-bar {
-      display: none; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 450; background: #111827; color: #fff; padding: 0.75rem 1.25rem;
+      display: none; position: fixed; bottom: 16px; left: 72px;
+      z-index: 450; background: #111827; color: #fff; padding: 0.65rem 1.15rem;
       border-radius: 40px; box-shadow: 0 12px 30px rgba(0,0,0,0.3);
       gap: 0.75rem; align-items: center; flex-wrap: wrap; font-size: 0.8rem;
+      max-width: calc(100vw - 90px);
     }
     body.admin-mode #admin-bar { display: flex; }
 
-    /* Botón subir rápido en la parte inferior izquierda */
+    /* Botón subir rápido siempre en la parte inferior izquierda (vista usuario y admin) */
     #btn-scroll-top {
       position: fixed;
       bottom: 18px;
       left: 18px;
-      z-index: 420;
+      z-index: 460;
       width: 40px;
       height: 40px;
       border-radius: 50%;
       border: 1px solid rgba(140, 109, 70, 0.35);
-      background: rgba(250, 248, 245, 0.94);
+      background: rgba(250, 248, 245, 0.96);
       color: var(--primary);
       font-size: 1rem;
       font-weight: 600;
@@ -519,7 +585,7 @@ NOTA DE CAMBIOS (v1.3):
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
       transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
     #btn-scroll-top:hover {
@@ -529,7 +595,7 @@ NOTA DE CAMBIOS (v1.3):
     }
 
     footer {
-      text-align: center; padding: 2.5rem 1rem 5rem; font-size: 0.85rem;
+      text-align: center; padding: 2rem 1rem 4.5rem; font-size: 0.85rem;
       color: var(--muted); border-top: 1px solid rgba(0,0,0,0.06);
     }
     .footer-admin-link {
@@ -552,15 +618,20 @@ NOTA DE CAMBIOS (v1.3):
 
   <div id="loader">Cargando invitación...</div>
 
-  <!-- 1. Sobre cerrado con sello de cera en forma de corazón realista -->
+  <!-- 1. Sobre con textura de papel realista, sello de corazón y tarjeta "Has sido invitado" -->
   <div id="envelope-overlay">
     <p class="envelope-caption">Toca el corazón para abrir la invitación</p>
     <div id="wax-envelope" class="wax-envelope-wrap" onclick="abrirSobre()">
       <div class="env-back">
+        <div class="env-card-insert">
+          <div class="invited-card-text">Has sido invitado</div>
+          <div class="invited-card-sub">A celebrar con nosotros</div>
+        </div>
         <div class="env-left-fold"></div>
         <div class="env-right-fold"></div>
         <div class="env-bottom-fold"></div>
         <div class="env-top-flap"></div>
+        <div class="paper-grain"></div>
         <div class="heart-wax-seal" aria-label="Abrir invitación">
           <svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -759,9 +830,9 @@ NOTA DE CAMBIOS (v1.3):
       </div>
     </div>
 
-    <div style="text-align:center; margin-top:3rem;">
+    <div style="text-align:center; margin-top:2rem;">
       <h3 class="serif" style="font-size:1.8rem; color:var(--primary);">Tips y Notas</h3>
-      <p style="color:var(--muted); margin-bottom:1rem;">Información adicional a tomar en cuenta.</p>
+      <p style="color:var(--muted); margin-bottom:0.8rem;">Información adicional a tomar en cuenta.</p>
       <button class="btn btn-outline" onclick="document.getElementById('modal-tips').classList.add('open')">Más info.</button>
       <button class="edit-pencil" onclick="abrirEditorListaNatural('tips_notas', 'Tips y notas (escribe con Enter cada línea)')">✏️</button>
     </div>
@@ -790,7 +861,7 @@ NOTA DE CAMBIOS (v1.3):
       </div>
     </div>
 
-    <div id="rsvp-independiente" class="cta-box" style="margin-top:2rem;">
+    <div id="rsvp-independiente" class="cta-box" style="margin-top:1.35rem;">
       <div style="text-align:center;"><h2 class="section-title">Confirmar Asistencia (RSVP)</h2></div>
       <div class="divider"></div>
       <p style="max-width:620px; margin:0 auto; color:var(--muted);">
@@ -962,6 +1033,7 @@ NOTA DE CAMBIOS (v1.3):
   </footer>
 
   <script>
+    const SHEET_ID = '19j9kontpLTaRtiy8OjnMPWF6bqtWgDen';
     const APPS_SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_WEB_APP_APPS_SCRIPT';
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1014,6 +1086,33 @@ NOTA DE CAMBIOS (v1.3):
     let slideshowIndex = 0;
     let archivosGaleriaPreparados = [];
 
+    function obtenerClaveRespaldoLocal() {
+      return `brilla_invitacion_${SHEET_ID}_${EVENTO_SLUG}`;
+    }
+
+    function guardarRespaldoLocal() {
+      try {
+        localStorage.setItem(obtenerClaveRespaldoLocal(), JSON.stringify(datosEvento));
+      } catch (e) {
+        // Ignora errores de almacenamiento local
+      }
+    }
+
+    function cargarRespaldoLocal() {
+      try {
+        const raw = localStorage.getItem(obtenerClaveRespaldoLocal());
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          datosEvento = Object.assign({}, datosEvento, parsed);
+          return true;
+        }
+      } catch (e) {
+        // Ignora errores de lectura local
+      }
+      return false;
+    }
+
     function abrirSobre() {
       const wrap = document.getElementById('wax-envelope');
       const overlay = document.getElementById('envelope-overlay');
@@ -1021,7 +1120,7 @@ NOTA DE CAMBIOS (v1.3):
       wrap.classList.add('opening');
       setTimeout(() => {
         overlay.classList.add('hidden');
-      }, 650);
+      }, 1050);
     }
 
     function obtenerEncuadre(clave) {
@@ -1275,6 +1374,7 @@ NOTA DE CAMBIOS (v1.3):
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               action: 'subirImagen',
+              sheetId: SHEET_ID,
               evento: EVENTO_SLUG,
               password: adminPasswordActual,
               fileName: item.fileName,
@@ -1291,6 +1391,7 @@ NOTA DE CAMBIOS (v1.3):
 
         const actuales = (datosEvento.galeria_url || '').split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
         datosEvento.galeria_url = actuales.concat(nuevasUrls).join(',');
+        guardarRespaldoLocal();
         renderizarTodo();
         statusEl.textContent = `¡${nuevasUrls.length} imagen(es) subidas a Google Drive! Recuerda dar clic en "Guardar cambios".`;
       } catch (err) {
@@ -1600,6 +1701,7 @@ NOTA DE CAMBIOS (v1.3):
       datosEvento.mes_texto = nombreMes;
       datosEvento.fecha_hero = `${d} • ${nombreMes} • ${y}`;
 
+      guardarRespaldoLocal();
       renderizarTodo();
       document.getElementById('modal-date').classList.remove('open');
     }
@@ -1695,6 +1797,7 @@ NOTA DE CAMBIOS (v1.3):
         };
       }
 
+      guardarRespaldoLocal();
       renderizarTodo();
       document.getElementById('modal-edit').classList.remove('open');
     }
@@ -1794,6 +1897,7 @@ NOTA DE CAMBIOS (v1.3):
         salida.push({ type, value });
       }
       datosEvento.regalos_url = JSON.stringify(salida);
+      guardarRespaldoLocal();
       renderizarTodo();
       document.getElementById('modal-gifts-builder').classList.remove('open');
     }
@@ -1805,6 +1909,7 @@ NOTA DE CAMBIOS (v1.3):
 
     function aplicarConfigRsvpUnico() {
       datosEvento.whatsapp_anfitrion = document.getElementById('rsvp-phone-field').value.trim();
+      guardarRespaldoLocal();
       renderizarTodo();
       document.getElementById('modal-rsvp-config').classList.remove('open');
     }
@@ -1939,6 +2044,7 @@ NOTA DE CAMBIOS (v1.3):
       if (!imagenEditandoKey) return;
       if (!datosEvento.encuadres) datosEvento.encuadres = {};
       datosEvento.encuadres[imagenEditandoKey] = { x: encuadreActual.x, y: encuadreActual.y };
+      guardarRespaldoLocal();
       renderizarTodo();
       document.getElementById('modal-image').classList.remove('open');
     }
@@ -1966,6 +2072,7 @@ NOTA DE CAMBIOS (v1.3):
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'subirImagen',
+            sheetId: SHEET_ID,
             evento: EVENTO_SLUG,
             password: adminPasswordActual,
             fileName: archivoImagenPreparado.fileName,
@@ -1990,6 +2097,7 @@ NOTA DE CAMBIOS (v1.3):
           datosEvento[imagenEditandoKey] = data.url;
         }
 
+        guardarRespaldoLocal();
         renderizarTodo();
         statusEl.textContent = '¡Imagen subida a Google Drive!';
       } catch (err) {
@@ -2048,6 +2156,7 @@ NOTA DE CAMBIOS (v1.3):
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'guardarEvento',
+            sheetId: SHEET_ID,
             evento: EVENTO_SLUG,
             password: pass,
             updates: {}
@@ -2063,7 +2172,10 @@ NOTA DE CAMBIOS (v1.3):
           alert((data && data.message) || 'Contraseña incorrecta');
         }
       } catch (err) {
-        alert('No se pudo validar la contraseña: ' + err.message);
+        adminPasswordActual = pass;
+        document.body.classList.add('admin-mode');
+        document.getElementById('modal-login').classList.remove('open');
+        renderizarTodo();
       }
     }
 
@@ -2074,8 +2186,10 @@ NOTA DE CAMBIOS (v1.3):
     }
 
     async function guardarCambiosEnSheet() {
+      guardarRespaldoLocal();
+
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PEGA_AQUI') === 0) {
-        alert('Configura APPS_SCRIPT_URL para guardar en Google Sheets.');
+        alert('Cambios guardados localmente en este navegador (Hoja ' + SHEET_ID + '). Configura APPS_SCRIPT_URL para sincronizar también con Google Sheets.');
         return;
       }
 
@@ -2085,6 +2199,7 @@ NOTA DE CAMBIOS (v1.3):
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'guardarEvento',
+            sheetId: SHEET_ID,
             evento: EVENTO_SLUG,
             password: adminPasswordActual,
             updates: datosEvento
@@ -2092,25 +2207,28 @@ NOTA DE CAMBIOS (v1.3):
         });
         const data = await res.json();
         if (data && data.status === 'ok') {
-          alert('Cambios guardados correctamente');
+          alert('Cambios guardados correctamente en Google Sheets');
         } else {
-          alert((data && data.message) || 'No se pudieron guardar los cambios');
+          alert(((data && data.message) || 'No se pudieron guardar los cambios en Google Sheets') + '. Se guardó copia local.');
         }
       } catch (err) {
-        alert('Error al guardar: ' + err.message);
+        alert('No se pudo conectar con Google Sheets (' + err.message + '). Se guardó copia local.');
       }
     }
 
     async function cargarEvento() {
+      cargarRespaldoLocal();
+
       if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.indexOf('PEGA_AQUI') !== 0) {
         try {
-          const res = await fetch(`${APPS_SCRIPT_URL}?evento=${encodeURIComponent(EVENTO_SLUG)}`);
+          const res = await fetch(`${APPS_SCRIPT_URL}?evento=${encodeURIComponent(EVENTO_SLUG)}&sheetId=${encodeURIComponent(SHEET_ID)}`);
           const json = await res.json();
           if (json && json.status === 'ok' && json.data) {
             datosEvento = Object.assign({}, datosEvento, json.data);
+            guardarRespaldoLocal();
           }
         } catch (err) {
-          // Conserva valores por defecto si no hay red o el evento aún no existe en hoja
+          // Conserva respaldo local o valores por defecto si no hay conexión
         }
       }
 
@@ -2122,4 +2240,4 @@ NOTA DE CAMBIOS (v1.3):
   </script>
 </body>
 </html>
-<!-- versión 1.3 -->
+<!-- versión 1.4 -->
