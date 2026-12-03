@@ -1,3 +1,14 @@
+<!--
+==========================================================================
+VERSIÓN: 1.1
+NOTA DE CAMBIOS (v1.1):
+- Se agregó enlace en modo texto para abrir el acceso de administrador en el
+  pie de página junto a "Brilla Eventos".
+- Se agregó botón flotante en la esquina inferior izquierda para subir rápido
+  al inicio de la invitación.
+- El resto del código de la v1.0 se conserva igual.
+==========================================================================
+-->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -395,9 +406,44 @@
     }
     body.admin-mode #admin-bar { display: flex; }
 
+    /* Botón subir rápido en la parte inferior izquierda */
+    #btn-scroll-top {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 420;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(140, 109, 70, 0.35);
+      background: rgba(250, 248, 245, 0.94);
+      color: var(--primary);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    #btn-scroll-top:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
     footer {
       text-align: center; padding: 2.5rem 1rem 5rem; font-size: 0.85rem;
       color: var(--muted); border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .footer-admin-link {
+      color: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .footer-admin-link:hover {
+      color: var(--primary);
     }
 
     #loader {
@@ -780,6 +826,8 @@
     </div>
   </div>
 
+  <button id="btn-scroll-top" title="Subir al inicio" aria-label="Subir al inicio" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+
   <div id="admin-bar">
     <span>Modo Anfitrión activo</span>
     <button class="btn btn-sm" onclick="guardarCambiosEnSheet()">Guardar cambios</button>
@@ -787,7 +835,8 @@
   </div>
 
   <footer>
-    Invitación Digital creada con cariño • Brilla Eventos
+    Invitación Digital creada con cariño • Brilla Eventos •
+    <a href="#modal-login" class="footer-admin-link" onclick="event.preventDefault(); document.getElementById('modal-login').classList.add('open');">Administrador</a>
   </footer>
 
   <script>
@@ -923,14 +972,12 @@
       document.getElementById('regalos-texto').textContent = datosEvento.regalos_texto || '';
       renderizarRegalosYBancos();
 
-      // 7. Texto editable libremente debajo de Código de Vestimenta
       let introDress = (datosEvento.dresscode_intro || '').trim();
       if (!introDress) {
         introDress = `Pedimos que la vestimenta sea ${datosEvento.dresscode_tipo || 'Semi-formal'}. Aquí algunas recomendaciones:`;
       }
       document.getElementById('dresscode-intro-texto').textContent = introDress;
 
-      // 8. Listas con escritura natural por Enter (manteniendo compatibilidad con comas antiguas)
       renderizarListaNatural('dresscode-hombres', datosEvento.dresscode_hombres);
       const menImg = document.getElementById('dresscode-hombres-img');
       menImg.src = datosEvento.dresscode_hombres_img || '';
@@ -947,7 +994,6 @@
       renderizarCalendarioSemanal();
       iniciarContador();
 
-      // 10. Solo galería en Descubre nuestros momentos y sección independiente debajo para RSVP con un solo botón
       document.getElementById('btn-galeria').href = datosEvento.galeria_url || '#rsvp-galeria';
 
       const rsvpBtn = document.getElementById('btn-rsvp-unico');
