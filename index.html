@@ -1,11 +1,11 @@
 <!--
 ==========================================================================
-VERSIÓN: 1.15
-NOTA DE CAMBIOS (v1.15):
-- Intensidad por defecto del cuadro negro en fondos ajustada a 75% (0.75).
-- Eliminadas las líneas punteadas debajo de cada ítem en Vestimenta.
-- Agregado menú de Paleta de Colores en Modo Anfitrión para cambiar en
-  vivo el color de títulos y el color de textos.
+VERSIÓN: 1.16
+NOTA DE CAMBIOS (v1.16):
+- Añadida animación de aparición suave al deslizar hacia abajo (scroll
+  reveal con IntersectionObserver) exclusiva para la vista de usuario.
+- En modo administrador los elementos se muestran visibles al instante para
+  facilitar la edición.
 - Conserva notas de versión larga al inicio y corta al final.
 ==========================================================================
 -->
@@ -35,6 +35,30 @@ NOTA DE CAMBIOS (v1.15):
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
+    }
+
+    /* Animación al deslizar hacia abajo (solo vista usuario) */
+    body:not(.admin-mode) .reveal-item {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    body:not(.admin-mode) .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    body.admin-mode .reveal-item {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body:not(.admin-mode) .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
 
     h1, h2, h3, .serif {
@@ -1012,7 +1036,7 @@ NOTA DE CAMBIOS (v1.15):
   <!-- Portada centrada con contador regresivo -->
   <header id="inicio" class="hero" style="position:relative;">
     <button class="img-pencil-corner" title="Editar foto de portada y encuadre" onclick="abrirEditorImagen('foto_portada', 'Foto de portada')">✏️</button>
-    <div class="hero-content">
+    <div class="hero-content reveal-item">
       <div>
         <span id="tipo-evento" class="hero-subtitle">Nuestra Boda</span>
         <button class="edit-pencil" title="Editar tipo de evento" onclick="abrirEditorTexto('tipo_evento', 'Tipo de evento')">✏️</button>
@@ -1038,12 +1062,12 @@ NOTA DE CAMBIOS (v1.15):
   <!-- Historia -->
   <section id="historia">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Historia y encuadre" onclick="abrirEditorImagen('fondo_historia', 'Fondo de sección Historia')">✏️</button>
-    <div style="text-align:center;">
+    <div class="reveal-item" style="text-align:center;">
       <h2 id="historia-titulo" class="section-title">Nuestra Historia de Amor</h2>
       <button class="edit-pencil" title="Editar título historia" onclick="abrirEditorTexto('historia_titulo', 'Título de historia')">✏️</button>
     </div>
-    <div class="divider"></div>
-    <div style="text-align:center;">
+    <div class="divider reveal-item"></div>
+    <div class="reveal-item" style="text-align:center;">
       <p id="historia-texto" class="story-text"></p>
       <button class="edit-pencil" title="Editar historia" onclick="abrirEditorTexto('historia_texto', 'Texto de la historia', true)">✏️</button>
     </div>
@@ -1053,7 +1077,7 @@ NOTA DE CAMBIOS (v1.15):
   <!-- Calendario centrado en el día del evento -->
   <section id="fecha">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Calendario y encuadre" onclick="abrirEditorImagen('fondo_fecha', 'Fondo de sección Calendario')">✏️</button>
-    <div class="calendar-box">
+    <div class="calendar-box reveal-item">
       <div>
         <h3 id="mes-texto" class="calendar-month serif">Octubre</h3>
       </div>
@@ -1093,10 +1117,10 @@ NOTA DE CAMBIOS (v1.15):
   <!-- Ceremonia y Celebración (única sección con cuadro blanco) -->
   <section id="ubicacion">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Ubicación y encuadre" onclick="abrirEditorImagen('fondo_ubicacion', 'Fondo de sección Dónde y Cuándo')">✏️</button>
-    <div style="text-align:center;"><h2 class="section-title">Dónde y Cuándo</h2></div>
-    <div class="divider"></div>
+    <div class="reveal-item" style="text-align:center;"><h2 class="section-title">Dónde y Cuándo</h2></div>
+    <div class="divider reveal-item"></div>
     <div class="locations-grid">
-      <div class="location-card">
+      <div class="location-card reveal-item">
         <div style="position:relative;">
           <img id="ceremonia-foto" src="" alt="Ceremonia">
           <button class="img-pencil-corner" title="Cambiar foto ceremonia y encuadre" onclick="abrirEditorImagen('ceremonia_foto', 'Foto de Ceremonia')">✏️</button>
@@ -1122,7 +1146,7 @@ NOTA DE CAMBIOS (v1.15):
         </div>
       </div>
 
-      <div class="location-card">
+      <div class="location-card reveal-item">
         <div style="position:relative;">
           <img id="recepcion-foto" src="" alt="Celebración">
           <button class="img-pencil-corner" title="Cambiar foto celebración y encuadre" onclick="abrirEditorImagen('recepcion_foto', 'Foto de Celebración')">✏️</button>
@@ -1153,7 +1177,7 @@ NOTA DE CAMBIOS (v1.15):
   <!-- Mesa de Regalos -->
   <section id="regalos">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Mesa de Regalos y encuadre" onclick="abrirEditorImagen('fondo_regalos', 'Fondo de sección Mesa de Regalos')">✏️</button>
-    <div class="gift-banner">
+    <div class="gift-banner reveal-item">
       <div style="text-align:center;"><h2 class="section-title">Mesa de Regalos</h2></div>
       <div class="divider"></div>
       <p>
@@ -1172,14 +1196,14 @@ NOTA DE CAMBIOS (v1.15):
   <!-- Código de Vestimenta & Tips y Notas -->
   <section id="vestimenta">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Vestimenta y encuadre" onclick="abrirEditorImagen('fondo_vestimenta', 'Fondo de sección Código de Vestimenta')">✏️</button>
-    <div style="text-align:center;"><h2 class="section-title">Código de Vestimenta</h2></div>
-    <div class="divider"></div>
-    <p id="dresscode-intro-wrap" style="text-align:center; color:var(--text);">
+    <div class="reveal-item" style="text-align:center;"><h2 class="section-title">Código de Vestimenta</h2></div>
+    <div class="divider reveal-item"></div>
+    <p id="dresscode-intro-wrap" class="reveal-item" style="text-align:center; color:var(--text);">
       <span id="dresscode-intro-texto">Pedimos que la vestimenta sea Semi-formal. Aquí algunas recomendaciones:</span>
       <button class="edit-pencil" onclick="abrirEditorTexto('dresscode_intro', 'Texto de Código de Vestimenta', true)">✏️</button>
     </p>
     <div class="dresscode-grid">
-      <div class="dress-card">
+      <div class="dress-card reveal-item">
         <h3>Caballeros</h3>
         <ul id="dresscode-hombres"></ul>
         <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorListaNatural('dresscode_hombres', 'Recomendaciones para Caballeros (una por línea con Enter)')">✏️ Texto</button>
@@ -1188,7 +1212,7 @@ NOTA DE CAMBIOS (v1.15):
           <button class="img-pencil-corner" title="Cambiar imagen caballeros y encuadre" onclick="abrirEditorImagen('dresscode_hombres_img', 'Imagen Caballeros')">✏️</button>
         </div>
       </div>
-      <div class="dress-card">
+      <div class="dress-card reveal-item">
         <h3>Damas</h3>
         <ul id="dresscode-mujeres"></ul>
         <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 10px;" onclick="abrirEditorListaNatural('dresscode_mujeres', 'Recomendaciones para Damas (una por línea con Enter)')">✏️ Texto</button>
@@ -1199,7 +1223,7 @@ NOTA DE CAMBIOS (v1.15):
       </div>
     </div>
 
-    <div class="tips-plain-block">
+    <div class="tips-plain-block reveal-item">
       <h3 class="serif" style="font-size:1.9rem; color:var(--primary);">Tips y Notas</h3>
       <p id="tips-subtexto" style="color:var(--text); margin-bottom:0.8rem;">Información adicional a tomar en cuenta.</p>
       <button class="btn btn-outline" onclick="document.getElementById('modal-tips').classList.add('open')">Más info.</button>
@@ -1210,11 +1234,11 @@ NOTA DE CAMBIOS (v1.15):
   <!-- Programa estilo cronograma alternado con íconos editables -->
   <section id="programa">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Programa y encuadre" onclick="abrirEditorImagen('fondo_programa', 'Fondo de sección Programa')">✏️</button>
-    <div style="text-align:center;">
+    <div class="reveal-item" style="text-align:center;">
       <h2 class="section-title">Programa</h2>
       <button class="edit-pencil" style="border-radius:20px; width:auto; padding:0 12px;" onclick="abrirEditorPrograma()">✏️ Editar líneas e íconos</button>
     </div>
-    <div class="prog-header-badge" aria-hidden="true">
+    <div class="prog-header-badge reveal-item" aria-hidden="true">
       <svg viewBox="0 0 24 24">
         <path d="M5 4h9v16H5z"/>
         <path d="M8 8h3M8 12h3M8 16h2"/>
@@ -1228,7 +1252,7 @@ NOTA DE CAMBIOS (v1.15):
   <!-- Descubre nuestros momentos y Confirmar Asistencia (RSVP) -->
   <section id="rsvp-galeria">
     <button class="img-pencil-corner" style="z-index:20;" title="Editar fondo de Galería y RSVP y encuadre" onclick="abrirEditorImagen('fondo_rsvp_galeria', 'Fondo de sección Galería y Confirmación')">✏️</button>
-    <div class="cta-box">
+    <div class="cta-box reveal-item">
       <div style="text-align:center;"><h2 class="section-title">Descubre nuestros momentos</h2></div>
       <div class="divider"></div>
       <p id="galeria-subtexto" style="max-width:620px; margin:0 auto; color:var(--text);">
@@ -1239,7 +1263,7 @@ NOTA DE CAMBIOS (v1.15):
       </div>
     </div>
 
-    <div id="rsvp-independiente" class="cta-box" style="margin-top:1.5rem;">
+    <div id="rsvp-independiente" class="cta-box reveal-item" style="margin-top:1.5rem;">
       <div style="text-align:center;"><h2 class="section-title">Confirmar Asistencia (RSVP)</h2></div>
       <div class="divider"></div>
       <p id="rsvp-subtexto" style="max-width:620px; margin:0 auto; color:var(--text);">
@@ -1310,7 +1334,7 @@ NOTA DE CAMBIOS (v1.15):
   </div>
 
   <!-- Modal Paleta de Colores (Títulos y Textos) -->
-  <div id="modal-palette" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div id="modal-palette" class="modal" onclick="if(event.target===this)cancelarPaletaColores()">
     <div class="modal-content">
       <h3 class="serif" style="font-size:1.9rem; color:var(--primary);">Paleta de Colores</h3>
       <div class="helper-hint">Elige una combinación rápida o ajusta el color de títulos y el color de textos.</div>
@@ -1568,6 +1592,7 @@ NOTA DE CAMBIOS (v1.15):
     let slideshowIndex = 0;
     let archivosGaleriaPreparados = [];
     let respaldoPaletaAntesDeAbrir = null;
+    let scrollObserver = null;
 
     const CATALOGO_ICONOS_PROGRAMA = {
       anillos: {
@@ -1624,6 +1649,39 @@ NOTA DE CAMBIOS (v1.15):
       }
     };
 
+    function configurarAnimacionScrollUsuario() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (document.body.classList.contains('admin-mode')) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      if (scrollObserver) scrollObserver.disconnect();
+
+      scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            scrollObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      items.forEach((el) => {
+        if (!el.classList.contains('is-visible')) {
+          scrollObserver.observe(el);
+        }
+      });
+    }
+
     function obtenerClaveRespaldoLocal() {
       return `brilla_invitacion_persistente_${EVENTO_SLUG}`;
     }
@@ -1658,6 +1716,7 @@ NOTA DE CAMBIOS (v1.15):
       wrap.classList.add('opening');
       setTimeout(() => {
         overlay.classList.add('hidden');
+        configurarAnimacionScrollUsuario();
       }, 1150);
     }
 
@@ -1824,6 +1883,7 @@ NOTA DE CAMBIOS (v1.15):
       const fotosHistoria = (datosEvento.historia_fotos || '').split(',').map(s => s.trim()).filter(Boolean);
       fotosHistoria.forEach((url, idx) => {
         const wrap = document.createElement('div');
+        wrap.className = 'reveal-item';
         wrap.style.position = 'relative';
         const img = document.createElement('img');
         img.src = url;
@@ -1893,6 +1953,7 @@ NOTA DE CAMBIOS (v1.15):
       }
 
       aplicarEstilosGuardados();
+      configurarAnimacionScrollUsuario();
     }
 
     function obtenerFotosGaleria() {
@@ -2266,7 +2327,7 @@ NOTA DE CAMBIOS (v1.15):
         `;
 
         const row = document.createElement('div');
-        row.className = 'timeline-row';
+        row.className = 'timeline-row reveal-item';
 
         if (esIzquierda) {
           row.innerHTML = `
@@ -3129,4 +3190,4 @@ NOTA DE CAMBIOS (v1.15):
   </script>
 </body>
 </html>
-<!-- versión 1.15 -->
+<!-- versión 1.16 -->
